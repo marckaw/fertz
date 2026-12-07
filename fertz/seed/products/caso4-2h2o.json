@@ -1,0 +1,79 @@
+{
+  "anchor": {
+    "column": "J",
+    "kind": "fixed",
+    "nutrient": "Ca"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Gypsum",
+  "chemistry": {
+    "fraction": 0.883,
+    "ions": [
+      {
+        "charge": 2,
+        "count": 1,
+        "species": "Ca+2"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "SO4-2"
+      }
+    ],
+    "molar_mass": 172.18,
+    "proton_components": [
+      {
+        "Ka": 0.012,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Gypsum",
+  "composition": {
+    "Ca": 0.21,
+    "S": 0.16
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Gypsum",
+  "minimize": true,
+  "name": "CaSO4.2H2O",
+  "on_name": "On_Gypsum",
+  "p_name": "P_Gypsum",
+  "purity": 1,
+  "push": 0.01,
+  "push_name": "Push_Gypsum",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Ca_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "N_Min_Norm"
+          },
+          {
+            "parameter": "CaN_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Gypsum",
+  "unit": "mg"
+}

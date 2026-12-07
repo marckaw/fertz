@@ -1,0 +1,84 @@
+{
+  "anchor": {
+    "column": "L",
+    "kind": "fixed",
+    "nutrient": "S"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_ASN",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "NH4+"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "SO4-2"
+      }
+    ],
+    "molar_mass": 132.14,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 2,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      },
+      {
+        "Ka": 0.012,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "AMS, Ammonium Sulfate",
+  "composition": {
+    "N": 0.212,
+    "NH4": 0.212,
+    "S": 0.2426
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_ASN",
+  "minimize": true,
+  "name": "(NH4)2SO4",
+  "on_name": "On_ASN",
+  "p_name": "P_ASN",
+  "purity": 0.99,
+  "push": 0,
+  "push_name": "Push_ASN",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "S_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_ASN",
+  "unit": "mg"
+}

@@ -1,0 +1,184 @@
+{
+  "anchor": {
+    "column": "S",
+    "kind": "fixed",
+    "nutrient": "Zn"
+  },
+  "bounce": true,
+  "bounce_name": "Bounce_ZnSO4_7H2O_Na4EDTA",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 2,
+        "count": 1,
+        "species": "ZnEDTA-2"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "SO4-2"
+      },
+      {
+        "charge": 1,
+        "count": 4,
+        "species": "Na+"
+      }
+    ],
+    "molar_mass": 287.54,
+    "proton_components": [
+      {
+        "Ka": 0.012,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Zinc Sulfate, EDTA-Chelated",
+  "composition": {
+    "Na": 0.3198,
+    "S": 0.1115,
+    "Zn": 0.2274
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    },
+    "note": "The user (2026-10-10): 0.001 g scale, sub-gram weighings (+/-0.1-0.5 %, worst 0.5 % used); 10 mL vials filled with 3 mL syringes at 0.1 mL marks (+/-1 % RSS, +/-2 % worst used); sealed months-years, evaporation +1-3 %.",
+    "stock": {
+      "evaporation": {
+        "high": 0.03,
+        "low": 0.01
+      },
+      "volume_rel": 0.02,
+      "weighing_rel": 0.005
+    },
+    "water": {
+      "efflorescence": {
+        "high": 0.1,
+        "low": 0.0
+      },
+      "observed": "The user (2026-10-10): ZnSO4.7H2O powder state unknown."
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "edta_mg_per_salt_mg": 1.572427,
+  "edta_mg_per_salt_mg_source": "docs/sources/SOLNZ.xlsx column J / 1000 = 452.23 / sheet molar mass (Na4EDTA.4H2O jar assumed): Na4EDTA mg per mg of the product's metal salt as mixed. See issue #134.",
+  "impurities": {
+    "analog": true,
+    "analog_n": 16,
+    "analog_term": "Zinc Sulfate",
+    "gaps": [
+      "Na4EDTA (Dow tetrasodium EDTA): no product record, no data"
+    ],
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 50.0,
+        "low": 0.25
+      },
+      "Cd": {
+        "high": 63.5,
+        "low": 1.0
+      },
+      "Co": {
+        "high": 251.0,
+        "low": 2.72
+      },
+      "Hg": {
+        "high": 10.0,
+        "low": 0.006
+      },
+      "Mo": {
+        "high": 307.0,
+        "low": 0.1
+      },
+      "Ni": {
+        "high": 459.0,
+        "low": 4.26
+      },
+      "Pb": {
+        "high": 150.0,
+        "low": 0.5
+      },
+      "Se": {
+        "high": 50.0,
+        "low": 0.5
+      },
+      "Zn": {
+        "high": 426000.0,
+        "low": 38.0
+      }
+    },
+    "note": "Analog: min-max over 16 WSDA registrant record(s) of 'Zinc Sulfate' (brand not measured); '<' = reporting limit. No source reports Al. The block applies to the salt mass (the dose); the Na4EDTA share is a gap.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "product",
+  "min_name": "Min_ZnSO4_7H2O_Na4EDTA",
+  "minimize": true,
+  "name": "ZnSO4.7H2O.Na4EDTA",
+  "note": "Composition is expressed per mass of the ZnSO4.7H2O sulfate salt, not per mass of the whole chelated product: the Na carried by the Na4EDTA is stated against that same salt mass, so the fractions do not partition the product's own mass.",
+  "on_name": "On_ZnSO4_7H2O_Na4EDTA",
+  "p_name": "P_ZnSO4_7H2O_Na4EDTA",
+  "purity": 0.98,
+  "push": 0,
+  "push_name": "Push_ZnSO4_7H2O_Na4EDTA",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Zn_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "total": "Cu"
+          },
+          {
+            "parameter": "ZnCu_Ideal_Ratio"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "total": "Fe"
+          },
+          {
+            "invert": true,
+            "parameter": "FeZn_Ideal_Ratio"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "total": "Mn"
+          },
+          {
+            "parameter": "ZnMn_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_ZnSO4_7H2O_Na4EDTA",
+  "unit": "mg"
+}

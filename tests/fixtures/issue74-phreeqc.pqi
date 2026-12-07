@@ -1,0 +1,48 @@
+# PHREEQC 3.7.3 reference cases for issue #74. Run with phreeqc.dat.
+# Each solution fixes pH and supplies 1 mmol/kgw of sulfate or phosphate.
+# SELECTED_OUTPUT reports the acid-family species fractions and their mean
+# released proton count; no routine test needs a local PHREEQC executable.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength HSO4_fraction SO4_fraction sulfate_mean H3PO4_fraction H2PO4_fraction HPO4_fraction PO4_fraction phosphate_mean
+    -start
+    10 PUNCH SIM_NO, -LA("H+"), MU
+    20 IF TOT("S(6)") > 0 THEN PUNCH MOL("HSO4-") / TOT("S(6)"), (MOL("SO4-2") + MOL("NaSO4-")) / TOT("S(6)"), (MOL("HSO4-") + 2*(MOL("SO4-2") + MOL("NaSO4-"))) / TOT("S(6)") ELSE PUNCH 0, 0, 0
+    30 IF TOT("P") > 0 THEN PUNCH MOL("H3PO4") / TOT("P"), MOL("H2PO4-") / TOT("P"), (MOL("HPO4-2") + MOL("NaHPO4-")) / TOT("P"), MOL("PO4-3") / TOT("P"), (MOL("H2PO4-") + 2*(MOL("HPO4-2") + MOL("NaHPO4-")) + 3*MOL("PO4-3")) / TOT("P") ELSE PUNCH 0, 0, 0, 0, 0
+    -end
+
+SOLUTION 1 sulfate-pH1
+    temp 25
+    pH 1
+    S(6) 1 mmol/kgw as SO4
+    Na 2 mmol/kgw
+END
+SOLUTION 2 sulfate-pH2
+    temp 25
+    pH 2
+    S(6) 1 mmol/kgw as SO4
+    Na 2 mmol/kgw
+END
+SOLUTION 3 sulfate-pH6
+    temp 25
+    pH 6
+    S(6) 1 mmol/kgw as SO4
+    Na 2 mmol/kgw
+END
+SOLUTION 4 phosphate-pH3
+    temp 25
+    pH 3
+    P 1 mmol/kgw as H3PO4
+END
+SOLUTION 5 phosphate-pH6
+    temp 25
+    pH 6
+    P 1 mmol/kgw as H3PO4
+END
+SOLUTION 6 phosphate-pH10
+    temp 25
+    pH 10
+    P 1 mmol/kgw as H3PO4
+END

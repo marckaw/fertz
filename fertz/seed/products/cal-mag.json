@@ -1,0 +1,82 @@
+{
+  "anchor": {
+    "column": "J",
+    "kind": "fixed",
+    "nutrient": "Ca"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Cal_Mag",
+  "chelates": {
+    "Fe": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Cal-Mag label: \"0.1 % chelated iron\" (assumed EDTA; issue #134 Findings)."
+    }
+  },
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional zero-net-titration salt model. The 2022 SDS reports 3.8309 wt% calcium nitrate; completing the label's 3.2% Ca with listed calcium chloride yields 4.005666% Cl, while magnesium nitrate reconciles the rounded 2.0% N guarantee. Nitrate, chloride, and the modeled calcium/magnesium salts are spectators across pH 4.5-8. Iron EDTA and any unreported adjustment chemistry remain outside this estimate.",
+      "included": true,
+      "sources": [
+        "https://www.botanicare.com/wp-content/uploads/Botanicare-Cal-Mag-1gallon-CFL.pdf",
+        "https://scotts-hawthorne-public-prod.s3-us-west-2.amazonaws.com/PROD/documents/Documents/1000693278_Hydroponics_-_Botanicare_Cal-Mag_Plus_2-0-0_(S24661)_EN.pdf"
+      ],
+      "species": [],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "Ca": 0.032,
+    "Cl": 0.04005666,
+    "Fe": 0.001,
+    "Mg": 0.012,
+    "N": 0.02,
+    "NO3": 0.02
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.15,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Cal_Mag",
+  "minimize": true,
+  "name": "Cal Mag",
+  "on_name": "On_Cal_Mag",
+  "p_name": "P_Cal_Mag",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Cal_Mag",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Ca_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "N_Min_Norm"
+          },
+          {
+            "parameter": "CaN_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Cal_Mag",
+  "unit": "mL"
+}

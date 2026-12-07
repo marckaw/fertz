@@ -1,0 +1,176 @@
+{
+  "Model_Ideal": {
+    "value": 0.0056511117154551625
+  },
+  "Model_Ideal_Limits": {
+    "value": 0.0056511117154551625
+  },
+  "P_ASN": {
+    "value": 0.0
+  },
+  "P_Agsil_16H": {
+    "value": 1.331092056472147
+  },
+  "P_BioThrive_Bloom": {
+    "value": 0.0
+  },
+  "P_BioThrive_Grow": {
+    "value": 0.0
+  },
+  "P_Tap_H2O": {
+    "value": 0.0
+  },
+  "P_Buffer_Total": {
+    "value": 0.0
+  },
+  "P_C6H11KO7": {
+    "value": 0.0
+  },
+  "P_CaCl2": {
+    "value": 0.0
+  },
+  "P_Ca_Prills": {
+    "value": 0.7484812026986842
+  },
+  "P_Cal_Mag": {
+    "value": 0.0
+  },
+  "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.8160239903662768
+  },
+  "P_Epsom_Salts": {
+    "value": 0.0
+  },
+  "P_Expert_Plant_Food": {
+    "value": 0.0
+  },
+  "P_Extra_RO_H2O": {
+    "value": 0.0
+  },
+  "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+  },
+  "P_Extra_Rain": {
+    "value": 0.0
+  },
+  "P_FeNa_EDDHA": {
+    "value": 0.9975245779171007
+  },
+  "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+  },
+  "P_FloraGro": {
+    "value": 0.0
+  },
+  "P_FloraNova_Bloom": {
+    "value": 0.0
+  },
+  "P_FloraNova_Grow": {
+    "value": 0.0
+  },
+  "P_Foliage_Pro": {
+    "value": 0.0
+  },
+  "P_Gypsum": {
+    "value": 0.0
+  },
+  "P_H2SO4": {
+    "value": 1.997724597416277
+  },
+  "P_H2SO4_93_2": {
+    "value": 0.0
+  },
+  "P_H3PO4": {
+    "value": 1.0100472521106882
+  },
+  "P_HCl": {
+    "value": 0.0
+  },
+  "P_K2S2O3": {
+    "value": 0.0
+  },
+  "P_K2SO4": {
+    "value": 0.0
+  },
+  "P_K2SO4_2MgSO4": {
+    "value": 0.0
+  },
+  "P_KH2PO4": {
+    "value": 0.0
+  },
+  "P_KHCO3": {
+    "value": 0.0
+  },
+  "P_KNO3": {
+    "value": 0.7258943298911298
+  },
+  "P_KOH": {
+    "value": 0.0
+  },
+  "P_MaxiBloom": {
+    "value": 0.0
+  },
+  "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+  },
+  "P_Mg_Prills": {
+    "value": 0.7335892911987117
+  },
+  "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.9045889789485274
+  },
+  "P_NH42HPO4": {
+    "value": 0.0
+  },
+  "P_NH42S2O3": {
+    "value": 0.0
+  },
+  "P_NH4H2PO4": {
+    "value": 0.0
+  },
+  "P_NH4NO3": {
+    "value": 0.0
+  },
+  "P_NH4_6Mo7O24_4H2O": {
+    "value": 1.0338255731925692
+  },
+  "P_Na2B4O7_10H2O": {
+    "value": 0.3990418630474379
+  },
+  "P_NaCl": {
+    "value": 0.0
+  },
+  "P_NaHCO3": {
+    "value": 0.0
+  },
+  "P_Orchid_Food": {
+    "value": 0.0
+  },
+  "P_RO_H2O": {
+    "value": 1.0
+  },
+  "P_RO_H2O_Inferred": {
+    "value": 1.0
+  },
+  "P_Resinator": {
+    "value": 0.0
+  },
+  "P_Si_Tech": {
+    "value": 0.0
+  },
+  "P_Urea": {
+    "value": 0.0
+  },
+  "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.7512587496129864
+  },
+  "P_pH_Down": {
+    "value": 0.0
+  },
+  "Quality_Ideal": {
+    "value": 0.0006548984682474924
+  },
+  "Quality_Ideal_Limits": {
+    "value": 0.0006548984682474924
+  }
+}

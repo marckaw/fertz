@@ -1,0 +1,230 @@
+{
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; phreeqc-pipeline/generate_issue169_ec_fixture.py",
+  "database": "phreeqc.dat from phreeqc3 tag v3.7.3, with AmmH+ -dw 1.98e-9 312 0.95 4.53 (NH4+'s line)",
+  "tolerance_relative": 0.03,
+  "note": "PHREEQC ionic strength (mu) and specific conductance (SC, uS/cm at 25 C) of the benchmark's mix of each saved recipe, fresh and at the recipe's CO2 exchange, and of three pure salts. The tests compare the model's inventory (ions.phreeqc_comparable: chelates, trace metals, Mo and the unlisted pool dropped, nitrate closing the charge) with these values. model_at_generation is for reading only.",
+  "standards": [
+    {
+      "name": "KCl 10 mM",
+      "inventory_mol_l": {
+        "K+": 0.01,
+        "Cl-": 0.01
+      },
+      "pair_totals_mol_l": {
+        "calcium": 0,
+        "magnesium": 0,
+        "sulfur": 0,
+        "phosphorus": 0
+      },
+      "standard_sc_uS_cm": 1412.0,
+      "phreeqc": {
+        "ionic_strength": 0.010000110953877447,
+        "sc_uS_cm": 1395.1677318428522
+      },
+      "model_at_generation": {
+        "ionic_strength": 0.010000110360475566,
+        "sc_mS_cm": 1.3988568978746894
+      }
+    },
+    {
+      "name": "MgSO4 5 mM",
+      "inventory_mol_l": {
+        "Mg+2": 0.005,
+        "SO4-2": 0.005
+      },
+      "pair_totals_mol_l": {
+        "calcium": 0,
+        "magnesium": 0.005,
+        "sulfur": 0.005,
+        "phosphorus": 0
+      },
+      "standard_sc_uS_cm": null,
+      "phreeqc": {
+        "ionic_strength": 0.014928989288603043,
+        "sc_uS_cm": 830.705154729063
+      },
+      "model_at_generation": {
+        "ionic_strength": 0.015042782198523046,
+        "sc_mS_cm": 0.8386371359877154
+      }
+    },
+    {
+      "name": "Ca(NO3)2 5 mM",
+      "inventory_mol_l": {
+        "Ca+2": 0.005,
+        "NO3-": 0.01
+      },
+      "pair_totals_mol_l": {
+        "calcium": 0.005,
+        "magnesium": 0,
+        "sulfur": 0,
+        "phosphorus": 0
+      },
+      "standard_sc_uS_cm": null,
+      "phreeqc": {
+        "ionic_strength": 0.015000104196953695,
+        "sc_uS_cm": 1124.4106309959955
+      },
+      "model_at_generation": {
+        "ionic_strength": 0.015000112466411388,
+        "sc_mS_cm": 1.1271778789059541
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "recipe": "LEAFY-100",
+      "layers": [
+        "LEAFY",
+        "100"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 18.92705,
+      "fresh": {
+        "co2_exchange_fraction": 0.0,
+        "acid_eq": 0.01719643879044609,
+        "acid_ratio_to_exchanged": 0.6964258035840823,
+        "phreeqc": {
+          "pH": 6.005959045494661,
+          "ionic_strength": 0.011456854656478273,
+          "sc_uS_cm": 991.1741455336806
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.011508360714075717,
+            "sc_mS_cm": 0.9936591454442112
+          },
+          "comparable": {
+            "ionic_strength": 0.011458143333323267,
+            "sc_mS_cm": 0.9938808512192212
+          },
+          "net_charge_meq_l": 0.00044456300672527684
+        }
+      },
+      "exchanged": {
+        "co2_exchange_fraction": 0.9,
+        "acid_eq": 0.024692420501863113,
+        "acid_ratio_to_exchanged": 1.0,
+        "phreeqc": {
+          "pH": 6.01795974983676,
+          "ionic_strength": 0.011533575065686816,
+          "sc_uS_cm": 994.7147674257141
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.01157697377289068,
+            "sc_mS_cm": 0.9970917390108667
+          },
+          "comparable": {
+            "ionic_strength": 0.011519003099508866,
+            "sc_mS_cm": 0.9963355879579484
+          },
+          "net_charge_meq_l": -0.014959553614039096
+        }
+      }
+    },
+    {
+      "recipe": "SUCCZ-60",
+      "layers": [
+        "SUCCZ",
+        "60"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 22.71246,
+      "fresh": {
+        "co2_exchange_fraction": 0.0,
+        "acid_eq": 0.014887667375271953,
+        "acid_ratio_to_exchanged": 0.6272163757897816,
+        "phreeqc": {
+          "pH": 6.003644274060799,
+          "ionic_strength": 0.007502369825697489,
+          "sc_uS_cm": 661.4765620217167
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.007507904090344034,
+            "sc_mS_cm": 0.6627830683566536
+          },
+          "comparable": {
+            "ionic_strength": 0.007501342156528707,
+            "sc_mS_cm": 0.6631326673295499
+          },
+          "net_charge_meq_l": 0.0005374492065196362
+        }
+      },
+      "exchanged": {
+        "co2_exchange_fraction": 0.9,
+        "acid_eq": 0.023736094830951474,
+        "acid_ratio_to_exchanged": 1.0,
+        "phreeqc": {
+          "pH": 6.009610888653983,
+          "ionic_strength": 0.007605053020475458,
+          "sc_uS_cm": 666.7756940702192
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.00760504447473347,
+            "sc_mS_cm": 0.667983523984407
+          },
+          "comparable": {
+            "ionic_strength": 0.007593174212673492,
+            "sc_mS_cm": 0.6676496375193363
+          },
+          "net_charge_meq_l": -0.010020905825100707
+        }
+      }
+    },
+    {
+      "recipe": "SUCCZ-60-ACID",
+      "layers": [
+        "SUCCZ",
+        "60",
+        "ACID"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 22.71246,
+      "fresh": {
+        "co2_exchange_fraction": 0.0,
+        "acid_eq": 0.012132252146417024,
+        "acid_ratio_to_exchanged": 0.5789854375331117,
+        "phreeqc": {
+          "pH": 6.0034160339440605,
+          "ionic_strength": 0.006883597628784017,
+          "sc_uS_cm": 622.6584219985285
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.006885000945534387,
+            "sc_mS_cm": 0.6236654150746751
+          },
+          "comparable": {
+            "ionic_strength": 0.006879078231200405,
+            "sc_mS_cm": 0.623963533255829
+          },
+          "net_charge_meq_l": 0.0005531469732844877
+        }
+      },
+      "exchanged": {
+        "co2_exchange_fraction": 0.9,
+        "acid_eq": 0.020954330385422156,
+        "acid_ratio_to_exchanged": 1.0,
+        "phreeqc": {
+          "pH": 6.0090057041471985,
+          "ionic_strength": 0.00694758652847467,
+          "sc_uS_cm": 624.2745814895223
+        },
+        "model_at_generation": {
+          "full": {
+            "ionic_strength": 0.006942479946020283,
+            "sc_mS_cm": 0.6250824168056522
+          },
+          "comparable": {
+            "ionic_strength": 0.006931615353250091,
+            "sc_mS_cm": 0.624738896319167
+          },
+          "net_charge_meq_l": -0.009320493207006106
+        }
+      }
+    }
+  ]
+}

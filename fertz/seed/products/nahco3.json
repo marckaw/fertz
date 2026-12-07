@@ -1,0 +1,92 @@
+{
+  "anchor": {
+    "column": "V",
+    "kind": "fixed",
+    "nutrient": "HCO3"
+  },
+  "bounce": true,
+  "bounce_name": "Bounce_NaHCO3",
+  "chemistry": {
+    "carbonate": {
+      "count": 1,
+      "reference": "bicarbonate"
+    },
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "Na+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "HCO3-"
+      }
+    ],
+    "molar_mass": 84.01,
+    "proton_components": [
+      {
+        "count": 1,
+        "deprotonated_charge": -1,
+        "pKa_name": "HCO3_pKa",
+        "protonated_charge": 0,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Baking Soda",
+  "composition": {
+    "HCO3": 0.7263,
+    "Na": 0.2737
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "spec",
+      "spec": {
+        "assay": {
+          "high": 1.005,
+          "low": 0.99
+        },
+        "source": "docs/sources/nahco3-church-dwight-usp-no1-powdered-specification.pdf: Arm & Hammer Sodium Bicarbonate USP No. 1 Powdered (reviewed 2026-01-20), assay 99.0-100.5 % NaHCO3 dry basis. INFERRED grade: the user's Arm & Hammer baking-soda box shows a Drug Facts panel but does not print \"USP\"."
+      }
+    },
+    "note": "#201 (the user, 2026-10-12): Arm & Hammer baking soda; the USP No. 1 Powdered spec is inferred from the Drug Facts panel, not printed on the box. Central = spec midpoint 99.75 % x water midpoint (1 % uptake) = 0.987525, replacing the unsourced 0.99. Normal carbonate (USP: meets test; MC grade <= 0.23 %) and decomposition to Na2CO3 (needs > 140 F or > 85 % RH) are not modelled: the one-sided bound is on issue #201.",
+    "water": {
+      "observed": "The user (2026-10-12): open box with some lumps; lumps mean caking more than water mass. Uptake 0-2 % is a judgment: below about 80 % RH moisture is under 1 % w/w and below 76 % RH the solid is stable (docs/sources/nahco3-usda-ams-2025-tr-sodium-bicarbonate-handling.pdf).",
+      "uptake": {
+        "high": 0.02,
+        "low": 0.0
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "buffer",
+  "min_name": "Min_NaHCO3",
+  "minimize": true,
+  "name": "NaHCO3",
+  "on_name": "On_NaHCO3",
+  "p_name": "P_NaHCO3",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_NaHCO3",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "HCO3_Dose_Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NaHCO3",
+  "unit": "mg"
+}

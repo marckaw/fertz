@@ -1,0 +1,98 @@
+{
+  "anchor": {
+    "column": "T",
+    "kind": "fixed",
+    "nutrient": "Si"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Si_Tech",
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional label-form reconstruction: all 7.6% Ca is treated as calcium hydroxide equivalents, 0.47% B as boric acid, and 1.0% Si as silicic acid. The user's bottle label transcribed 2026-10-08 explicitly names boric acid and calcium hydroxide; the manufacturer page names silicic acid. Chelation and finished-product neutralization are unquantified, so source-reagent identity does not establish net alkalinity. Density 1.484 g/mL is a package-weight estimate (737 g gross less 35 g assumed bottle/cap/label tare over 16 fl oz), not a vendor measurement.",
+      "included": true,
+      "sources": [
+        "docs/sources/ (bottle-label transcription, 2026-10-08)",
+        "https://agromagen.com/products/si-tech-4oz",
+        "https://agromagen.com/es/products/si-tech-16oz"
+      ],
+      "species": [
+        {
+          "moles_per_ml": 0.0056282249613254145,
+          "name": "calcium hydroxide equivalents",
+          "proton_form": "direct"
+        },
+        {
+          "moles_per_ml": 0.0006452173913043479,
+          "name": "boric acid",
+          "proton_series": {
+            "Ka": [
+              5.75e-10
+            ],
+            "charges": [
+              0,
+              -1
+            ],
+            "reference_bound_protons": 1
+          }
+        },
+        {
+          "moles_per_ml": 0.0005283865339766072,
+          "name": "silicic acid",
+          "proton_series": {
+            "Ka": [
+              1.445439770745928e-10,
+              3.7153522909717275e-14
+            ],
+            "charges": [
+              0,
+              -1,
+              -2
+            ],
+            "reference_bound_protons": 2
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.0047,
+    "Ca": 0.076,
+    "Si": 0.01
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.484,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Si_Tech",
+  "minimize": true,
+  "name": "Si Tech",
+  "on_name": "On_Si_Tech",
+  "p_name": "P_Si_Tech",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Si_Tech",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Si_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Si_Tech",
+  "unit": "mL"
+}

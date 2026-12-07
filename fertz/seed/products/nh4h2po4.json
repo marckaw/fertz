@@ -1,0 +1,96 @@
+{
+  "anchor": {
+    "column": "G",
+    "kind": "fixed",
+    "nutrient": "P"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_NH4H2PO4",
+  "chemistry": {
+    "fraction": 0.989,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "NH4+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "H2PO4-"
+      }
+    ],
+    "molar_mass": 115.025,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 1,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      },
+      {
+        "Ka": 6.2e-08,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 1
+      }
+    ]
+  },
+  "common_name": "MAP, Monoammonium Phosphate",
+  "composition": {
+    "N": 0.12,
+    "NH4": 0.12,
+    "P": 0.266265,
+    "P2O5": 0.61
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "spec",
+      "spec": {
+        "assay": {
+          "high": 1.0081967213114753,
+          "low": 0.9918032786885246
+        },
+        "source": "docs/sources/nh4h2po4-uralchem-map-12-61-product-data-sheet.pdf: N 12 +/- 0.3 %, P2O5 61 +/- 0.5 % against the record's 12-61 grade; the P2O5 band (0.9918-1.0082) is inside N's (0.975-1.025)"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_NH4H2PO4",
+  "minimize": true,
+  "name": "NH4H2PO4",
+  "on_name": "On_NH4H2PO4",
+  "p_name": "P_NH4H2PO4",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_NH4H2PO4",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "invert": true,
+            "parameter": "N_P2O5_Ideal_Ratio"
+          },
+          {
+            "parameter": "P2O5_to_P"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NH4H2PO4",
+  "unit": "mg"
+}

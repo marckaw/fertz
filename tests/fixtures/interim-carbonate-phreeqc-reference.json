@@ -1,0 +1,38 @@
+{
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; generated from interim-carbonate-phreeqc.pqi",
+  "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
+  "tolerance_relative": 0.02,
+  "note": "Paired fixed-pH solutions conserve total inorganic carbon. PHREEQC includes its own Davies speciation and minor aqueous complexes; FERTZ uses the declared analytical strength. The 2% tolerance covers that deliberate distinction.",
+  "cases": [
+    {
+      "name": "ro-dilute",
+      "hco3_mg_l": 12.6,
+      "initial_pH": 6.3,
+      "initial_strength": 0.0,
+      "target_pH": 6.0,
+      "target_strength": 0.0,
+      "phreeqc_acid_demand_eq_l": 7.20549367641941e-05,
+      "phreeqc_target_hco3_fraction": 0.30988687737319526
+    },
+    {
+      "name": "ro-salt",
+      "hco3_mg_l": 12.6,
+      "initial_pH": 6.3,
+      "initial_strength": 0.02,
+      "target_pH": 6.0,
+      "target_strength": 0.02,
+      "phreeqc_acid_demand_eq_l": 6.813795090969372e-05,
+      "phreeqc_target_hco3_fraction": 0.3367718066190854
+    },
+    {
+      "name": "tap",
+      "hco3_mg_l": 500.0,
+      "initial_pH": 7.8,
+      "initial_strength": 0.012,
+      "target_pH": 6.0,
+      "target_strength": 0.012,
+      "phreeqc_acid_demand_eq_l": 0.005399727590855433,
+      "phreeqc_target_hco3_fraction": 0.33230532199529883
+    }
+  ]
+}

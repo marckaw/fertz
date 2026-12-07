@@ -1,0 +1,56 @@
+# PHREEQC 3.7.3 carbonate-only reference cases for the 2026-09-16 interim
+# pH-model revision. Paired solutions conserve total C(4) while moving from
+# source pH to target pH 6.0. Background NaCl supplies representative ionic
+# strength without adding alkalinity. See PHREEQC_PIPELINE.md.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength dic hco3_fraction carbonate_fraction carbonate_alkalinity water_alkalinity total_alkalinity
+    -start
+    10 C = TOT("C(4)")
+    20 IF C > 0 THEN HCO3F = MOL("HCO3-") / C ELSE HCO3F = 0
+    30 IF C > 0 THEN CO3F = MOL("CO3-2") / C ELSE CO3F = 0
+    40 CALK = MOL("HCO3-") + 2 * MOL("CO3-2")
+    50 WAT = MOL("OH-") - MOL("H+")
+    60 PUNCH SIM_NO, -LA("H+"), MU, C, HCO3F, CO3F, CALK, WAT, CALK + WAT
+    -end
+
+SOLUTION 1 ro-dilute-initial
+    temp 25
+    pH 6.3
+    C(4) 0.43819417280602646 mmol/kgw as HCO3
+END
+SOLUTION 2 ro-dilute-target
+    temp 25
+    pH 6.0
+    C(4) 0.43819417280602646 mmol/kgw as HCO3
+END
+SOLUTION 3 ro-salt-initial
+    temp 25
+    pH 6.3
+    Na 20 mmol/kgw
+    Cl 20 mmol/kgw
+    C(4) 0.40824849186197537 mmol/kgw as HCO3
+END
+SOLUTION 4 ro-salt-target
+    temp 25
+    pH 6.0
+    Na 20 mmol/kgw
+    Cl 20 mmol/kgw
+    C(4) 0.40824849186197537 mmol/kgw as HCO3
+END
+SOLUTION 5 tap-initial
+    temp 25
+    pH 7.8
+    Na 12 mmol/kgw
+    Cl 12 mmol/kgw
+    C(4) 8.487849880200796 mmol/kgw as HCO3
+END
+SOLUTION 6 tap-target
+    temp 25
+    pH 6.0
+    Na 12 mmol/kgw
+    Cl 12 mmol/kgw
+    C(4) 8.487849880200796 mmol/kgw as HCO3
+END

@@ -1,0 +1,216 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Orchid_Food",
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional mass-basis charge-balance reconstruction of phosphate and ammonium from Schultz Orchid Food 20-20-15 (SPF70600; no density assumption needed -- mg-dosed, mass % is direct); reference_bound_protons=1.971413 is within 1.5% of H2PO4- with no further declared ion needed to close the residual. The balance uses only K+, NH4+ (3.8% N), NO3- (4.2% N) and phosphate: (K + NH4 - NO3)/P = 1.028587 negative charge per phosphate, so reference = 3 - 1.028587 (#200 recomputed it exactly). No metal, sulfate or chelate term enters, so it does not depend on the ingredient record. The user's container (2026-10-11) sources Fe from iron sulfate; the archived whatsinproducts ingredient record (Iron(III) EDTA, Mn/Zn EDTA, diammonium phosphate, urea phosphate, potassium nitrate, urea, copper sulfate, boric acid, diammonium molybdate) is a different formulation, so its phosphate sources are no longer evidence for this bottle. FeSO4 is charge-neutral as Fe2+ + SO4(2-) (0.0000582 mol Fe/g); counting the sulfate without Fe2+ would raise the reference by 0.0413, and Fe2+ oxidation/precipitation as Fe(OH)3 could release up to 2 H+/Fe, the same 0.0413 bound-proton equivalent (2.1%), not modeled. Regulatory analyses (SD 2020, CT 2024) match the record's NPK and micro guarantees but do not quantify the phosphate sources, so the residual remains provisional. Urea (12% of the 20% N) is non-titratable over pH 4.5-8.0 and is deliberately omitted, not zeroed by oversight. The #198 composition_evidence (assays, prior, uptake 2-8 %) scales the species with their anchor nutrients and does not move this reference; its titration band adds the Fe2+ term.",
+      "included": true,
+      "sources": [
+        "https://www.schultz.com/products/plant-food/orchid-food",
+        "https://danr.sd.gov/Agriculture/documents/FertilizerTonnageReports/2020%20fertilizer%20annual%20report%20.pdf",
+        "https://www.whatsinproducts.com/types/type_detail/1/7729/standard/Schultz%20Orchid%20Food/19-020-175/page%3A1/sort%3AChemical.chemical_name/direction%3Aasc"
+      ],
+      "species": [
+        {
+          "moles_per_g": 0.0028185145866362633,
+          "name": "phosphate",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 1.9714129154240443
+          }
+        },
+        {
+          "moles_per_g": 0.0027129873560510324,
+          "name": "ammonium",
+          "proton_series": {
+            "Ka": [
+              5.6e-10
+            ],
+            "charges": [
+              1,
+              0
+            ],
+            "reference_bound_protons": 1
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.0002,
+    "Cu": 0.0007,
+    "Fe": 0.00325,
+    "K": 0.12451499999999999,
+    "K2O": 0.15,
+    "Mn": 0.0007,
+    "Mo": 5e-06,
+    "N": 0.2,
+    "NH4": 0.038,
+    "NO3": 0.042,
+    "P": 0.0873,
+    "P2O5": 0.2,
+    "Urea": 0.12,
+    "Zn": 0.0007
+  },
+  "composition_evidence": {
+    "content": {
+      "assays": [
+        {
+          "sample": "Fert24-028",
+          "source": "docs/sources/ct-caes-tb41-fertilizer-2024.pdf",
+          "values": {
+            "B": 0.0002,
+            "Cu": 0.0006,
+            "Fe": 0.0037,
+            "K2O": 0.16,
+            "Mn": 0.0005,
+            "Mo": 2.5e-06,
+            "N": 0.203,
+            "P2O5": 0.25,
+            "Zn": 0.0007
+          },
+          "year": 2024
+        },
+        {
+          "sample": "20N009433",
+          "source": "docs/sources/sd-danr-fertilizer-annual-report-2020.pdf",
+          "values": {
+            "B": 0.0002,
+            "Cu": 0.0007,
+            "Fe": 0.0029,
+            "K2O": 0.1493,
+            "Mn": 0.0006,
+            "N": 0.2165,
+            "P2O5": 0.2195,
+            "Zn": 0.0007
+          },
+          "year": 2020
+        },
+        {
+          "sample": "0989-0032",
+          "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0989-0032)",
+          "values": {
+            "Mo": 6.58e-06,
+            "Zn": 0.000802
+          },
+          "year": 2026
+        }
+      ],
+      "basis": "assay",
+      "prior": {
+        "population": "ky_specialty"
+      }
+    },
+    "titration": {
+      "basis": "Low = record reference 1.971413. High adds Fe2+ oxidation/precipitation as Fe(OH)3, up to 2 H+ per Fe from the container's iron sulfate: 2 x 0.00325 / 55.845 / 0.002818514587 = 0.041296 bound protons (#200).",
+      "reference_bound_protons": {
+        "phosphate": {
+          "high": 2.0127089902966384,
+          "low": 1.9714129154240443
+        }
+      }
+    },
+    "water": {
+      "observed": "The user (2026-10-10): visibly damp but flows.",
+      "uptake": {
+        "high": 0.08,
+        "low": 0.02
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 0.496,
+        "low": 0.496
+      },
+      "Cd": {
+        "high": 0.484,
+        "low": 0.484
+      },
+      "Co": {
+        "high": 1.4,
+        "low": 1.4
+      },
+      "Hg": {
+        "high": 0.005,
+        "low": 0.005
+      },
+      "Mo": {
+        "high": 6.58,
+        "low": 6.58
+      },
+      "Ni": {
+        "high": 1.93,
+        "low": 1.93
+      },
+      "Pb": {
+        "high": 0.607,
+        "low": 0.607
+      },
+      "Se": {
+        "high": 1.13,
+        "low": 1.13
+      },
+      "Zn": {
+        "high": 802.0,
+        "low": 802.0
+      }
+    },
+    "note": "WSDA registrant-reported Schultz Orchid Food (registration 0989-0032); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0989-0032)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Orchid_Food",
+  "minimize": true,
+  "name": "Orchid Food",
+  "on_name": "On_Orchid_Food",
+  "p_name": "P_Orchid_Food",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Orchid_Food",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Orchid_Food",
+  "unit": "mg"
+}

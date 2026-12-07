@@ -1,0 +1,89 @@
+{
+  "anchor": {
+    "column": "G",
+    "kind": "fixed",
+    "nutrient": "P"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_KH2PO4",
+  "chemistry": {
+    "fraction": 0.997,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "K+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "H2PO4-"
+      }
+    ],
+    "molar_mass": 136.09,
+    "proton_components": [
+      {
+        "Ka": 6.2e-08,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 1
+      }
+    ]
+  },
+  "common_name": "MKP, Monopotassium Phosphate",
+  "composition": {
+    "K": 0.282234,
+    "K2O": 0.34,
+    "P": 0.22698000000000002,
+    "P2O5": 0.52
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "spec",
+      "spec": {
+        "assay": {
+          "high": 1.0192307692307692,
+          "low": 0.9807692307692307
+        },
+        "source": "docs/sources/kh2po4-uralchem-mkp-product-data-sheet.pdf: P2O5 52 +/- 1 %, K2O 34 +/- 1 % against the record's 52 % grade; the P2O5 band (0.9808-1.0192) is inside K2O's (0.9706-1.0294)"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_KH2PO4",
+  "minimize": true,
+  "name": "KH2PO4",
+  "on_name": "On_KH2PO4",
+  "p_name": "P_KH2PO4",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_KH2PO4",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "invert": true,
+            "parameter": "N_P2O5_Ideal_Ratio"
+          },
+          {
+            "parameter": "P2O5_to_P"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_KH2PO4",
+  "unit": "mg"
+}

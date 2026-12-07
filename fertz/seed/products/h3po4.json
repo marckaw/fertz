@@ -1,0 +1,165 @@
+{
+  "acid_stock": {
+    "assay": {
+      "basis": "w/w",
+      "fraction": 0.76
+    },
+    "atoms": {
+      "H": 3,
+      "O": 4,
+      "P": 1
+    },
+    "density": {
+      "g_ml": 1.585,
+      "temperature_c": 25.0
+    },
+    "formula": "H3PO4",
+    "identity": "Phosphoric acid",
+    "preparation": {
+      "kind": "commercial",
+      "provenance": "Advanced Nutrients pH-Down: label 55 % available P2O5 (minimum; the user, 2026-12-03) = 76 % w/w H3PO4 (55 % x 2 x 97.994 / 141.944); SDS 60-90 % w/w, SG < 1.58 (#217)"
+    },
+    "sources": [
+      "docs/sources/h3po4-advanced-nutrients-ph-down-sds-2017-11-03.pdf",
+      "docs/sources/h3po4-pcs-phosphoric-acid-technical-manual.pdf"
+    ],
+    "strength_range": {
+      "basis": "The user, 2026-12-03 (#217): band 76-80 % w/w; label 55 % P2O5 is a minimum (76 %), SDS gives 60-90 % and SG < 1.58. Factor on molarity (fraction x density): (0.80 x 1.629) / (0.76 x 1.585) - 1, SG 25/15.5 C at 76.00 % and 80.00 % from PCS Phosphoric Acid manual Table 2 (ASTM E 358; h3po4-pcs-phosphoric-acid-technical-manual.pdf).",
+      "rel_high": 0.0818528972272956,
+      "rel_low": 0.0
+    }
+  },
+  "anchor": {
+    "kind": "chemistry"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_H3PO4",
+  "chemistry": {
+    "acid_speciation": {
+      "species": [
+        "H3PO4",
+        "H2PO4-",
+        "HPO4-2",
+        "PO4-3"
+      ],
+      "steps": [
+        {
+          "Ka": 0.00711,
+          "deprotonated_charge": -1,
+          "protonated_charge": 0
+        },
+        {
+          "Ka": 6.32e-08,
+          "deprotonated_charge": -2,
+          "protonated_charge": -1
+        },
+        {
+          "Ka": 4.49e-13,
+          "deprotonated_charge": -3,
+          "protonated_charge": -2
+        }
+      ],
+      "strong_protons": 0
+    },
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -2,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -3,
+        "count": 1
+      }
+    ],
+    "proton_form": "other",
+    "protons": 3
+  },
+  "common_name": "Phosphoric Acid",
+  "composition": {
+    "P": 0.3160805763618181,
+    "P2O5": 0.7241250317567425
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "analog": true,
+    "analog_n": 4,
+    "analog_term": "Phosphoric",
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 2.682352941,
+        "low": 1.072941176
+      },
+      "Cd": {
+        "high": 2.682352941,
+        "low": 0.08941176471
+      },
+      "Co": {
+        "high": 4.470588235,
+        "low": 0.4470588235
+      },
+      "Hg": {
+        "high": 4.470588235,
+        "low": 0.008941176471
+      },
+      "Mo": {
+        "high": 4.470588235,
+        "low": 0.2682352941
+      },
+      "Ni": {
+        "high": 4.470588235,
+        "low": 0.4470588235
+      },
+      "Pb": {
+        "high": 4.470588235,
+        "low": 1.072941176
+      },
+      "Se": {
+        "high": 4.470588235,
+        "low": 1.877647059
+      },
+      "Zn": {
+        "high": 4.470588235,
+        "low": 0.08941176471
+      }
+    },
+    "note": "Analog: min-max over the 4 WSDA 85 % Phosphoric registrants (Two Rivers, Northstar, Haifa, Ecofusion; the user, 2026-11-22; the other Phosphoric registrants are wet-process agricultural acids), scaled by 76/85 to pH-Down's label strength (metal per unit of acid unchanged; #217, the user, 2026-12-03); unsourced for pH-Down (its SDS gives no metals). '<' = reporting limit. No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "acid",
+  "min_name": "Min_H3PO4",
+  "minimize": true,
+  "name": "H3PO4",
+  "on_name": "On_H3PO4",
+  "p_name": "P_H3PO4",
+  "purity": 0.76,
+  "push": 0,
+  "push_name": "Push_H3PO4",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_H3PO4",
+  "unit": "mL"
+}

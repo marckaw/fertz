@@ -1,0 +1,162 @@
+{
+  "acid_stock": {
+    "assay": {
+      "basis": "w/w",
+      "fraction": 0.2
+    },
+    "atoms": {
+      "H": 3,
+      "O": 4,
+      "P": 1
+    },
+    "density": {
+      "g_ml": 1.15,
+      "temperature_c": 25.0
+    },
+    "formula": "H3PO4",
+    "identity": "\"ph Down\" commercial blend (20% w/w phosphoric acid, 7.5% w/w monoammonium phosphate)",
+    "preparation": {
+      "kind": "commercial",
+      "provenance": "Issue #164: this stock's density is an engineering estimate, not a sourced/measured figure like H3PO4/H2SO4/HCl's own -- no product datasheet exists yet for the blended commercial concentrate itself. Derived by an additive excess-density approximation from each component's own aqueous dilution behavior at ~25C (~1.11 g/mL for 20% w/w H3PO4(aq), ~1.04 g/mL for 7.5% w/w NH4H2PO4(aq)): 1.00 + (1.11-1.00) + (1.04-1.00) ~= 1.15 g/mL. Replace with a real measured/vendor value when one is available -- see issue #164.",
+      "sourced": false
+    },
+    "secondary": {
+      "assay": {
+        "basis": "w/w",
+        "fraction": 0.075
+      },
+      "atoms": {
+        "H": 6,
+        "N": 1,
+        "O": 4,
+        "P": 1
+      },
+      "formula": "NH4H2PO4",
+      "nutrient_aliases": {
+        "NH4": "N"
+      }
+    },
+    "sources": [
+      "docs/issues/164-ph-down-density-estimate.md"
+    ]
+  },
+  "anchor": {
+    "kind": "chemistry"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_pH_Down",
+  "chemistry": {
+    "acid_speciation": {
+      "species": [
+        "H3PO4",
+        "H2PO4-",
+        "HPO4-2",
+        "PO4-3"
+      ],
+      "steps": [
+        {
+          "Ka": 0.00711,
+          "deprotonated_charge": -1,
+          "protonated_charge": 0
+        },
+        {
+          "Ka": 6.32e-08,
+          "deprotonated_charge": -2,
+          "protonated_charge": -1
+        },
+        {
+          "Ka": 4.49e-13,
+          "deprotonated_charge": -3,
+          "protonated_charge": -2
+        }
+      ],
+      "strong_protons": 0
+    },
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -2,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -3,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 0.319476
+      },
+      {
+        "charge": -1,
+        "count": 0.319476
+      }
+    ],
+    "proton_form": "other",
+    "protons": 3,
+    "secondary_acid_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 0.319476,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1,
+        "species": [
+          "NH4+",
+          "NH3"
+        ]
+      },
+      {
+        "Ka": 6.2e-08,
+        "count": 0.319476,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 1,
+        "species": [
+          "H2PO4-",
+          "HPO4-2"
+        ]
+      }
+    ]
+  },
+  "common_name": "\"ph Down\" (20% phosphoric acid / 7.5% MAP blend)",
+  "composition": {
+    "N": 0.009133014562051728,
+    "NH4": 0.009133014562051728,
+    "P": 0.08341215961055098,
+    "P2O5": 0.19109314916506526
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "acid",
+  "min_name": "Min_pH_Down",
+  "minimize": true,
+  "name": "ph Down",
+  "on_name": "On_pH_Down",
+  "p_name": "P_pH_Down",
+  "purity": 0.2,
+  "push": 0,
+  "push_name": "Push_pH_Down",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_pH_Down",
+  "unit": "mL"
+}

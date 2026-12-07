@@ -1,0 +1,126 @@
+{
+  "anchor": {
+    "column": "T",
+    "kind": "fixed",
+    "nutrient": "Si"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Agsil_16H",
+  "chemistry": {
+    "fraction": 0.528,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 0.7827446438911406,
+        "species": "K+"
+      },
+      {
+        "charge": -1,
+        "count": 0.7827446438911406,
+        "species": "H3SiO4-"
+      }
+    ],
+    "molar_mass": 60.08,
+    "proton_series": {
+      "Ka": [
+        1.445439770745928e-10,
+        3.7153522909717275e-14
+      ],
+      "charges": [
+        0,
+        -1,
+        -2
+      ],
+      "reference_bound_protons": 1.2172553561088595
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "K": 0.2689524,
+    "K2O": 0.324,
+    "Si": 0.2467872
+  },
+  "composition_evidence": {
+    "water": {
+      "observed": "The user (2026-10-10): soft lumps pre-dating a dried desiccant pack; irreversible CO2 pickup is a pH-band item (phase 4).",
+      "uptake": {
+        "high": 0.05,
+        "low": 0.0
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Cd": {
+        "high": 0.5,
+        "low": 0.5
+      },
+      "Co": {
+        "high": 0.5,
+        "low": 0.5
+      },
+      "Hg": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Mo": {
+        "high": 0.3,
+        "low": 0.3
+      },
+      "Ni": {
+        "high": 0.2,
+        "low": 0.2
+      },
+      "Pb": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Se": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Zn": {
+        "high": 3.0,
+        "low": 3.0
+      }
+    },
+    "note": "WSDA registrant-reported PQ Corporation Agsil 16H (registration 0260-0007); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0260-0007)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Agsil_16H",
+  "minimize": false,
+  "name": "Agsil 16H",
+  "on_name": "On_Agsil_16H",
+  "p_name": "P_Agsil_16H",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Agsil_16H",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Si_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Agsil_16H",
+  "unit": "mg"
+}

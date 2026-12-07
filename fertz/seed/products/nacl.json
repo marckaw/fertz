@@ -1,0 +1,97 @@
+{
+  "anchor": {
+    "cases": [
+      {
+        "column": "W",
+        "nutrient": "Cl",
+        "when": {
+          "terms": [
+            {
+              "factors": [
+                {
+                  "parameter": "Cl_Min_Norm"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "column": "U",
+        "nutrient": "Na",
+        "when": {
+          "terms": [
+            {
+              "factors": [
+                {
+                  "parameter": "Na_Min_Norm"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "kind": "conditional"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_NaCl",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "Na+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "Cl-"
+      }
+    ],
+    "molar_mass": 58.44
+  },
+  "common_name": "Table Salt",
+  "composition": {
+    "Cl": 0.6066,
+    "Na": 0.3934
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "product",
+  "min_name": "Min_NaCl",
+  "minimize": true,
+  "name": "NaCl",
+  "on_name": "On_NaCl",
+  "p_name": "P_NaCl",
+  "purity": 0.995,
+  "push": 0,
+  "push_name": "Push_NaCl",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Na_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "Cl_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NaCl",
+  "unit": "mg"
+}

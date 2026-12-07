@@ -1,0 +1,89 @@
+{
+  "anchor": {
+    "column": "I",
+    "kind": "fixed",
+    "nutrient": "K"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_K2SO4_2MgSO4",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "K+"
+      },
+      {
+        "charge": 2,
+        "count": 2,
+        "species": "Mg+2"
+      },
+      {
+        "charge": -2,
+        "count": 3,
+        "species": "SO4-2"
+      }
+    ],
+    "molar_mass": 414.99,
+    "proton_components": [
+      {
+        "Ka": 0.012,
+        "count": 3,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Sul-Po-Mag, K-Mag, Langbeinite",
+  "composition": {
+    "K": 0.1826,
+    "K2O": 0.22,
+    "Mg": 0.11,
+    "S": 0.22
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_K2SO4_2MgSO4",
+  "minimize": true,
+  "name": "K2SO4.2MgSO4",
+  "on_name": "On_K2SO4_2MgSO4",
+  "p_name": "P_K2SO4_2MgSO4",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_K2SO4_2MgSO4",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_K2SO4_2MgSO4",
+  "unit": "mg"
+}

@@ -1,0 +1,28 @@
+{
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; generated from issue73-phreeqc-borate.pqi",
+  "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
+  "tolerance_relative": 0.001,
+  "note": "fertz's borate proton_component (Ka = 10^-9.24, reference_bound_protons = 0.5) and phreeqc.dat's own H3BO3 = H2BO3- + H+ reaction (-log_k -9.24) use the same constant; this checks the activity/equilibrium mechanics around it, not a different Ka.",
+  "borate": [
+    {
+      "pH": 6.0,
+      "ionic_strength": 0.0005008126899901013,
+      "protonated_fraction": 0.9994099605406473
+    },
+    {
+      "pH": 8.0,
+      "ionic_strength": 0.0005284163330947972,
+      "protonated_fraction": 0.9442166863634565
+    },
+    {
+      "pH": 9.24,
+      "ionic_strength": 0.0007630094913394037,
+      "protonated_fraction": 0.49213209120236123
+    },
+    {
+      "pH": 11.0,
+      "ionic_strength": 0.0015205459763650666,
+      "protonated_fraction": 0.016359699669456402
+    }
+  ]
+}

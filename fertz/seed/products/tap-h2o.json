@@ -1,0 +1,154 @@
+{
+  "anchor": null,
+  "base_water": true,
+  "bounce": false,
+  "bounce_name": "Bounce_Tap_H2O",
+  "carbonate": {
+    "alkalinity_basis": "unmeasured; HCO3 remains a conditional charge-balance estimate",
+    "alkalinity_mg_l_as_caco3": null,
+    "initial_pH": {
+      "basis": "estimated from a municipal water quality report, not reported by the utility",
+      "value": 7.8
+    }
+  },
+  "chemistry": {
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      }
+    ],
+    "molar_mass": 61.02,
+    "proton_components": [
+      {
+        "count": 1,
+        "deprotonated_charge": -1,
+        "pKa_name": "HCO3_pKa",
+        "protonated_charge": 0,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.05,
+    "Ca": 118.0,
+    "Cl": 85.0,
+    "Co": 0.0015,
+    "Cu": 0.03,
+    "Fe": 0.08,
+    "HCO3": 500.0,
+    "K": 2.5,
+    "K2O": 3.011685339115769,
+    "Mg": 37.0,
+    "Mn": 0.05,
+    "Mo": 0.003,
+    "N": 0.15,
+    "NO3": 0.4426,
+    "Na": 52.0,
+    "P": 0.4,
+    "P2O5": 0.9163802978235969,
+    "S": 11.0,
+    "Zn": 0.02
+  },
+  "composition_high": {
+    "B": 0.15,
+    "Ca": 125.0,
+    "Cl": 110.0,
+    "Co": 0.004,
+    "Cu": 0.07,
+    "Fe": 0.2,
+    "HCO3": 570.0,
+    "K": 5.0,
+    "K2O": 6.023370678231538,
+    "Mg": 41.0,
+    "Mn": 0.2,
+    "Mo": 0.008,
+    "N": 0.5,
+    "NO3": 1.7705,
+    "Na": 65.0,
+    "P": 1.0,
+    "P2O5": 2.290950744558992,
+    "S": 15.0,
+    "Zn": 0.08
+  },
+  "composition_low": {
+    "B": 0.02,
+    "Ca": 110.0,
+    "Cl": 65.0,
+    "Co": 0.0005,
+    "Cu": 0.01,
+    "Fe": 0.02,
+    "HCO3": 440.0,
+    "K": 1.0,
+    "K2O": 1.2046741356463078,
+    "Mg": 33.0,
+    "Mn": 0.01,
+    "Mo": 0.001,
+    "N": 0.0,
+    "NO3": 0.0,
+    "Na": 40.0,
+    "P": 0.1,
+    "P2O5": 0.22909507445589922,
+    "S": 9.0,
+    "Zn": 0.005
+  },
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "status": "non_detect"
+      },
+      "Cd": {
+        "status": "no_data"
+      },
+      "Co": {
+        "status": "in_composition"
+      },
+      "Hg": {
+        "status": "no_data"
+      },
+      "Mo": {
+        "status": "in_composition"
+      },
+      "Ni": {
+        "status": "no_data"
+      },
+      "Pb": {
+        "status": "no_data"
+      },
+      "Se": {
+        "status": "no_data"
+      },
+      "Zn": {
+        "status": "in_composition"
+      }
+    },
+    "note": "As: non-detect, reporting limit unknown. Pb: no data (household lead-and-copper sampling only, not source water). Co, Mo and Zn are in the modelled composition. Delivered totals count products only.",
+    "source": "municipal water quality report"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "water",
+  "min_name": "Min_Tap_H2O",
+  "minimize": false,
+  "name": "Tap H2O",
+  "on_name": "On_Tap_H2O",
+  "p_name": "P_Tap_H2O",
+  "purity": null,
+  "push": 0,
+  "push_name": "Push_Tap_H2O",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Tap_H2O",
+  "supplemental_water": false,
+  "unit": "qts"
+}

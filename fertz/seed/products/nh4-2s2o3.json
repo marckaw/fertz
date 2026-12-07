@@ -1,0 +1,114 @@
+{
+  "anchor": {
+    "cases": [
+      {
+        "column": "E",
+        "nutrient": "N",
+        "when": {
+          "terms": [
+            {
+              "factors": [
+                {
+                  "parameter": "N_Abs"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "column": "L",
+        "nutrient": "S",
+        "when": {
+          "terms": [
+            {
+              "factors": [
+                {
+                  "parameter": "S_Min_Norm"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "kind": "conditional"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_NH42S2O3",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "NH4+"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "S2O3-2"
+      }
+    ],
+    "molar_mass": 148.21,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 2,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      },
+      {
+        "Ka": 0.03,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "ATS, Ammonium Thiosulfate",
+  "composition": {
+    "N": 0.12,
+    "NH4": 0.12,
+    "S": 0.26
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_NH42S2O3",
+  "minimize": true,
+  "name": "(NH4)2S2O3",
+  "on_name": "On_NH42S2O3",
+  "p_name": "P_NH42S2O3",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_NH42S2O3",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "S_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NH42S2O3",
+  "unit": "mg"
+}

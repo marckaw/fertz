@@ -1,0 +1,177 @@
+{
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; phreeqc-pipeline/generate_issue205_ion_pair_fixture.py",
+  "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
+  "speciation_tolerance_points": 0.8,
+  "recipe_gap_limit": 0.012,
+  "note": "speciation: PHREEQC's division of each total in three constructed mixes at pH 6. recipes: acid PHREEQC needs for the target pH against the model's, for the saved recipes at generation time; gap = model / PHREEQC - 1.",
+  "speciation": [
+    {
+      "name": "leafy-like",
+      "pH": 6.0,
+      "ionic_strength": 0.023658487436126762,
+      "totals_mol_kgw": {
+        "calcium": 0.004000000000000002,
+        "magnesium": 0.0019999999999999996,
+        "sulfate": 0.001999999999999999,
+        "phosphate": 0.0010000000000000013,
+        "carbon": 0.0005000000000000003
+      },
+      "shares": {
+        "calcium_free": 0.9022536249639971,
+        "magnesium_free": 0.8739890689877832,
+        "sulfate_paired": 0.24604189673844462,
+        "phosphate_h2po4_pairs": 0.06634176608498975,
+        "phosphate_hpo4_pairs": 0.0779783952468785,
+        "phosphate_h2po4_free": 0.7800654364038451,
+        "phosphate_hpo4_free": 0.07481806282764716,
+        "carbon_hco3_pairs": 0.01270623591162824,
+        "carbon_hco3_free": 0.33564682162250564
+      },
+      "left_out_shares": {
+        "sulfate_free": 0.7367874001691003,
+        "KSO4-_of_sulfate": 0.01712299581919005,
+        "KHPO4-_of_phosphate": 0.0004835660800970961
+      }
+    },
+    {
+      "name": "dilute",
+      "pH": 6.0,
+      "ionic_strength": 0.008238096558337621,
+      "totals_mol_kgw": {
+        "calcium": 0.0013000000000000008,
+        "magnesium": 0.0006999999999999999,
+        "sulfate": 0.0007000000000000004,
+        "phosphate": 0.00029999999999999954,
+        "carbon": 0.00019999999999999982
+      },
+      "shares": {
+        "calcium_free": 0.9428000226057147,
+        "magnesium_free": 0.925783188058245,
+        "sulfate_paired": 0.1488504310982612,
+        "phosphate_h2po4_pairs": 0.031268214895181126,
+        "phosphate_hpo4_pairs": 0.03882318895351218,
+        "phosphate_h2po4_free": 0.8589924629557499,
+        "phosphate_hpo4_free": 0.07051178921890712,
+        "carbon_hco3_pairs": 0.0052561082275240315,
+        "carbon_hco3_free": 0.32639058546647526
+      },
+      "left_out_shares": {
+        "sulfate_free": 0.8429783454936766,
+        "KSO4-_of_sulfate": 0.008108460369794882,
+        "KHPO4-_of_phosphate": 0.00018835567473309895
+      }
+    },
+    {
+      "name": "strong",
+      "pH": 6.0,
+      "ionic_strength": 0.04347730409198505,
+      "totals_mol_kgw": {
+        "calcium": 0.008000000000000005,
+        "magnesium": 0.003999999999999997,
+        "sulfate": 0.006000000000000002,
+        "phosphate": 0.002000000000000002,
+        "carbon": 0.002999999999999996
+      },
+      "shares": {
+        "calcium_free": 0.8249110825891174,
+        "magnesium_free": 0.7792642559007951,
+        "sulfate_paired": 0.3022674529816042,
+        "phosphate_h2po4_pairs": 0.09589077889140847,
+        "phosphate_hpo4_pairs": 0.1081132044737188,
+        "phosphate_h2po4_free": 0.7176057181943707,
+        "phosphate_hpo4_free": 0.07728955125454144,
+        "carbon_hco3_pairs": 0.020377402365769223,
+        "carbon_hco3_free": 0.3420916030628475
+      },
+      "left_out_shares": {
+        "sulfate_free": 0.6755898971215171,
+        "KSO4-_of_sulfate": 0.022103134564067,
+        "KHPO4-_of_phosphate": 0.000704524450017545
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "recipe": "LEAFY-100",
+      "layers": [
+        "LEAFY",
+        "100"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 18.92705,
+      "co2_exchange_fraction": 0.9,
+      "base_eq": 0.035568394508190465,
+      "dic_mol": 0.025109989579062512,
+      "model_ionic_strength": 0.01157697377289068,
+      "fresh": {
+        "model_acid_eq": 0.01719643879044609,
+        "phreeqc_acid_eq": 0.01728690133625263,
+        "gap": -0.005233011055418624,
+        "phreeqc_pH_at_model_acid": 6.005959045494662,
+        "phreeqc_ionic_strength": 0.011456854656478273
+      },
+      "exchanged": {
+        "model_acid_eq": 0.024692420501863113,
+        "phreeqc_acid_eq": 0.024759806279053678,
+        "gap": -0.0027215793383477127,
+        "phreeqc_pH_at_model_acid": 6.01795974983676,
+        "phreeqc_ionic_strength": 0.011533575065686816
+      }
+    },
+    {
+      "recipe": "SUCCZ-60",
+      "layers": [
+        "SUCCZ",
+        "60"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 22.71246,
+      "co2_exchange_fraction": 0.9,
+      "base_eq": 0.03191351801440814,
+      "dic_mol": 0.030131987494875015,
+      "model_ionic_strength": 0.00760504447473347,
+      "fresh": {
+        "model_acid_eq": 0.014887667375271953,
+        "phreeqc_acid_eq": 0.014949013439683963,
+        "gap": -0.004103686484698721,
+        "phreeqc_pH_at_model_acid": 6.003644274060799,
+        "phreeqc_ionic_strength": 0.007502369825697489
+      },
+      "exchanged": {
+        "model_acid_eq": 0.023736094830951474,
+        "phreeqc_acid_eq": 0.023767123017204277,
+        "gap": -0.001305508715983117,
+        "phreeqc_pH_at_model_acid": 6.009610888653983,
+        "phreeqc_ionic_strength": 0.007605053020475458
+      }
+    },
+    {
+      "recipe": "SUCCZ-60-ACID",
+      "layers": [
+        "SUCCZ",
+        "60",
+        "ACID"
+      ],
+      "target_pH": 6.0,
+      "volume_l": 22.71246,
+      "co2_exchange_fraction": 0.9,
+      "base_eq": 0.022074154548112075,
+      "dic_mol": 0.030131987494875015,
+      "model_ionic_strength": 0.006942479946020283,
+      "fresh": {
+        "model_acid_eq": 0.012132252146417024,
+        "phreeqc_acid_eq": 0.012187644370937528,
+        "gap": -0.004544949198927339,
+        "phreeqc_pH_at_model_acid": 6.0034160339440605,
+        "phreeqc_ionic_strength": 0.006883597628784017
+      },
+      "exchanged": {
+        "model_acid_eq": 0.020954330385422156,
+        "phreeqc_acid_eq": 0.020983134111717497,
+        "gap": -0.0013727084877780404,
+        "phreeqc_pH_at_model_acid": 6.0090057041471985,
+        "phreeqc_ionic_strength": 0.00694758652847467
+      }
+    }
+  ]
+}

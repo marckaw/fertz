@@ -1,0 +1,62 @@
+{
+  "anchor": {
+    "column": "I",
+    "kind": "fixed",
+    "nutrient": "K"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_KOH",
+  "chemistry": {
+    "fraction": 1,
+    "molar_mass": 56.11,
+    "proton_form": "direct"
+  },
+  "common_name": "Caustic Potash",
+  "composition": {
+    "K": 0.6969,
+    "K2O": 0.8395374051319118
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_KOH",
+  "minimize": true,
+  "name": "KOH",
+  "on_name": "On_KOH",
+  "p_name": "P_KOH",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_KOH",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_KOH",
+  "unit": "mg"
+}

@@ -1,0 +1,87 @@
+{
+  "anchor": {
+    "column": "K",
+    "kind": "fixed",
+    "nutrient": "Mg"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Epsom_Salts",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 2,
+        "count": 1,
+        "species": "Mg+2"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "SO4-2"
+      }
+    ],
+    "molar_mass": 246.5,
+    "proton_components": [
+      {
+        "Ka": 0.012,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Epsom Salt",
+  "composition": {
+    "Mg": 0.09861,
+    "S": 0.1301
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Epsom_Salts",
+  "minimize": true,
+  "name": "MgSO4.7H2O",
+  "on_name": "On_Epsom_Salts",
+  "p_name": "P_Epsom_Salts",
+  "purity": 0.95,
+  "push": 0,
+  "push_name": "Push_Epsom_Salts",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Mg_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "N_Min_Norm"
+          },
+          {
+            "parameter": "MgN_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Epsom_Salts",
+  "unit": "mg"
+}

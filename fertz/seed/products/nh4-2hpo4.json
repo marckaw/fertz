@@ -1,0 +1,92 @@
+{
+  "anchor": {
+    "column": "G",
+    "kind": "fixed",
+    "nutrient": "P"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_NH42HPO4",
+  "chemistry": {
+    "fraction": 0.856,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "NH4+"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "HPO4-2"
+      }
+    ],
+    "molar_mass": 132.06,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 2,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      },
+      {
+        "Ka": 6.2e-08,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "DAP, Diammonium Phosphate",
+  "composition": {
+    "N": 0.18,
+    "NH4": 0.18,
+    "P": 0.20079,
+    "P2O5": 0.46
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_NH42HPO4",
+  "minimize": true,
+  "name": "(NH4)2HPO4",
+  "on_name": "On_NH42HPO4",
+  "p_name": "P_NH42HPO4",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_NH42HPO4",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "invert": true,
+            "parameter": "N_P2O5_Ideal_Ratio"
+          },
+          {
+            "parameter": "P2O5_to_P"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NH42HPO4",
+  "unit": "mg"
+}

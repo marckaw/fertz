@@ -1,0 +1,55 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Urea",
+  "chemistry": {
+    "fraction": 0.99,
+    "molar_mass": 60.06
+  },
+  "common_name": null,
+  "composition": {
+    "N": 0.46,
+    "Urea": 0.46
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Urea",
+  "minimize": true,
+  "name": "Urea",
+  "on_name": "On_Urea",
+  "p_name": "P_Urea",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Urea",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Urea",
+  "unit": "mg"
+}

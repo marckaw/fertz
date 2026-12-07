@@ -1,0 +1,20 @@
+{
+  "On_Tap_H2O": {
+    "value": true
+  },
+  "On_RO_H2O_Inferred": {
+    "value": true
+  },
+  "P_Tap_H2O": {
+    "value": 0.4
+  },
+  "P_RO_H2O_Inferred": {
+    "value": 0.6
+  },
+  "Static_Tap_H2O": {
+    "value": false
+  },
+  "Static_RO_H2O_Inferred": {
+    "value": true
+  }
+}

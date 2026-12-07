@@ -1,0 +1,168 @@
+{
+  "anchor": null,
+  "base_water": true,
+  "bounce": true,
+  "bounce_name": "Bounce_RO_H2O",
+  "carbonate": {
+    "alkalinity_basis": "unmeasured; enter a measured value here when a representative RO titration is available",
+    "alkalinity_mg_l_as_caco3": null,
+    "initial_pH": {
+      "basis": "estimated from a municipal water quality report, not measured",
+      "value": 6.3
+    },
+    "stress_hco3_ppm": [
+      4.71,
+      12.6,
+      20.8,
+      50.0,
+      85.5
+    ],
+    "stress_initial_pH": [
+      5.5,
+      6.3,
+      7.0
+    ]
+  },
+  "chemistry": {
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      }
+    ],
+    "molar_mass": 61.02,
+    "proton_components": [
+      {
+        "count": 1,
+        "deprotonated_charge": -1,
+        "pKa_name": "HCO3_pKa",
+        "protonated_charge": 0,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.038,
+    "Ca": 2.95,
+    "Cl": 4.67,
+    "Co": 0.0001,
+    "Cu": 0.0011,
+    "Fe": 0.0028,
+    "HCO3": 12.6,
+    "K": 0.137,
+    "K2O": 0.16504035658354418,
+    "Mg": 0.925,
+    "Mn": 0.0018,
+    "Mo": 0.0001,
+    "N": 0.016,
+    "NO3": 0.0487,
+    "Na": 2.86,
+    "P": 0.008,
+    "P2O5": 0.018327605956471937,
+    "S": 0.193,
+    "Zn": 0.0007
+  },
+  "composition_high": {
+    "B": 0.15,
+    "Ca": 5.0,
+    "Cl": 8.8,
+    "Co": 0.0002,
+    "Cu": 0.0035,
+    "Fe": 0.01,
+    "HCO3": 20.8,
+    "K": 0.4,
+    "K2O": 0.48186965425852313,
+    "Mg": 1.64,
+    "Mn": 0.01,
+    "Mo": 0.0004,
+    "N": 0.075,
+    "NO3": 0.2656,
+    "Na": 5.2,
+    "P": 0.03,
+    "P2O5": 0.06872852233676975,
+    "S": 0.45,
+    "Zn": 0.004
+  },
+  "composition_low": {
+    "B": 0.01,
+    "Ca": 1.1,
+    "Cl": 1.95,
+    "Co": 0.0,
+    "Cu": 0.0002,
+    "Fe": 0.0004,
+    "HCO3": 4.71,
+    "K": 0.03,
+    "K2O": 0.03614022406938923,
+    "Mg": 0.33,
+    "Mn": 0.0002,
+    "Mo": 0.0,
+    "N": 0.0,
+    "NO3": 0.0,
+    "Na": 1.2,
+    "P": 0.001,
+    "P2O5": 0.002290950744558992,
+    "S": 0.045,
+    "Zn": 0.0001
+  },
+  "extra_on_name": "On_Extra_RO_H2O",
+  "extra_p_name": "P_Extra_RO_H2O",
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "status": "no_data"
+      },
+      "Cd": {
+        "status": "no_data"
+      },
+      "Co": {
+        "status": "in_composition"
+      },
+      "Hg": {
+        "status": "no_data"
+      },
+      "Mo": {
+        "status": "in_composition"
+      },
+      "Ni": {
+        "status": "no_data"
+      },
+      "Pb": {
+        "status": "no_data"
+      },
+      "Se": {
+        "status": "no_data"
+      },
+      "Zn": {
+        "status": "in_composition"
+      }
+    },
+    "note": "No impurity-metal data for this water beyond Co, Mo and Zn, which are already in the modelled composition. Delivered totals count products only.",
+    "source": "municipal water quality report"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "water",
+  "min_name": "Min_RO_H2O",
+  "minimize": false,
+  "name": "RO H2O",
+  "on_name": "On_RO_H2O",
+  "p_name": "P_RO_H2O",
+  "purity": null,
+  "push": 0,
+  "push_name": "Push_RO_H2O",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_RO_H2O",
+  "supplemental_water": true,
+  "unit": "qts"
+}

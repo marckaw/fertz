@@ -1,0 +1,40 @@
+{
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; generated from issue165-phreeqc.pqi",
+  "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
+  "tolerance_relative": 0.02,
+  "note": "Fixed-pH, 1 mmol/kgw C(4) reference states. Carbonate- and bicarbonate-reference acid demand is the selected initial alkalinity (2 or 1 eq/mol) minus PHREEQC target carbonate plus water alkalinity. FERTZ deliberately uses the declared analytical strength (0 or 0.02), omitting unknown blend counterions.",
+  "cases": [
+    {
+      "name": "dilute-pH6",
+      "target_pH": 6.0,
+      "target_strength": 0.0,
+      "phreeqc_dic_mol_l": 0.001,
+      "phreeqc_carbonate_alkalinity_eq_l": 0.0003109388695530693,
+      "phreeqc_water_alkalinity_eq_l": -1.003977163699186e-06
+    },
+    {
+      "name": "salt-pH6",
+      "target_pH": 6.0,
+      "target_strength": 0.02,
+      "phreeqc_dic_mol_l": 0.001,
+      "phreeqc_carbonate_alkalinity_eq_l": 0.0003368772545767754,
+      "phreeqc_water_alkalinity_eq_l": -1.1129635271749046e-06
+    },
+    {
+      "name": "dilute-pH8",
+      "target_pH": 8.0,
+      "target_strength": 0.0,
+      "phreeqc_dic_mol_l": 0.001,
+      "phreeqc_carbonate_alkalinity_eq_l": 0.0009835788083016757,
+      "phreeqc_water_alkalinity_eq_l": 1.0280677635376944e-06
+    },
+    {
+      "name": "salt-pH8",
+      "target_pH": 8.0,
+      "target_strength": 0.02,
+      "phreeqc_dic_mol_l": 0.001,
+      "phreeqc_carbonate_alkalinity_eq_l": 0.0009781673349710431,
+      "phreeqc_water_alkalinity_eq_l": 1.1572719678705595e-06
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "anchor": {
+    "column": "M",
+    "kind": "fixed",
+    "nutrient": "B"
+  },
+  "bounce": true,
+  "bounce_name": "Bounce_Na2B4O7_10H2O",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "Na+"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "B4O7-2"
+      }
+    ],
+    "molar_mass": 381.37,
+    "proton_components": [
+      {
+        "Ka": 5.754399373371567e-10,
+        "count": 4,
+        "deprotonated_charge": -1,
+        "protonated_charge": 0,
+        "reference_bound_protons": 0.5
+      }
+    ]
+  },
+  "common_name": "Borax",
+  "composition": {
+    "B": 0.1134,
+    "Na": 0.1206
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    },
+    "water": {
+      "efflorescence": {
+        "high": 0.1,
+        "low": 0.0
+      },
+      "observed": "The user (2026-10-10): powder in an open box."
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "analog": true,
+    "analog_n": 1,
+    "analog_term": "Borax",
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 3.0,
+        "low": 3.0
+      },
+      "Cd": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Co": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Hg": {
+        "high": 0.05,
+        "low": 0.05
+      },
+      "Mo": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Ni": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Pb": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Se": {
+        "high": 2.5,
+        "low": 2.5
+      },
+      "Zn": {
+        "high": 1.0,
+        "low": 1.0
+      }
+    },
+    "note": "Analog: US Borax Granubor Sodium Borate 15% B (WSDA 3830-0003) stands in for the user's 20 Mule Team borax. No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "product",
+  "min_name": "Min_Na2B4O7_10H2O",
+  "minimize": true,
+  "name": "Na2B4O7.10H2O",
+  "on_name": "On_Na2B4O7_10H2O",
+  "p_name": "P_Na2B4O7_10H2O",
+  "purity": 0.99,
+  "push": 0,
+  "push_name": "Push_Na2B4O7_10H2O",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "B_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "total": "Ca"
+          },
+          {
+            "parameter": "BCa_Ideal_Ratio_Min"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Na2B4O7_10H2O",
+  "unit": "mg"
+}

@@ -1,0 +1,11 @@
+{
+  "Fe_Min": {
+    "value": 2
+  },
+  "K2O_N_Ratio_Max": {
+    "value": 1.6
+  },
+  "K2O_N_Ratio_Min": {
+    "value": 0.67
+  }
+}

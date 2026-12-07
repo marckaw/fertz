@@ -1,0 +1,46 @@
+{
+  "generator": "PHREEQC 3.7.3 via phreeqpy 0.6.0; generated from issue74-phreeqc.pqi",
+  "database": "phreeqc.dat from the official USGS phreeqc3 v3.7.3 distribution",
+  "tolerance_relative": 0.02,
+  "note": "The 2% tolerance covers PHREEQC's database and activity treatment versus fertz's simplified extended-Debye-Huckel-shaped coefficient. Fractions include the listed alkali complexes in their matching proton-release state.",
+  "sulfate": [
+    {
+      "pH": 1.0,
+      "ionic_strength": 0.06085910116432995,
+      "fractions": {"HSO4": 0.8389908021839673, "SO4": 0.1610091978160328},
+      "mean_release": 1.1610091978160328
+    },
+    {
+      "pH": 2.0,
+      "ionic_strength": 0.007783900677267247,
+      "fractions": {"HSO4": 0.4242596559874597, "SO4": 0.5757403440125404},
+      "mean_release": 1.5757403440125404
+    },
+    {
+      "pH": 6.0,
+      "ionic_strength": 0.002984773775372593,
+      "fractions": {"HSO4": 8.089025061392499e-05, "SO4": 0.9999191097493861},
+      "mean_release": 1.9999191097493865
+    }
+  ],
+  "phosphate": [
+    {
+      "pH": 3.0,
+      "ionic_strength": 0.0009547420540946403,
+      "fractions": {"H3PO4": 0.12450529289711414, "H2PO4": 0.8754344129073708, "HPO4": 6.029419548268034e-05, "PO4": 3.2402788967598765e-14},
+      "mean_release": 0.8755550012984333
+    },
+    {
+      "pH": 6.0,
+      "ionic_strength": 0.0005952099447515603,
+      "fractions": {"H3PO4": 0.0001341563399723269, "H2PO4": 0.9366937134174683, "HPO4": 0.06317209749494855, "PO4": 3.274761074977186e-08},
+      "mean_release": 1.0630380066501977
+    },
+    {
+      "pH": 10.0,
+      "ionic_strength": 0.0020656088362143664,
+      "fractions": {"H3PO4": 1.9292864808261465e-11, "H2PO4": 0.0013773808214845734, "HPO4": 0.9928487386798637, "PO4": 0.005773880479358795},
+      "mean_release": 2.0043964996192885
+    }
+  ]
+}

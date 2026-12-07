@@ -1,0 +1,35 @@
+{
+  "On_CaCl2": {
+    "value": true
+  },
+  "On_K2S2O3": {
+    "value": true
+  },
+  "On_K2SO4": {
+    "value": true
+  },
+  "On_K2SO4_2MgSO4": {
+    "value": true
+  },
+  "On_KH2PO4": {
+    "value": true
+  },
+  "On_KOH": {
+    "value": true
+  },
+  "On_NH42HPO4": {
+    "value": true
+  },
+  "On_NH42S2O3": {
+    "value": true
+  },
+  "On_NH4H2PO4": {
+    "value": true
+  },
+  "On_NH4NO3": {
+    "value": true
+  },
+  "On_Urea": {
+    "value": true
+  }
+}

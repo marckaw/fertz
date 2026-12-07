@@ -1,0 +1,116 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Expert_Plant_Food",
+  "chelates": {
+    "Fe": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA; issue #134 Findings)."
+    },
+    "Mn": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA; issue #134 Findings)."
+    }
+  },
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional current-label reconstruction for Miracle-Gro Water Soluble All Purpose Plant Food 24-8-16. The label's 3.5% ammoniacal N and ammonium sulfate as its only ammoniacal source fix 4.005583% S. Central phosphate assumes potassium phosphate is KH2PO4 and splits total P 50/50 molar between urea phosphate and KH2PO4, giving reference_bound_protons=2.5; the remaining label K is KCl, giving 10.044804% Cl. This is a working pH curve, not a titration; the phosphate split leaves plausible Cl 8.046-12.043%. The unrelated 2013 24-8-16 SDS is intentionally not used.",
+      "included": true,
+      "sources": [
+        "https://smg.widen.net/view/pdf/jtkbj12ndo/T68792_1001233_SH1181_022219_CFL.pdf?t.download=true&u=u83hmm"
+      ],
+      "species": [
+        {
+          "moles_per_g": 0.0011274058346545052,
+          "name": "phosphate",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 2.5
+          }
+        },
+        {
+          "moles_per_g": 0.0024988041437312147,
+          "name": "ammonium",
+          "proton_series": {
+            "Ka": [
+              5.6e-10
+            ],
+            "charges": [
+              1,
+              0
+            ],
+            "reference_bound_protons": 1
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.0002,
+    "Cu": 0.0007,
+    "Fe": 0.0015,
+    "K": 0.132816,
+    "K2O": 0.16,
+    "Mn": 0.0005,
+    "Mo": 5e-06,
+    "N": 0.24,
+    "NH4": 0.035,
+    "P": 0.03492,
+    "P2O5": 0.08,
+    "S": 0.04005583,
+    "Cl": 0.10044804,
+    "Urea": 0.205,
+    "Zn": 0.0006
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Expert_Plant_Food",
+  "minimize": true,
+  "name": "Expert Plant Food",
+  "on_name": "On_Expert_Plant_Food",
+  "p_name": "P_Expert_Plant_Food",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Expert_Plant_Food",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Expert_Plant_Food",
+  "unit": "mg"
+}

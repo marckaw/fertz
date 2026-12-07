@@ -1,0 +1,81 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_NH4NO3",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "NH4+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "NO3-"
+      }
+    ],
+    "molar_mass": 80.043,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 1,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      }
+    ]
+  },
+  "common_name": "Ammonium Nitrate",
+  "composition": {
+    "N": 0.35,
+    "NH4": 0.175,
+    "NO3": 0.175
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "spec",
+      "spec": {
+        "assay": {
+          "high": 1.0204081632653061,
+          "low": 1.0
+        },
+        "source": "docs/sources/nh4no3-cf-industries-fertilizer-sds-2024-02-15.pdf: ammonium nitrate 98-100 % w/w; record purity 0.98 is the floor"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_NH4NO3",
+  "minimize": true,
+  "name": "NH4NO3",
+  "on_name": "On_NH4NO3",
+  "p_name": "P_NH4NO3",
+  "purity": 0.98,
+  "push": 0,
+  "push_name": "Push_NH4NO3",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NH4NO3",
+  "unit": "mg"
+}

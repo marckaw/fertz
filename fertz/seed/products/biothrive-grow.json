@@ -1,0 +1,84 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_BioThrive_Grow",
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional current-SDS reconstruction. The 2026 SDS lists 1-5% phosphoric acid; the 4-3-3 label caps pure H3PO4 at 4.143% from total P. Central 2.5715% H3PO4 is the midpoint of the feasible 1.000-4.143% interval. Organic acids, hydrolysate/vinasse/molasses, and rock phosphate remain omitted, so this is not a physical titration.",
+      "included": true,
+      "sources": [
+        "https://generalhydroponics.com/cdn/shop/files/BIOTHRIVE_GROW_4-3-3-SDS.pdf"
+      ],
+      "species": [
+        {
+          "moles_per_ml": 0.00032408132130538604,
+          "name": "phosphoric acid",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 3
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "K": 0.024902999999999998,
+    "K2O": 0.03,
+    "Mg": 0.005,
+    "Mo": 2e-05,
+    "N": 0.04,
+    "P": 0.013094999999999999,
+    "P2O5": 0.03,
+    "S": 0.01
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.235,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_BioThrive_Grow",
+  "minimize": true,
+  "name": "BioThrive Grow",
+  "on_name": "On_BioThrive_Grow",
+  "p_name": "P_BioThrive_Grow",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_BioThrive_Grow",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_BioThrive_Grow",
+  "unit": "mL"
+}

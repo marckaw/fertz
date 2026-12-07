@@ -1,0 +1,147 @@
+{
+  "acid_stock": {
+    "assay": {
+      "basis": "w/w",
+      "fraction": 0.932
+    },
+    "atoms": {
+      "H": 2,
+      "O": 4,
+      "S": 1
+    },
+    "density": {
+      "g_ml": 1.8336,
+      "temperature_c": 15.6
+    },
+    "formula": "H2SO4",
+    "identity": "Sulfuric acid",
+    "preparation": {
+      "kind": "commercial",
+      "provenance": "Undiluted Rooto drain-opener stock"
+    },
+    "sources": [
+      "https://www.scribd.com/document/850976197/ROOTO-Drain-Opener-Sulfuric-Acid-MSDS",
+      "https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/norfalco_sulfuric_acid_handbook.pdf"
+    ],
+    "strength_range": {
+      "basis": "docs/sources/h2so4-rooto-drain-opener-msds.pdf states 'Sulfuric Acid 93.2%' with no tolerance; no sourced assay range. Water pickup by an opened bottle could only lower it and is unquantified.",
+      "rel_high": 0.0,
+      "rel_low": 0.0
+    }
+  },
+  "anchor": {
+    "kind": "chemistry"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_H2SO4_93_2",
+  "chemistry": {
+    "acid_speciation": {
+      "species": [
+        "HSO4-",
+        "SO4-2"
+      ],
+      "steps": [
+        {
+          "Ka": 0.012,
+          "deprotonated_charge": -2,
+          "protonated_charge": -1
+        }
+      ],
+      "strong_protons": 1
+    },
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      },
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -2,
+        "count": 1
+      }
+    ],
+    "proton_form": "other",
+    "protons": 2
+  },
+  "common_name": "Sulfuric Acid (undiluted)",
+  "composition": {
+    "S": 0.3269026837425565
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "analog": true,
+    "analog_n": 3,
+    "analog_term": "Sulfuric",
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.0
+      },
+      "Cd": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Co": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Hg": {
+        "high": 0.1,
+        "low": 0.01
+      },
+      "Mo": {
+        "high": 4.3,
+        "low": 4.3
+      },
+      "Ni": {
+        "high": 0.18,
+        "low": 0.1
+      },
+      "Pb": {
+        "high": 0.7,
+        "limit": true,
+        "low": 0.0
+      },
+      "Se": {
+        "high": 0.3,
+        "limit": true,
+        "low": 0.0
+      },
+      "Zn": {
+        "high": 0.2,
+        "low": 0.2
+      }
+    },
+    "note": "Analog: min-max over 3 WSDA registrant record(s) of 'Sulfuric' (brand not measured); '<' = reporting limit. No source reports Al. Per kg as dosed, unscaled for dilution (registrant strengths unknown; high side conservative).",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "acid",
+  "min_name": "Min_H2SO4_93_2",
+  "minimize": false,
+  "name": "H2SO4 (93.2%)",
+  "on_name": "On_H2SO4_93_2",
+  "p_name": "P_H2SO4_93_2",
+  "purity": 0.932,
+  "push": 0,
+  "push_name": "Push_H2SO4_93_2",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_H2SO4_93_2",
+  "unit": "mL"
+}

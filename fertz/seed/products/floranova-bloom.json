@@ -1,0 +1,200 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_FloraNova_Bloom",
+  "chelates": {
+    "Cu": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Assumed as FloraNova Grow: Bloom's EDTA % is on no label found (issue #134 Findings)."
+    },
+    "Fe": {
+      "agent": "DTPA",
+      "ligand_per_metal": 1.0,
+      "source": "Assumed as FloraNova Grow: Bloom's EDTA % is on no label found (issue #134 Findings)."
+    },
+    "Mn": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Assumed as FloraNova Grow: Bloom's EDTA % is on no label found (issue #134 Findings)."
+    },
+    "Zn": {
+      "agent": "EDTA",
+      "ligand_per_metal": 1.0,
+      "source": "Assumed as FloraNova Grow: Bloom's EDTA % is on no label found (issue #134 Findings)."
+    }
+  },
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Label charge-balance reconstruction of phosphate and ammonium at product density 1.53 g/mL (General Hydroponics SDS, rev. 10/11/2024, a clean single-product measurement); chelates and proprietary formulation chemistry remain omitted.",
+      "included": true,
+      "sources": [
+        "https://generalhydroponics.com/products/gh-floranova-bloom",
+        "https://generalhydroponics.com/cdn/shop/files/FLORANOVA_BLOOM_4-8-7-SDS.pdf"
+      ],
+      "species": [
+        {
+          "moles_per_ml": 0.001724990927492933,
+          "name": "phosphate",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 1.777058639233612
+          }
+        },
+        {
+          "moles_per_ml": 0.0002731835857077684,
+          "name": "ammonium",
+          "proton_series": {
+            "Ka": [
+              5.6e-10
+            ],
+            "charges": [
+              1,
+              0
+            ],
+            "reference_bound_protons": 1
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "B": 0.0001,
+    "Ca": 0.04,
+    "Cl": 0.0001,
+    "Co": 2e-05,
+    "Cu": 0.0001,
+    "Fe": 0.001,
+    "K": 0.058107,
+    "K2O": 0.07,
+    "Mg": 0.02,
+    "Mn": 0.0003,
+    "Mo": 3e-05,
+    "N": 0.04,
+    "NH4": 0.0025,
+    "NO3": 0.0375,
+    "P": 0.03492,
+    "P2O5": 0.08,
+    "S": 0.02,
+    "Zn": 0.0001
+  },
+  "composition_evidence": {
+    "content": {
+      "assays": [
+        {
+          "sample": "2948-0018",
+          "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2948-0018)",
+          "values": {
+            "Mo": 1.78e-05,
+            "Zn": 9.38e-05
+          },
+          "year": 2026
+        }
+      ],
+      "basis": "assay",
+      "prior": {
+        "population": "ky_specialty"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.53,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 0.25,
+        "limit": true,
+        "low": 0.0
+      },
+      "Cd": {
+        "high": 0.03,
+        "limit": true,
+        "low": 0.0
+      },
+      "Co": {
+        "high": 18.7,
+        "low": 18.7
+      },
+      "Hg": {
+        "high": 0.05,
+        "limit": true,
+        "low": 0.0
+      },
+      "Mo": {
+        "high": 17.8,
+        "low": 17.8
+      },
+      "Ni": {
+        "high": 0.4,
+        "low": 0.4
+      },
+      "Pb": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.0
+      },
+      "Se": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.0
+      },
+      "Zn": {
+        "high": 93.8,
+        "low": 93.8
+      }
+    },
+    "note": "WSDA registrant-reported General Hydroponics FloraNova Bloom (registration 2948-0018); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2948-0018)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_FloraNova_Bloom",
+  "minimize": true,
+  "name": "FloraNova Bloom",
+  "on_name": "On_FloraNova_Bloom",
+  "p_name": "P_FloraNova_Bloom",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_FloraNova_Bloom",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_FloraNova_Bloom",
+  "unit": "mL"
+}

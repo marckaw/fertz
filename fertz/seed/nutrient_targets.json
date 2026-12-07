@@ -1,0 +1,1280 @@
+{
+  "B": {
+    "conc": {
+      "value": 0.23509102354266898
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "aggregate": "min",
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "BMn_Ratio_Min"
+              },
+              {
+                "parameter": "Mn_Min"
+              }
+            ]
+          },
+          {
+            "factors": [
+              {
+                "parameter": "BCa_Ideal_Ratio_Min"
+              },
+              {
+                "parameter": "Ca_Min"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "B_Min",
+      "value": 0.075
+    },
+    "min_norm": {
+      "name": "B_Min_Norm",
+      "value": 0.045
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "B_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "B",
+        "observed_from": "total",
+        "observed_name": "B_Total",
+        "satisfied": 0.0,
+        "threshold": "B_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "B_Total",
+      "value": 0.12309102354266899
+    },
+    "total_h": {
+      "value": 0.23509102354266898
+    },
+    "total_l": {
+      "value": 0.09509102354266899
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "B_Toxic",
+      "value": 1
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "B_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "B_Max",
+      "value": 1
+    },
+    "weight": {
+      "applicable": true,
+      "name": "B_W",
+      "value": 1
+    }
+  },
+  "Ca": {
+    "conc": {
+      "value": 46.53625717375242
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "CaN_Ratio_Min"
+              },
+              {
+                "parameter": "N_Min"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Ca_Min",
+      "value": 60
+    },
+    "min_norm": {
+      "name": "Ca_Min_Norm",
+      "value": 36
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Ca_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "Ca",
+        "observed_from": "low",
+        "observed_name": "Ca_Min_L",
+        "satisfied": 0.0,
+        "threshold": "Ca_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Ca_Total",
+      "value": 44.48625717375242
+    },
+    "total_h": {
+      "value": 46.53625717375242
+    },
+    "total_l": {
+      "name": "Ca_Min_L",
+      "value": 42.63625717375242
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Ca_Toxic",
+      "value": 400
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Ca_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Ca_Max",
+      "value": 200
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Ca_W",
+      "value": 5
+    }
+  },
+  "Cl": {
+    "conc": {
+      "value": 8.800318978872532
+    },
+    "min": {
+      "applicable": true,
+      "name": "Cl_Min",
+      "value": 3
+    },
+    "min_norm": {
+      "name": "Cl_Min_Norm",
+      "value": 0.6000000000000001
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Cl_Min_W",
+      "value": 0.01,
+      "weight_rule": {
+        "nutrient": "Cl",
+        "observed_from": "low",
+        "observed_name": "Cl_Min_L",
+        "satisfied": 0.001,
+        "threshold": "Cl_Min_Norm",
+        "violated": 0.01
+      }
+    },
+    "normalized_minimum_form": "drain",
+    "total_a": {
+      "name": "Cl_Total",
+      "value": 4.670318978872532
+    },
+    "total_h": {
+      "value": 8.800318978872532
+    },
+    "total_l": {
+      "name": "Cl_Min_L",
+      "value": 1.9503189788725321
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Cl_Toxic",
+      "value": 142
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Cl_Toxic_W",
+      "value": 0
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Cl_Max",
+      "value": 100
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Cl_W",
+      "value": 2
+    }
+  },
+  "Cu": {
+    "conc": {
+      "value": 0.039144674059160195
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "aggregate": "min",
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "Mn_Min"
+              },
+              {
+                "parameter": "CuMn_Ratio_Min"
+              }
+            ]
+          },
+          {
+            "factors": [
+              {
+                "parameter": "Fe_Min"
+              },
+              {
+                "invert": true,
+                "parameter": "FeCu_Ratio_Max"
+              }
+            ]
+          },
+          {
+            "factors": [
+              {
+                "parameter": "Zn_Min"
+              },
+              {
+                "parameter": "ZnCu_Ratio_Min"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Cu_Min",
+      "value": 0.016666666666666666
+    },
+    "min_norm": {
+      "name": "Cu_Min_Norm",
+      "value": 0.01
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Cu_Min_W",
+      "value": 0.01,
+      "weight_rule": {
+        "nutrient": "Cu",
+        "observed_from": "total",
+        "observed_name": "Cu_Total",
+        "satisfied": 0.0,
+        "threshold": "Cu_Min_Norm",
+        "violated": 0.01
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Cu_Total",
+      "value": 0.03674467405916019
+    },
+    "total_h": {
+      "value": 0.039144674059160195
+    },
+    "total_l": {
+      "name": "Cu_Min_L",
+      "value": 0.03584467405916019
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Cu_Toxic",
+      "value": 1
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Cu_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Cu_Max",
+      "value": 0.3
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Cu_W",
+      "value": 1
+    }
+  },
+  "Fe": {
+    "conc": {
+      "value": 0.6808901272103538
+    },
+    "min": {
+      "applicable": true,
+      "name": "Fe_Min",
+      "value": 1
+    },
+    "min_norm": {
+      "name": "Fe_Min_Norm",
+      "value": 0.6
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Fe_Min_W",
+      "value": 0.01,
+      "weight_rule": {
+        "nutrient": "Fe",
+        "observed_from": "total",
+        "observed_name": "Fe_Total",
+        "satisfied": 0.0,
+        "threshold": "Fe_Min_Norm",
+        "violated": 0.01
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Fe_Total",
+      "value": 0.6736901272103538
+    },
+    "total_h": {
+      "value": 0.6808901272103538
+    },
+    "total_l": {
+      "value": 0.6712901272103537
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Fe_Toxic",
+      "value": 5
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Fe_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Fe_Max",
+      "value": 5
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Fe_W",
+      "value": 1
+    }
+  },
+  "HCO3": {
+    "conc": {
+      "value": 47.88717451960156
+    },
+    "min": {
+      "applicable": true,
+      "name": "HCO3_Min",
+      "value": 0
+    },
+    "min_norm": {
+      "name": "HCO3_Min_Norm",
+      "value": 15
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "HCO3_Min_W",
+      "value": 0
+    },
+    "normalized_minimum_form": "raw",
+    "total_a": {
+      "name": "HCO3_Total",
+      "value": 72.67355542135006
+    },
+    "total_h": {
+      "value": 108.17355542135006
+    },
+    "total_l": {
+      "name": "HCO3_Min_L",
+      "value": 44.67355542135006
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "HCO3_Toxic",
+      "value": 180
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "HCO3_Toxic_W",
+      "value": 0
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "HCO3_Max",
+      "value": 60
+    },
+    "weight": {
+      "applicable": true,
+      "name": "HCO3_W",
+      "value": 0.1
+    }
+  },
+  "K": {
+    "conc": {
+      "value": 52.32783170266985
+    },
+    "min": {
+      "applicable": true,
+      "name": "K_Min",
+      "value": 100
+    },
+    "min_norm": {
+      "value": 60
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "K_Min_W",
+      "value": 0.0
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "value": 52.06483170266985
+    },
+    "total_h": {
+      "value": 52.32783170266985
+    },
+    "total_l": {
+      "value": 51.95783170266985
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "K_Toxic",
+      "value": 500
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "K_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "K_Max",
+      "value": 250
+    },
+    "weight": {
+      "applicable": true,
+      "name": "K_W",
+      "value": 0
+    }
+  },
+  "K2O": {
+    "conc": {
+      "value": 63.03798542665927
+    },
+    "min": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "min_norm": {
+      "value": 0
+    },
+    "min_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "normalized_minimum_form": null,
+    "total_a": {
+      "value": 62.72115612898429
+    },
+    "total_h": {
+      "value": 63.03798542665927
+    },
+    "total_l": {
+      "value": 62.592255996470136
+    },
+    "toxic": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "toxic_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "v_max": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    }
+  },
+  "Mg": {
+    "conc": {
+      "value": 14.70564149519503
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "MgN_Ratio_Min"
+              },
+              {
+                "parameter": "N_Min"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Mg_Min",
+      "value": 13
+    },
+    "min_norm": {
+      "name": "Mg_Min_Norm",
+      "value": 7.8
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Mg_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "Mg",
+        "observed_from": "low",
+        "observed_name": "Mg_Min_L",
+        "satisfied": 0.0,
+        "threshold": "Mg_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Mg_Total",
+      "value": 13.99064149519503
+    },
+    "total_h": {
+      "value": 14.70564149519503
+    },
+    "total_l": {
+      "name": "Mg_Min_L",
+      "value": 13.39564149519503
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Mg_Toxic",
+      "value": 100
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Mg_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Mg_Max",
+      "value": 60
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Mg_W",
+      "value": 5
+    }
+  },
+  "Mn": {
+    "conc": {
+      "value": 0.19831720429121413
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "Fe_Min"
+              },
+              {
+                "invert": true,
+                "parameter": "FeMn_Ratio_Max"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Mn_Min",
+      "value": 0.25
+    },
+    "min_norm": {
+      "name": "Mn_Min_Norm",
+      "value": 0.15
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Mn_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "Mn",
+        "observed_from": "total",
+        "observed_name": "Mn_Total",
+        "satisfied": 0.0,
+        "threshold": "Mn_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Mn_Total",
+      "value": 0.19011720429121412
+    },
+    "total_h": {
+      "value": 0.19831720429121413
+    },
+    "total_l": {
+      "value": 0.18851720429121413
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Mn_Toxic",
+      "value": 5
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Mn_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Mn_Max",
+      "value": 2
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Mn_W",
+      "value": 1
+    }
+  },
+  "Mo": {
+    "conc": {
+      "value": 0.04699459421810358
+    },
+    "min": {
+      "applicable": true,
+      "name": "Mo_Min",
+      "value": 0.05
+    },
+    "min_norm": {
+      "name": "Mo_Min_Norm",
+      "value": 0.03
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Mo_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "Mo",
+        "observed_from": "total",
+        "observed_name": "Mo_Total",
+        "satisfied": 0.0,
+        "threshold": "Mo_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Mo_Total",
+      "value": 0.04669459421810358
+    },
+    "total_h": {
+      "value": 0.04699459421810358
+    },
+    "total_l": {
+      "value": 0.04659459421810358
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Mo_Toxic",
+      "value": 0.5
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Mo_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Mo_Max",
+      "value": 0.5
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Mo_W",
+      "value": 1
+    }
+  },
+  "N": {
+    "conc": {
+      "value": 65.72619219991829
+    },
+    "min": {
+      "applicable": true,
+      "name": "N_Min",
+      "value": 100
+    },
+    "min_norm": {
+      "name": "N_Min_Norm",
+      "value": 60
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "N_Min_W",
+      "value": 0.0
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "N_Total",
+      "value": 65.66719219991829
+    },
+    "total_h": {
+      "value": 65.72619219991829
+    },
+    "total_l": {
+      "value": 65.65119219991828
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "N_Toxic",
+      "value": 300
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "N_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "N_Max",
+      "value": 250
+    },
+    "weight": {
+      "applicable": true,
+      "name": "N_W",
+      "value": 0
+    }
+  },
+  "NH4": {
+    "conc": {
+      "value": 5.506015837462803
+    },
+    "min": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "min_norm": {
+      "value": 0
+    },
+    "min_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "normalized_minimum_form": null,
+    "total_a": {
+      "value": 5.506015837462803
+    },
+    "toxic": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "toxic_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "v_max": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    }
+  },
+  "NO3": {
+    "conc": {
+      "value": 57.32860675108726
+    },
+    "min": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "min_norm": {
+      "value": 0
+    },
+    "min_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "normalized_minimum_form": null,
+    "total_a": {
+      "value": 57.111706751087254
+    },
+    "total_h": {
+      "value": 57.32860675108726
+    },
+    "total_l": {
+      "value": 57.06300675108726
+    },
+    "toxic": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "toxic_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "v_max": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    }
+  },
+  "Na": {
+    "conc": {
+      "value": 7.514972261148756
+    },
+    "min": {
+      "applicable": true,
+      "name": "Na_Min",
+      "value": 1
+    },
+    "min_norm": {
+      "name": "Na_Min_Norm",
+      "value": 0.2
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Na_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "Na",
+        "observed_from": "low",
+        "observed_name": "Na_Min_L",
+        "satisfied": 0.0001,
+        "threshold": "Na_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "drain",
+    "total_a": {
+      "name": "Na_Total",
+      "value": 5.174972261148755
+    },
+    "total_h": {
+      "value": 7.514972261148756
+    },
+    "total_l": {
+      "name": "Na_Min_L",
+      "value": 3.5149722611487553
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Na_Toxic",
+      "value": 92
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Na_Toxic_W",
+      "value": 0
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Na_Max",
+      "value": 69
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Na_W",
+      "value": 2
+    }
+  },
+  "P": {
+    "conc": {
+      "value": 1.5932462867587427
+    },
+    "min": {
+      "applicable": true,
+      "name": "P_Min",
+      "value": 30
+    },
+    "min_norm": {
+      "value": 18
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "P_Min_W",
+      "value": 0.0
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "value": 1.5712462867587427
+    },
+    "total_h": {
+      "value": 1.5932462867587427
+    },
+    "total_l": {
+      "value": 1.5642462867587426
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "P_Toxic",
+      "value": 100
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "P_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "P_Max",
+      "value": 100
+    },
+    "weight": {
+      "applicable": true,
+      "name": "P_W",
+      "value": 0
+    }
+  },
+  "P2O5": {
+    "conc": {
+      "value": 3.650048766915791
+    },
+    "min": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "min_norm": {
+      "value": 0
+    },
+    "min_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "normalized_minimum_form": null,
+    "total_a": {
+      "value": 3.5996478505354927
+    },
+    "total_h": {
+      "value": 3.650048766915791
+    },
+    "total_l": {
+      "value": 3.58361119532358
+    },
+    "toxic": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "toxic_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "v_max": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    }
+  },
+  "S": {
+    "conc": {
+      "value": 20.263446045909618
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "N_Min"
+              },
+              {
+                "invert": true,
+                "parameter": "NS_Ratio_Max"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "S_Min",
+      "value": 8.333333333333334
+    },
+    "min_norm": {
+      "name": "S_Min_Norm",
+      "value": 5
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "S_Min_W",
+      "value": 0.001,
+      "weight_rule": {
+        "nutrient": "S",
+        "observed_from": "low",
+        "observed_name": "S_Min_L",
+        "satisfied": 0.0,
+        "threshold": "S_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "S_Total",
+      "value": 20.00644604590962
+    },
+    "total_h": {
+      "value": 20.263446045909618
+    },
+    "total_l": {
+      "name": "S_Min_L",
+      "value": 19.858446045909616
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "S_Toxic",
+      "value": 200
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "S_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "S_Max",
+      "value": 200
+    },
+    "weight": {
+      "applicable": true,
+      "name": "S_W",
+      "value": 1
+    }
+  },
+  "Si": {
+    "conc": {
+      "value": 11.618949892835658
+    },
+    "min": {
+      "applicable": true,
+      "name": "Si_Min",
+      "value": 15
+    },
+    "min_norm": {
+      "name": "Si_Min_Norm",
+      "value": 15
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Si_Min_W",
+      "value": 0,
+      "weight_rule": {
+        "nutrient": "Si",
+        "observed_from": "total",
+        "observed_name": "Si_Total",
+        "satisfied": 0.0,
+        "threshold": "Si_Min_Norm",
+        "violated": 0.001
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Si_Total",
+      "value": 11.618949892835658
+    },
+    "total_h": {
+      "value": 11.618949892835658
+    },
+    "total_l": {
+      "value": 11.618949892835658
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Si_Toxic",
+      "value": 200
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Si_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Si_Max",
+      "value": 20
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Si_W",
+      "value": 0.1
+    }
+  },
+  "Urea": {
+    "conc": {
+      "value": 3.082169611368223
+    },
+    "min": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "min_norm": {
+      "value": 0
+    },
+    "min_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "normalized_minimum_form": null,
+    "total_a": {
+      "value": 3.082169611368223
+    },
+    "total_h": {
+      "value": 3.082169611368223
+    },
+    "total_l": {
+      "value": 3.082169611368223
+    },
+    "toxic": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "toxic_weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "v_max": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    },
+    "weight": {
+      "applicable": false,
+      "name": null,
+      "value": null
+    }
+  },
+  "Zn": {
+    "conc": {
+      "value": 0.19765580797091545
+    },
+    "min": {
+      "applicable": true,
+      "expression": {
+        "aggregate": "min",
+        "terms": [
+          {
+            "factors": [
+              {
+                "parameter": "Fe_Min"
+              },
+              {
+                "invert": true,
+                "parameter": "FeZn_Ratio_Max"
+              }
+            ]
+          },
+          {
+            "factors": [
+              {
+                "parameter": "Mn_Min"
+              },
+              {
+                "parameter": "ZnMn_Ratio_Min"
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Zn_Min",
+      "value": 0.058823529411764705
+    },
+    "min_norm": {
+      "name": "Zn_Min_Norm",
+      "value": 0.03529411764705882
+    },
+    "min_weight": {
+      "applicable": true,
+      "name": "Zn_Min_W",
+      "value": 0.01,
+      "weight_rule": {
+        "nutrient": "Zn",
+        "observed_from": "total",
+        "observed_name": "Zn_Total",
+        "satisfied": 0.0,
+        "threshold": "Zn_Min_Norm",
+        "violated": 0.01
+      }
+    },
+    "normalized_minimum_form": "clamp_scaled",
+    "total_a": {
+      "name": "Zn_Total",
+      "value": 0.19435580797091545
+    },
+    "total_h": {
+      "value": 0.19765580797091545
+    },
+    "total_l": {
+      "value": 0.19375580797091543
+    },
+    "toxic": {
+      "applicable": true,
+      "name": "Zn_Toxic",
+      "value": 5
+    },
+    "toxic_weight": {
+      "applicable": true,
+      "name": "Zn_Toxic_W",
+      "value": 10
+    },
+    "v_max": {
+      "applicable": true,
+      "name": "Zn_Max",
+      "value": 1
+    },
+    "weight": {
+      "applicable": true,
+      "name": "Zn_W",
+      "value": 1
+    }
+  }
+}

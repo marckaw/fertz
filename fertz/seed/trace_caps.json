@@ -1,0 +1,16 @@
+{
+  "amber_fraction": 0.5,
+  "note": "Display reference only (#218): a Trace contaminants High end at or above amber_fraction x cap turns amber. Sourced values, not tuning knobs; no scoring effect. Zn and Mo caps live in the Nutrients table.",
+  "metals": {
+    "Al": {"cap_ug_l": 5000, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "As": {"cap_ug_l": 100, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Cd": {"cap_ug_l": 10, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Co": {"cap_ug_l": 50, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Hg": {"cap_ug_l": 2, "basis": "EPA MCL, drinking water", "source": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"},
+    "Mo": {"cap_ug_l": null, "basis": null, "source": null, "note": "cap in the Nutrients table"},
+    "Ni": {"cap_ug_l": 200, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Pb": {"cap_ug_l": 5000, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Se": {"cap_ug_l": 20, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
+    "Zn": {"cap_ug_l": null, "basis": null, "source": null, "note": "cap in the Nutrients table"}
+  }
+}

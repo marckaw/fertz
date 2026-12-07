@@ -1,0 +1,50 @@
+# PHREEQC 3.8.6 reference cases for issue #71. Run with phreeqc.dat.
+# Each solution fixes pH and supplies 1 mmol/kgw of the indicated family.
+# SELECTED_OUTPUT reports the two conjugate species used by fertz.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength NH4_fraction H2PO4_fraction
+    -start
+    10 PUNCH SIM_NO, -LA("H+"), MU
+    20 IF TOT("N(-3)") > 0 THEN PUNCH MOL("NH4+") / TOT("N(-3)") ELSE PUNCH 0
+    30 IF TOT("P") > 0 THEN PUNCH MOL("H2PO4-") / (MOL("H2PO4-") + MOL("HPO4-2")) ELSE PUNCH 0
+    -end
+
+SOLUTION 1 NH4-pH4
+    temp 25
+    pH 4
+    N(-3) 1 mmol/kgw as NH4
+    Cl 1 mmol/kgw charge
+END
+SOLUTION 2 NH4-pH6
+    temp 25
+    pH 6
+    N(-3) 1 mmol/kgw as NH4
+    Cl 1 mmol/kgw charge
+END
+SOLUTION 3 NH4-pH8
+    temp 25
+    pH 8
+    N(-3) 1 mmol/kgw as NH4
+    Cl 1 mmol/kgw charge
+END
+SOLUTION 4 phosphate-pH4
+    temp 25
+    pH 4
+    P 1 mmol/kgw as H2PO4
+    K 1 mmol/kgw charge
+END
+SOLUTION 5 phosphate-pH6
+    temp 25
+    pH 6
+    P 1 mmol/kgw as H2PO4
+    K 1 mmol/kgw charge
+END
+SOLUTION 6 phosphate-pH8
+    temp 25
+    pH 8
+    P 1 mmol/kgw as H2PO4
+    K 1 mmol/kgw charge
+END

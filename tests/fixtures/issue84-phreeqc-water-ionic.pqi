@@ -1,0 +1,59 @@
+# PHREEQC 3.7.3 reference cases for issue #84's multi-ion water ionic
+# strength. Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
+# PHREEQC_PIPELINE.md ("Version pinning") before regenerating with a
+# different database vintage.
+#
+# fertz computes a water's ionic strength analytically:
+# WATER_ION_SPECIES sums c*z^2 over Ca2+, Mg2+, Na+, K+, Cl-, SO4(2-),
+# NO3- and HCO3-, halved once in PHBlock.ionic_strength. That is a nominal
+# pre-acid ANALYTICAL ionic strength -- it deliberately assigns each
+# reported element to one fully-dissociated species and does not speciate.
+#
+# PHREEQC's MU is the speciated ionic strength of the same analysis: it
+# lets ion pairs form (CaHCO3+, CaSO4, MgCO3, ...) and solves the carbonate
+# system at the stated pH. Comparing the two is the point -- it puts a
+# number on what the analytical simplification costs at these
+# concentrations. It is NOT a check that two formulas agree; they are
+# different quantities by construction, which is why the fixture's
+# tolerance is loose and why its note says what it says.
+#
+# Each solution is one shipped water's average analysis, at its own source
+# pH from a municipal water quality report (tap 7.8, RO 6.3).
+# Units are ppm, exactly as
+# data/products/*.json carry them: S and N enter as elemental, matching
+# fertz's own WATER_ION_SPECIES keys, so both sides read the same numbers.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength
+    -start
+    10 PUNCH SIM_NO, -LA("H+"), MU
+    -end
+
+SOLUTION 1 tap
+    temp 25
+    pH 7.8
+    units ppm
+    Ca 118.0
+    Mg 37.0
+    Na 52.0
+    K 2.5
+    Cl 85.0
+    S(6) 11.0 as S
+    N(5) 0.4426 as NO3
+    C(4) 500.0 as HCO3
+END
+SOLUTION 2 ro
+    temp 25
+    pH 6.3
+    units ppm
+    Ca 2.95
+    Mg 0.925
+    Na 2.86
+    K 0.137
+    Cl 4.67
+    S(6) 0.193 as S
+    N(5) 0.0487 as NO3
+    C(4) 12.6 as HCO3
+END

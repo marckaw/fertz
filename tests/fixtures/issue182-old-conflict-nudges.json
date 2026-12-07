@@ -1,0 +1,3884 @@
+{
+ "about": "Issue #182 item 8: nudges and nudge.conflict.* terms before the conflict term was removed from the score (parent commit 85fc25c), fixed vector = initial_vector(), pins restore the pre-#182 targets. new nudges + old_conflict_sum must equal old_nudges. frozen_layers: the -SOLVED layers these vectors were recorded against, as of fertz d794409; the test loads the cases with them, so a re-solve of a saved recipe cannot move the vectors. frozen_products: product records (data/products/<file>) these vectors were recorded against, as of fertz 700e45b (before the #220 RO H2O (Inferred) recalibration); the test writes them into its copy of data. #220 step 4 (2026-11-23) re-solved every recipe and changed bands in defaults.json, SUCCZ and HYDRO, so frozen_layers also holds the other four -SOLVED layers and SUCCZ/HYDRO, and frozen_data holds data/defaults.json, all as of fertz 68d6032 (before #220 step 4a).",
+ "cases": [
+  {
+   "label": "SUCCZ-60",
+   "pins": {
+    "Si_Max": 25,
+    "Na_Max": 50
+   },
+   "old_nudges": 0.004962030925004689,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.04833426642960415,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "SUCCZ-60-SOLVED"
+   ]
+  },
+  {
+   "label": "SUCCZ-60-ACID",
+   "pins": {
+    "Si_Max": 25,
+    "Na_Max": 50
+   },
+   "old_nudges": 0.0046750004677089535,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.011976738816140326,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "ACID",
+    "SUCCZ-60-ACID-SOLVED"
+   ]
+  },
+  {
+   "label": "SUCCZ-60-ACID-XTRAZ",
+   "pins": {
+    "Si_Max": 25,
+    "Na_Max": 50
+   },
+   "old_nudges": 0.004674978727003017,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.011976573897894803,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "ACID",
+    "XTRAZ",
+    "SUCCZ-60-ACID-XTRAZ-SOLVED"
+   ]
+  },
+  {
+   "label": "LEAFY-100",
+   "pins": {
+    "Si_Max": 25,
+    "Na_Max": 50
+   },
+   "old_nudges": 0.006797306736343161,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.401040691239373,
+   "chain": [
+    "LEAFY",
+    "100",
+    "LEAFY-100-SOLVED"
+   ]
+  },
+  {
+   "label": "LEAFY-100-ACID",
+   "pins": {
+    "Si_Max": 25,
+    "Na_Max": 50
+   },
+   "old_nudges": 0.005509186186849391,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.31462406197658616,
+   "chain": [
+    "LEAFY",
+    "100",
+    "ACID",
+    "LEAFY-100-ACID-SOLVED"
+   ]
+  },
+  {
+   "label": "LEAFY-100+HYDRO N100",
+   "pins": {
+    "N_Abs": 100.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.010787747732841645,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.4051610853678858,
+   "chain": [
+    "LEAFY",
+    "100",
+    "LEAFY-100-SOLVED",
+    "HYDRO"
+   ]
+  },
+  {
+   "label": "LEAFY-100+HYDRO N150",
+   "pins": {
+    "N_Abs": 150.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.017855652049751276,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.43394440763794234,
+   "chain": [
+    "LEAFY",
+    "100",
+    "LEAFY-100-SOLVED",
+    "HYDRO"
+   ]
+  },
+  {
+   "label": "LEAFY-100+HYDRO N200",
+   "pins": {
+    "N_Abs": 200.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.40653539806356037,
+   "old_conflict_terms": {
+    "nudge.conflict.Si": 0.3324115007177121
+   },
+   "old_conflict_sum": 0.3324115007177121,
+   "old_score": 1.3514305073892217,
+   "chain": [
+    "LEAFY",
+    "100",
+    "LEAFY-100-SOLVED",
+    "HYDRO"
+   ]
+  },
+  {
+   "label": "SUCCZ-60+HYDRO N100",
+   "pins": {
+    "N_Abs": 100.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.007881919230922928,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.05375775002886727,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "SUCCZ-60-SOLVED",
+    "HYDRO"
+   ]
+  },
+  {
+   "label": "SUCCZ-60+HYDRO N150",
+   "pins": {
+    "N_Abs": 150.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.010387109599513809,
+   "old_conflict_terms": {},
+   "old_conflict_sum": 0,
+   "old_score": 0.08673122485930211,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "SUCCZ-60-SOLVED",
+    "HYDRO"
+   ]
+  },
+  {
+   "label": "SUCCZ-60+HYDRO N200",
+   "pins": {
+    "N_Abs": 200.0,
+    "Si_Max": 25,
+    "Na_Max": 50,
+    "Cu_Toxic": 1,
+    "CO2_Exchange_Fraction": 0.9
+   },
+   "old_nudges": 0.34565084670460866,
+   "old_conflict_terms": {
+    "nudge.conflict.Si": 0.3324115007177121
+   },
+   "old_conflict_sum": 0.3324115007177121,
+   "old_score": 0.4662636172154855,
+   "chain": [
+    "SUCCZ",
+    "60",
+    "SUCCZ-60-SOLVED",
+    "HYDRO"
+   ]
+  }
+ ],
+ "frozen_layers": {
+  "LEAFY-100-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.0247847179313778
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.02419056760858951
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.081434250888505
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.6887681660091742
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.8664437111208556
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.15565509296748578
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.06637654609090313
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.0
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.0
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.7865688422480678
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.5982055448250339
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.5294387739264208
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0.751526473643838
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.0
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.0
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.0
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.398711044051763
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.01886060811411754
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.018610373989613006
+   }
+  },
+  "SUCCZ-60-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.0077503312030891575
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.00746911887425448
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.0368682954969801
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.8644815488080947
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.9623292823450522
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.0
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.06125798456006121
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.0
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.0
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.650113767058449
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.8953794301324371
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.8047833915993925
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0.9857847411314155
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.34387843568421655
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.0
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.9362865329280773
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.6086164670079866
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.0023995106412596752
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.0020670216388205495
+   }
+  },
+  "SUCCZ-60-ACID-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.005889270864507713
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.005889270864507713
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.2652585347218355
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.8332635190249205
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.808435416195604
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.997504311363112
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.0
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.0
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.9927602362745596
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.9628779133500146
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.8344516893598537
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.8734020855695391
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.9014821646986653
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0.9980555917018501
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.40050943219868856
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.0
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.0
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.7326634717554915
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.0007296502697451137
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.0007296502697451137
+   }
+  },
+  "SUCCZ-60-ACID-XTRAZ-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.006068476827376226
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.0060638105214825214
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.2651436615018936
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.8332574208365269
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.8084427951643298
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.9975062206936424
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.0
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.0
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.9975463181450859
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.9652360351550544
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.8344632655321844
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.8733979630660218
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.9014832447943697
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0.9980554176437421
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.40051062630281287
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.0
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.0
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.7326637841501745
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.0008582985586197667
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.0008582985586197667
+   }
+  },
+  "LEAFY-100-ACID-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.02400422593171448
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.024087210907453985
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.1213681491858183
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.8231099030173037
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.8683844335176756
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.13366767788159276
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.0
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.4315019199437347
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.0
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.6993166506777102
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.4697203510801288
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.5252075556995819
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0.7955509929064933
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.11000823055378345
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.06604055467984818
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.0
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.3971048435548439
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.018299865769548066
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.018476062891801318
+   }
+  },
+  "LEAFY-100-HYDRO-SOLVED": {
+   "Model_Ideal": {
+    "value": 0.01403121966107795
+   },
+   "Model_Ideal_Limits": {
+    "value": 0.01403121966107795
+   },
+   "P_ASN": {
+    "value": 0.0
+   },
+   "P_Agsil_16H": {
+    "value": 1.1443021684599242
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0.0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0.0
+   },
+   "P_Tap_H2O": {
+    "value": 0.0
+   },
+   "P_Buffer_Total": {
+    "value": 0.0
+   },
+   "P_C6H11KO7": {
+    "value": 0.0
+   },
+   "P_CaCl2": {
+    "value": 0.0
+   },
+   "P_Ca_Prills": {
+    "value": 0.9560227598780067
+   },
+   "P_Cal_Mag": {
+    "value": 0.0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_Epsom_Salts": {
+    "value": 0.0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0.0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0.0
+   },
+   "P_Extra_Rain": {
+    "value": 0.0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0.9540671182735226
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0.0
+   },
+   "P_FloraGro": {
+    "value": 0.0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0.0
+   },
+   "P_FloraNova_Grow": {
+    "value": 0.0
+   },
+   "P_Foliage_Pro": {
+    "value": 0.12687286908815723
+   },
+   "P_Gypsum": {
+    "value": 0.0
+   },
+   "P_H2SO4": {
+    "value": 1.0
+   },
+   "P_H2SO4_93_2": {
+    "value": 0.0
+   },
+   "P_H3PO4": {
+    "value": 0.0
+   },
+   "P_HCl": {
+    "value": 0.0
+   },
+   "P_K2S2O3": {
+    "value": 0.0
+   },
+   "P_K2SO4": {
+    "value": 0.0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0.0
+   },
+   "P_KH2PO4": {
+    "value": 0.0
+   },
+   "P_KHCO3": {
+    "value": 0.0
+   },
+   "P_KNO3": {
+    "value": 0.5234580013166691
+   },
+   "P_KOH": {
+    "value": 0.0
+   },
+   "P_MaxiBloom": {
+    "value": 0.0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0.0
+   },
+   "P_Mg_Prills": {
+    "value": 0.8063774672726441
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0.7078123689560203
+   },
+   "P_NH42HPO4": {
+    "value": 0.0
+   },
+   "P_NH42S2O3": {
+    "value": 0.0
+   },
+   "P_NH4H2PO4": {
+    "value": 0.0
+   },
+   "P_NH4NO3": {
+    "value": 0.0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 1.01523434619735
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0.3609674183645702
+   },
+   "P_NaCl": {
+    "value": 0.0
+   },
+   "P_NaHCO3": {
+    "value": 0.0
+   },
+   "P_Orchid_Food": {
+    "value": 0.0
+   },
+   "P_RO_H2O": {
+    "value": 1.0
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1.0
+   },
+   "P_Resinator": {
+    "value": 0.8703468010683681
+   },
+   "P_Si_Tech": {
+    "value": 0.0
+   },
+   "P_Urea": {
+    "value": 0.0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0.5463791552411503
+   },
+   "P_pH_Down": {
+    "value": 0.0
+   },
+   "Quality_Ideal": {
+    "value": 0.0029278729358280806
+   },
+   "Quality_Ideal_Limits": {
+    "value": 0.0029278729358280806
+   }
+  },
+  "SUCCZ": {
+   "Cl_Max": {
+    "value": 50
+   },
+   "Fe_Min": {
+    "value": 1
+   },
+   "Gallons": {
+    "value": 6
+   },
+   "K2O_N_Ideal_Ratio": {
+    "value": 1.5
+   },
+   "K2O_N_Ratio_Max": {
+    "value": 2.0
+   },
+   "K2O_N_Ratio_Min": {
+    "value": 1.0
+   },
+   "NH4_Urea_Ideal_Ratio_Max": {
+    "value": 0.1
+   },
+   "NH4_Urea_Ideal_Ratio_Min": {
+    "value": 0
+   },
+   "NH4_Urea_Ratio_Max": {
+    "value": 0.15
+   }
+  },
+  "HYDRO": {
+   "Cu_Max": {
+    "value": 0.15
+   },
+   "Mn_Max": {
+    "value": 1.0
+   },
+   "Zn_Max": {
+    "value": 0.5
+   },
+   "B_Max": {
+    "value": 0.6
+   },
+   "Mo_Max": {
+    "value": 0.1
+   },
+   "pH": {
+    "value": 5.8
+   },
+   "Cu_Toxic": {
+    "value": 0.25,
+    "note": "HortScience 58(4):459 (Cu-EDTA, deep-flow culture): toxicity above 0.25 ppm (lettuce) and 0.5 ppm (tomato); 0.25 is the low end of that hydro range. Substrate recipes keep Cu_Toxic 1 (issue #182, T45)."
+   },
+   "EC_W": {
+    "value": 50,
+    "note": "EC guard only: base EC_Max 2.5 mS/cm, no EC_Min. Weight 50 so EC outranks N_Abs in hydro (the user, T45; issue #182)."
+   },
+   "CO2_Exchange_Fraction": {
+    "value": 1.0,
+    "note": "Aerated kit at full air exchange (a pumped reservoir runs near open-air equilibrium). Set with #149's sealed-vs-open titration (issue #182, T45)."
+   },
+   "NH4_Urea_Ideal_Ratio_Min": {
+    "value": 0,
+    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0 (no reliable microbial conversion in a reservoir). Same values as SUCCZ. The user, T45 (issue #182)."
+   },
+   "NH4_Urea_Ideal_Ratio_Max": {
+    "value": 0.1,
+    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0. Same values as SUCCZ. The user, T45 (issue #182)."
+   },
+   "NH4_Urea_Ratio_Max": {
+    "value": 0.15,
+    "note": "N form: ammonium plus urea max 15 % of N. Same value as SUCCZ. The user, T45 (issue #182)."
+   },
+   "Urea_Ratio_Max": {
+    "value": 0,
+    "note": "Urea about 0 in a recirculating reservoir. The user, T45 (issue #182)."
+   },
+   "Reservoir_Report": {
+    "value": 1,
+    "note": "1 shows the reservoir dump point and top-off rule (Ratios tab, mixing sheet; issue #182)."
+   }
+  }
+ },
+ "frozen_products": {
+  "ro-h2o-inferred.json": {
+   "anchor": null,
+   "base_water": true,
+   "bounce": true,
+   "bounce_name": "Bounce_RO_H2O_Inferred",
+   "carbonate": {
+    "alkalinity_basis": "inferred from one operational acid observation; a measured alkalinity supersedes it",
+    "alkalinity_mg_l_as_caco3": null,
+    "central_only": true,
+    "inferred_alkalinity_mg_l_as_caco3": 33.019992937773814,
+    "initial_pH": {
+     "basis": "estimated from a municipal water quality report, not measured",
+     "value": 6.3
+    },
+    "stress_hco3_ppm": [
+     4.71,
+     12.6,
+     20.8,
+     50.0,
+     85.5
+    ],
+    "stress_initial_pH": [
+     5.5,
+     6.3,
+     7.0
+    ]
+   },
+   "chemistry": {
+    "ions": [
+     {
+      "charge": 1,
+      "count": 1
+     },
+     {
+      "charge": -1,
+      "count": 1
+     }
+    ],
+    "molar_mass": 61.02,
+    "proton_components": [
+     {
+      "count": 1,
+      "deprotonated_charge": -1,
+      "pKa_name": "HCO3_pKa",
+      "protonated_charge": 0,
+      "reference_bound_protons": 0
+     }
+    ]
+   },
+   "common_name": null,
+   "composition": {
+    "B": 0.038,
+    "Ca": 7.708956430864982,
+    "Cl": 4.67,
+    "Co": 0.0001,
+    "Cu": 0.0011,
+    "Fe": 0.0028,
+    "HCO3": 40.319635878936325,
+    "K": 0.23782534811154624,
+    "K2O": 0.2865020456710592,
+    "Mg": 2.4172151520508844,
+    "Mn": 0.0018,
+    "Mo": 0.0001,
+    "N": 0.016,
+    "NO3": 0.0487,
+    "Na": 4.957167240720161,
+    "P": 0.008,
+    "P2O5": 0.018327605956471937,
+    "S": 0.193,
+    "Zn": 0.0007
+   },
+   "composition_high": {
+    "B": 0.15,
+    "Ca": 13.066027848923696,
+    "Cl": 8.8,
+    "Co": 0.0002,
+    "Cu": 0.0035,
+    "Fe": 0.01,
+    "HCO3": 66.55939891125998,
+    "K": 0.6943805784278722,
+    "K2O": 0.83650232312718,
+    "Mg": 4.285657134446972,
+    "Mn": 0.01,
+    "Mo": 0.0004,
+    "N": 0.075,
+    "NO3": 0.2656,
+    "Na": 9.01303134676393,
+    "P": 0.03,
+    "P2O5": 0.06872852233676975,
+    "S": 0.45,
+    "Zn": 0.004
+   },
+   "composition_low": {
+    "B": 0.01,
+    "Ca": 2.874526126763213,
+    "Cl": 1.95,
+    "Co": 0.0,
+    "Cu": 0.0002,
+    "Fe": 0.0004,
+    "HCO3": 15.07186388807858,
+    "K": 0.052078543382090406,
+    "K2O": 0.06273767423453849,
+    "Mg": 0.8623578380289642,
+    "Mn": 0.0002,
+    "Mo": 0.0,
+    "N": 0.0,
+    "NO3": 0.0,
+    "Na": 2.079930310791676,
+    "P": 0.001,
+    "P2O5": 0.002290950744558992,
+    "S": 0.045,
+    "Zn": 0.0001
+   },
+   "extra_on_name": "On_Extra_RO_H2O_Inferred",
+   "extra_p_name": "P_Extra_RO_H2O_Inferred",
+   "impurities": {
+    "metals": {
+     "Al": {
+      "status": "no_data"
+     },
+     "As": {
+      "status": "no_data"
+     },
+     "Cd": {
+      "status": "no_data"
+     },
+     "Co": {
+      "status": "in_composition"
+     },
+     "Hg": {
+      "status": "no_data"
+     },
+     "Mo": {
+      "status": "in_composition"
+     },
+     "Ni": {
+      "status": "no_data"
+     },
+     "Pb": {
+      "status": "no_data"
+     },
+     "Se": {
+      "status": "no_data"
+     },
+     "Zn": {
+      "status": "in_composition"
+     }
+    },
+    "note": "No impurity-metal data for this water beyond Co, Mo and Zn, which are already in the modelled composition. Delivered totals count products only.",
+    "source": "municipal water quality report"
+   },
+   "is_fe_chelate": false,
+   "is_trace": false,
+   "kind": "water",
+   "min_name": "Min_RO_H2O_Inferred",
+   "minimize": false,
+   "name": "RO H2O (Inferred)",
+   "on_name": "On_RO_H2O_Inferred",
+   "p_name": "P_RO_H2O_Inferred",
+   "purity": null,
+   "push": 0,
+   "push_name": "Push_RO_H2O_Inferred",
+   "rate_expression": null,
+   "rate_mode": "fixed",
+   "rate_value": null,
+   "static": true,
+   "static_name": "Static_RO_H2O_Inferred",
+   "supplemental_water": true,
+   "unit": "qts"
+  }
+ },
+ "frozen_data": {
+  "defaults.json": {
+   "Acid_100_W": {
+    "value": 0.1
+   },
+   "Acid_Include_Supplementary_Water": {
+    "value": false
+   },
+   "Acid_Stdev_W": {
+    "value": 0
+   },
+   "BCa_Ideal_Ratio": {
+    "value": 0.0015,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+   },
+   "BCa_Ideal_Ratio_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "BCa_Ideal_Ratio"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Derived: always equal to BCa_Ideal_Ratio (feeds B_Min and the borax dose ruler)."
+   },
+   "BCa_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "BCa_Ratio_Max": {
+    "value": 0.0062,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+   },
+   "BCa_Ratio_Min": {
+    "value": 0.00067,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+   },
+   "BCa_Ratio_W": {
+    "value": 1
+   },
+   "BMn_Ratio_Min": {
+    "value": 0.2,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Mn 0.197-1.18; informational (BMn_Ratio_W 0), the band min still feeds B_Min"
+   },
+   "BMn_Ratio_W": {
+    "value": 0
+   },
+   "B_Max": {
+    "value": 1
+   },
+   "B_Min": {
+    "expression": {
+     "aggregate": "min",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "BMn_Ratio_Min"
+        },
+        {
+         "parameter": "Mn_Min"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "BCa_Ideal_Ratio_Min"
+        },
+        {
+         "parameter": "Ca_Min"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "B_Min_W": {
+    "weight_rule": {
+     "nutrient": "B",
+     "observed_from": "total",
+     "observed_name": "B_Total",
+     "satisfied": 0.0,
+     "threshold": "B_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "B_Mn_Ratio_Ideal_W": {
+    "value": 0.0
+   },
+   "B_Mn_Ratio_Max": {
+    "value": 1.2,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Mn 0.197-1.18; informational (BMn_Ratio_W 0), the band min still feeds B_Min"
+   },
+   "B_Toxic": {
+    "value": 1,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "B_Toxic_W": {
+    "value": 10
+   },
+   "B_W": {
+    "value": 1
+   },
+   "Bounce_ASN": {
+    "value": false
+   },
+   "Bounce_Agsil_16H": {
+    "value": false
+   },
+   "Bounce_BioThrive_Bloom": {
+    "value": false
+   },
+   "Bounce_BioThrive_Grow": {
+    "value": false
+   },
+   "Bounce_Tap_H2O": {
+    "value": false
+   },
+   "Bounce_C6H11KO7": {
+    "value": false
+   },
+   "Bounce_CaCl2": {
+    "value": false
+   },
+   "Bounce_Ca_Prills": {
+    "value": false
+   },
+   "Bounce_Cal_Mag": {
+    "value": false
+   },
+   "Bounce_CuSO4_5H2O_Na4EDTA": {
+    "value": true
+   },
+   "Bounce_Epsom_Salts": {
+    "value": false
+   },
+   "Bounce_Expert_Plant_Food": {
+    "value": false
+   },
+   "Bounce_FeNa_EDDHA": {
+    "value": false
+   },
+   "Bounce_FeSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "Bounce_FloraGro": {
+    "value": false
+   },
+   "Bounce_FloraNova_Bloom": {
+    "value": false
+   },
+   "Bounce_FloraNova_Grow": {
+    "value": false
+   },
+   "Bounce_Foliage_Pro": {
+    "value": false
+   },
+   "Bounce_Gypsum": {
+    "value": false
+   },
+   "Bounce_H2SO4": {
+    "value": false
+   },
+   "Bounce_H2SO4_93_2": {
+    "value": false
+   },
+   "Bounce_H3PO4": {
+    "value": false
+   },
+   "Bounce_HCl": {
+    "value": false
+   },
+   "Bounce_K2S2O3": {
+    "value": false
+   },
+   "Bounce_K2SO4": {
+    "value": false
+   },
+   "Bounce_K2SO4_2MgSO4": {
+    "value": false
+   },
+   "Bounce_KH2PO4": {
+    "value": false
+   },
+   "Bounce_KHCO3": {
+    "value": true
+   },
+   "Bounce_KNO3": {
+    "value": false
+   },
+   "Bounce_KOH": {
+    "value": false
+   },
+   "Bounce_Max": {
+    "value": 15
+   },
+   "Bounce_MaxiBloom": {
+    "value": false
+   },
+   "Bounce_Mg_C2H4NO2_2": {
+    "value": false
+   },
+   "Bounce_Mg_Prills": {
+    "value": false
+   },
+   "Bounce_MnSO4_H2O_Na4EDTA": {
+    "value": true
+   },
+   "Bounce_Mode": {
+    "value": 1
+   },
+   "Bounce_NH42HPO4": {
+    "value": false
+   },
+   "Bounce_NH42S2O3": {
+    "value": false
+   },
+   "Bounce_NH4H2PO4": {
+    "value": false
+   },
+   "Bounce_NH4NO3": {
+    "value": false
+   },
+   "Bounce_NH4_6Mo7O24_4H2O": {
+    "value": true
+   },
+   "Bounce_Na2B4O7_10H2O": {
+    "value": true
+   },
+   "Bounce_NaCl": {
+    "value": false
+   },
+   "Bounce_NaHCO3": {
+    "value": true
+   },
+   "Bounce_Orchid_Food": {
+    "value": false
+   },
+   "Bounce_RO_H2O": {
+    "value": true
+   },
+   "Bounce_RO_H2O_Inferred": {
+    "value": true
+   },
+   "Bounce_Resinator": {
+    "value": false
+   },
+   "Bounce_Si_Tech": {
+    "value": false
+   },
+   "Bounce_Urea": {
+    "value": false
+   },
+   "Bounce_W": {
+    "value": 0
+   },
+   "Bounce_ZnSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "Bounce_pH_Down": {
+    "value": false
+   },
+   "Buffer_Include_Supplementary_Water": {
+    "value": false
+   },
+   "CO2_Exchange_Fraction": {
+    "value": 0.9
+   },
+   "CO2_Exchange_Fraction_High": {
+    "note": "Upper end of the CO2-exchange-progress band in the #198 pH/acid band (reporting only; the solver and production dose use CO2_Exchange_Fraction). 1.0 is open-air equilibrium, the physical limit. Judgment, not measured: #149's sealed-vs-open titration sets it.",
+    "value": 1.0
+   },
+   "CO2_Exchange_Fraction_Low": {
+    "note": "Lower end of the CO2-exchange-progress band in the #198 pH/acid band (reporting only). Judgment, not measured: 0.8 mirrors the 0.1 headroom above the 0.9 setting; #149's sealed-vs-open titration sets it. SUCCZ-60 spans 1.157 mL at 0 % to 1.907 mL at 100 % (#149).",
+    "value": 0.8
+   },
+   "CaMg_Ideal_Ratio": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "CaN_Ideal_Ratio"
+        },
+        {
+         "parameter": "MgN_Ideal_Ratio",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the Ca:N and Mg:N ideals (4.667), not chosen"
+   },
+   "CaMg_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "CaMg_Ratio_Max": {
+    "value": 7,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): only one Begonia peat feed (8.79) above 6.6"
+   },
+   "CaMg_Ratio_Min": {
+    "value": 2,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): above the 1.65 harm point (Key 1962)"
+   },
+   "CaMg_Ratio_W": {
+    "value": 0.5
+   },
+   "CaN_Ideal_Ratio": {
+    "value": 0.7,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): median 0.74"
+   },
+   "CaN_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "CaN_Ratio_Max": {
+    "value": 1.1,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.53-1.07"
+   },
+   "CaN_Ratio_Min": {
+    "value": 0.5,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.53-1.07"
+   },
+   "CaN_Ratio_W": {
+    "value": 1
+   },
+   "Ca_Max": {
+    "value": 200
+   },
+   "Ca_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "CaN_Ratio_Min"
+        },
+        {
+         "parameter": "N_Min"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "Ca_Min_W": {
+    "weight_rule": {
+     "nutrient": "Ca",
+     "observed_from": "low",
+     "observed_name": "Ca_Min_L",
+     "satisfied": 0.0,
+     "threshold": "Ca_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "Ca_Toxic": {
+    "value": 400,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Ca_Toxic_W": {
+    "value": 10
+   },
+   "Ca_W": {
+    "value": 5
+   },
+   "Cl_Max": {
+    "value": 100
+   },
+   "Cl_Min": {
+    "value": 3
+   },
+   "Cl_Min_W": {
+    "weight_rule": {
+     "nutrient": "Cl",
+     "observed_from": "low",
+     "observed_name": "Cl_Min_L",
+     "satisfied": 0.001,
+     "threshold": "Cl_Min_Norm",
+     "violated": 0.01
+    }
+   },
+   "Cl_Toxic": {
+    "value": 142,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Cl_Toxic_W": {
+    "value": 0
+   },
+   "Cl_W": {
+    "value": 2
+   },
+   "CuMn_Ideal_Ratio": {
+    "value": 0.12,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+   },
+   "CuMn_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "CuMn_Ratio_Max": {
+    "value": 0.18,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+   },
+   "CuMn_Ratio_Min": {
+    "value": 0.087,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+   },
+   "CuMn_Ratio_W": {
+    "value": 1
+   },
+   "Cu_Max": {
+    "value": 0.3
+   },
+   "Cu_Min": {
+    "expression": {
+     "aggregate": "min",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Mn_Min"
+        },
+        {
+         "parameter": "CuMn_Ratio_Min"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Fe_Min"
+        },
+        {
+         "parameter": "FeCu_Ratio_Max",
+         "invert": true
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Zn_Min"
+        },
+        {
+         "parameter": "ZnCu_Ratio_Max",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Lowest Cu each ratio band allows at the derived Mn/Fe/Zn floors. Zn term was Zn_Min x ZnCu_Ratio_Min before #179 (dimensionally wrong)."
+   },
+   "Cu_Min_W": {
+    "weight_rule": {
+     "nutrient": "Cu",
+     "observed_from": "total",
+     "observed_name": "Cu_Total",
+     "satisfied": 0.0,
+     "threshold": "Cu_Min_Norm",
+     "violated": 0.01
+    }
+   },
+   "Cu_Toxic": {
+    "value": 1,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Cu_Toxic_W": {
+    "value": 10
+   },
+   "Cu_W": {
+    "value": 1
+   },
+   "Discourage_On": {
+    "value": true
+   },
+   "Drain": {
+    "value": 0.2
+   },
+   "EC_Max": {
+    "bounds": [
+     0,
+     5
+    ],
+    "note": "Predicted-EC ceiling, mS/cm at 77 F (#169), checked against the high-water mix; null = no ceiling. A guard against strength or data mistakes, not an optimum: the highest feed EC the Dutch v5 guide (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/) gives for foliage plants in organic material is 2.5 (p. 93; water-culture lettuce 2.2, p. 67; herbs 2.4, p. 65). Bounds 0-5; EC_Min must stay below it.",
+    "value": 2.5
+   },
+   "EC_Min": {
+    "bounds": [
+     0,
+     5
+    ],
+    "note": "Predicted-EC floor, mS/cm at 77 F (#169), checked against the low-water mix; null = off. No base floor: the sources give point targets 1.4-2x above the saved recipes, so a floor would rescale them against their N_Abs design. Bounds 0-5; must stay below EC_Max when both are set.",
+    "value": null
+   },
+   "EC_W": {
+    "note": "Weight of the predicted-EC band term (#169), equal to N_Abs_W. HYDRO raises it to 50 when T45 (#182) gives it a sourced band. Bounds 0-100.",
+    "value": 5
+   },
+   "EDTA_Chelated_Target": {
+    "bounds": [
+     0.5,
+     0.99
+    ],
+    "note": "Display only (#134): the share of Fe bound to EDTA that sets the Fe-EDTA pH limit on the Ratios tab. Not scored. Bounds 0.50-0.99.",
+    "value": 0.9
+   },
+   "FeCu_Ideal_Ratio": {
+    "value": 28,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+   },
+   "FeCu_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "FeCu_Ratio_Max": {
+    "value": 44,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+   },
+   "FeCu_Ratio_Min": {
+    "value": 13,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+   },
+   "FeCu_Ratio_W": {
+    "value": 1
+   },
+   "FeMn_Ideal_Ratio": {
+    "value": 3.0,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+   },
+   "FeMn_Ideal_Ratio_W": {
+    "value": 0.1
+   },
+   "FeMn_Ratio_Max": {
+    "value": 7.3,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+   },
+   "FeMn_Ratio_Min": {
+    "value": 1.5,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+   },
+   "FeMn_Ratio_W": {
+    "value": 1
+   },
+   "FeNa_EDDHA_W": {
+    "value": 1
+   },
+   "FeZn_Ideal_Ratio": {
+    "value": 4.3,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+   },
+   "FeZn_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "FeZn_Ratio_Max": {
+    "value": 14,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+   },
+   "FeZn_Ratio_Min": {
+    "value": 2.6,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+   },
+   "FeZn_Ratio_W": {
+    "value": 1
+   },
+   "Fe_Max": {
+    "value": 5
+   },
+   "Fe_Min": {
+    "value": 1,
+    "note": "Issue #179 decision 10: DEFAULT 1 (LEAFY 2, SUCCZ 1). Cascades to the derived Mn/Zn/Cu/B floors."
+   },
+   "Fe_Min_W": {
+    "weight_rule": {
+     "nutrient": "Fe",
+     "observed_from": "total",
+     "observed_name": "Fe_Total",
+     "satisfied": 0.0,
+     "threshold": "Fe_Min_Norm",
+     "violated": 0.01
+    }
+   },
+   "Fe_Toxic": {
+    "value": 5,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Fe_Toxic_W": {
+    "value": 10
+   },
+   "Fe_W": {
+    "value": 1
+   },
+   "Gallons": {
+    "value": 5
+   },
+   "HCO3_Dose_Reference": {
+    "expression": {
+     "aggregate": "max",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "HCO3_NH4_Acidity"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "HCO3_Base_Demand"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Bicarbonate buffers' dose ruler (raw delivered ppm HCO3, no HCO3_Capacity): the larger of the substrate NH4 acidity and the tank's H+ deficit excluding buffers (HCO3_Base_Demand, model-derived). Issue #179 decision 18."
+   },
+   "HCO3_Ideal": {
+    "value": 37,
+    "note": "Informational only since issue #179 (ideal weight 0, no dosing role). Old residual ideal (~30 ppm CaCO3), superseding #172's 15/37/60 band."
+   },
+   "HCO3_Max": {
+    "value": 60,
+    "note": "Dormant residual ceiling kept by issue #179 decision 17 (scored with HCO3_W); only an unacidified hard-water recipe could reach it."
+   },
+   "HCO3_Min": {
+    "value": 0,
+    "note": "Issue #179 decision 2: no post-acid residual floor; an open held tank cannot keep one (0.44 ppm at pH 6, full air equilibrium)."
+   },
+   "HCO3_Min_W": {
+    "value": 0,
+    "note": "Issue #179 decision 17: off. With HCO3_Min 0 its rule (0.01 once raw low HCO3 > HCO3_Max) took normalized_cap_error's zero-floor branch and penalised any residual HCO3 (+0.75 in SUCCZ-60-ACID)."
+   },
+   "HCO3_NH4_Acidity": {
+    "expression": {
+     "aggregate": "sum",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "parameter": "NH4_Urea_Ideal_Ratio_Min"
+        },
+        {
+         "constant": 4.3564
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "parameter": "NH4_Urea_Ideal_Ratio_Max"
+        },
+        {
+         "constant": 4.3564
+        }
+       ]
+      }
+     ]
+    },
+    "note": "ppm HCO3 matching the H+ that nitrifying the recipe's NH4+urea N releases: N_Abs x the ideal-share midpoint x 2 H+/N x 61.02/14.007 (4.3564 = half of 8.7128). Issue #179 decision 18."
+   },
+   "HCO3_Ratio_Ideal_W": {
+    "value": 0,
+    "note": "Issue #179 decision 17: no pull toward HCO3_Ideal."
+   },
+   "HCO3_Ratio_W": {
+    "value": 0,
+    "note": "Issue #179 decision 17: residual HCO3 range term off."
+   },
+   "HCO3_Toxic": {
+    "value": 180,
+    "note": "Moderate/severe bicarbonate-severity boundary per irrigation-water guidance; check stays disabled (HCO3_Toxic_W=0). Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "HCO3_Toxic_W": {
+    "value": 0
+   },
+   "HCO3_W": {
+    "value": 0.1
+   },
+   "K2O_N_Ideal_Ratio": {
+    "value": 1.2,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): foliage tissue median / Conover / MSU RO"
+   },
+   "K2O_N_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "K2O_N_Ratio_Max": {
+    "value": 2.2,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete solutions 0.63-2.24"
+   },
+   "K2O_N_Ratio_Min": {
+    "value": 0.6,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete solutions 0.63-2.24"
+   },
+   "K2O_N_Ratio_W": {
+    "value": 5
+   },
+   "KCa_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "KCa_Ratio_W": {
+    "value": 0.5
+   },
+   "KMg_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "KMg_Ratio_Max": {
+    "value": 10,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): tomato yield optimum, ~30% below the 13.7 harm point"
+   },
+   "KMg_Ratio_Min": {
+    "value": 4,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): practice edge 4.29"
+   },
+   "KMg_Ratio_W": {
+    "value": 2
+   },
+   "KNa_Ideal_Ratio_W": {
+    "value": 0
+   },
+   "KNa_Ratio_Max": {
+    "value": 1000
+   },
+   "KNa_Ratio_Min": {
+    "value": 4
+   },
+   "KNa_Ratio_W": {
+    "value": 1
+   },
+   "K_Ca_Ratio_Ideal": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "K2O_N_Ideal_Ratio"
+        },
+        {
+         "parameter": "K2O_to_K"
+        },
+        {
+         "parameter": "CaN_Ideal_Ratio",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the K2O:N and Ca:N ideals (1.423 DEFAULT/LEAFY, 1.779 SUCCZ), not chosen"
+   },
+   "K_Ca_Ratio_Max": {
+    "value": 3.0,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.85-2.82; Ca deficiency only near 7.4"
+   },
+   "K_Ca_Ratio_Min": {
+    "value": 0.8,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.85-2.82; Ca deficiency only near 7.4"
+   },
+   "K_Max": {
+    "value": 250
+   },
+   "K_Mg_Ratio_Ideal": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "K2O_N_Ideal_Ratio"
+        },
+        {
+         "parameter": "K2O_to_K"
+        },
+        {
+         "parameter": "MgN_Ideal_Ratio",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the K2O:N and Mg:N ideals (6.641 DEFAULT/LEAFY, 8.301 SUCCZ), not chosen"
+   },
+   "K_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "N_Min"
+        },
+        {
+         "parameter": "K2O_N_Ratio_Min"
+        },
+        {
+         "parameter": "K2O_to_K"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Unscored (P_W/K_W 0 since the workbook import; *_Toxic is the live cap, the ratios govern P and K). Derived so a future toggle is not a trap (issue #179 decision 16)."
+   },
+   "K_Min_W": {
+    "value": 0.0
+   },
+   "K_Na_Ratio_Ideal": {
+    "value": 1000
+   },
+   "K_Toxic": {
+    "value": 500,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "K_Toxic_W": {
+    "value": 10
+   },
+   "K_W": {
+    "value": 0
+   },
+   "Limits_On_0": {
+    "value": false
+   },
+   "Limits_On_Max": {
+    "value": false
+   },
+   "Limits_W_0_Divisor": {
+    "value": 100
+   },
+   "Limits_W_0_Power": {
+    "value": 1
+   },
+   "Limits_W_Max": {
+    "value": 0
+   },
+   "Limits_W_Max_Power": {
+    "value": 2
+   },
+   "MgN_Ideal_Ratio": {
+    "value": 0.15,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): median 0.14"
+   },
+   "MgN_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "MgN_Ratio_Max": {
+    "value": 0.3,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.10-0.29"
+   },
+   "MgN_Ratio_Min": {
+    "value": 0.1,
+    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.10-0.29"
+   },
+   "MgN_Ratio_W": {
+    "value": 2
+   },
+   "Mg_Max": {
+    "value": 60
+   },
+   "Mg_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "MgN_Ratio_Min"
+        },
+        {
+         "parameter": "N_Min"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "Mg_Min_W": {
+    "weight_rule": {
+     "nutrient": "Mg",
+     "observed_from": "low",
+     "observed_name": "Mg_Min_L",
+     "satisfied": 0.0,
+     "threshold": "Mg_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "Mg_Toxic": {
+    "value": 100,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Mg_Toxic_W": {
+    "value": 10
+   },
+   "Mg_W": {
+    "value": 5
+   },
+   "Min_ASN": {
+    "value": true
+   },
+   "Min_Agsil_16H": {
+    "value": false
+   },
+   "Min_BioThrive_Bloom": {
+    "value": true
+   },
+   "Min_BioThrive_Grow": {
+    "value": true
+   },
+   "Min_Tap_H2O": {
+    "value": false
+   },
+   "Min_C6H11KO7": {
+    "value": true
+   },
+   "Min_CaCl2": {
+    "value": true
+   },
+   "Min_Ca_Prills": {
+    "value": true
+   },
+   "Min_Cal_Mag": {
+    "value": true
+   },
+   "Min_CuSO4_5H2O_Na4EDTA": {
+    "value": true
+   },
+   "Min_Epsom_Salts": {
+    "value": true
+   },
+   "Min_Expert_Plant_Food": {
+    "value": true
+   },
+   "Min_FeNa_EDDHA": {
+    "value": false
+   },
+   "Min_FeSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "Min_FloraGro": {
+    "value": true
+   },
+   "Min_FloraNova_Bloom": {
+    "value": true
+   },
+   "Min_FloraNova_Grow": {
+    "value": true
+   },
+   "Min_Foliage_Pro": {
+    "value": true
+   },
+   "Min_Gypsum": {
+    "value": true
+   },
+   "Min_H2SO4": {
+    "value": false
+   },
+   "Min_H2SO4_93_2": {
+    "value": false
+   },
+   "Min_H3PO4": {
+    "value": true
+   },
+   "Min_HCl": {
+    "value": true
+   },
+   "Min_K2S2O3": {
+    "value": true
+   },
+   "Min_K2SO4": {
+    "value": true
+   },
+   "Min_K2SO4_2MgSO4": {
+    "value": true
+   },
+   "Min_KH2PO4": {
+    "value": true
+   },
+   "Min_KHCO3": {
+    "value": true
+   },
+   "Min_KNO3": {
+    "value": true
+   },
+   "Min_KOH": {
+    "value": true
+   },
+   "Min_MaxiBloom": {
+    "value": true
+   },
+   "Min_Mg_C2H4NO2_2": {
+    "value": true
+   },
+   "Min_Mg_Prills": {
+    "value": true
+   },
+   "Min_MnSO4_H2O_Na4EDTA": {
+    "value": true
+   },
+   "Min_NH42HPO4": {
+    "value": true
+   },
+   "Min_NH42S2O3": {
+    "value": true
+   },
+   "Min_NH4H2PO4": {
+    "value": true
+   },
+   "Min_NH4NO3": {
+    "value": true
+   },
+   "Min_NH4_6Mo7O24_4H2O": {
+    "value": true
+   },
+   "Min_Na2B4O7_10H2O": {
+    "value": true
+   },
+   "Min_NaCl": {
+    "value": true
+   },
+   "Min_NaHCO3": {
+    "value": true
+   },
+   "Min_Orchid_Food": {
+    "value": true
+   },
+   "Min_RO_H2O": {
+    "value": false
+   },
+   "Min_RO_H2O_Inferred": {
+    "value": false
+   },
+   "Min_Resinator": {
+    "value": true
+   },
+   "Min_Si_Tech": {
+    "value": true
+   },
+   "Min_Urea": {
+    "value": true
+   },
+   "Min_ZnSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "Min_mg": {
+    "value": 50
+   },
+   "Min_mg_Trace": {
+    "value": 0.01
+   },
+   "Min_ml": {
+    "value": 0.4
+   },
+   "Min_ml_Trace": {
+    "value": 0.01
+   },
+   "Min_pH_Down": {
+    "value": true
+   },
+   "Min_qt": {
+    "value": 0.25
+   },
+   "Minimize_W": {
+    "value": 0
+   },
+   "Mn_Max": {
+    "value": 2
+   },
+   "Mn_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Fe_Min"
+        },
+        {
+         "invert": true,
+         "parameter": "FeMn_Ratio_Max"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "Mn_Min_W": {
+    "weight_rule": {
+     "nutrient": "Mn",
+     "observed_from": "total",
+     "observed_name": "Mn_Total",
+     "satisfied": 0.0,
+     "threshold": "Mn_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "Mn_Toxic": {
+    "value": 5,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Mn_Toxic_W": {
+    "value": 10
+   },
+   "Mn_W": {
+    "value": 1
+   },
+   "Mo_Max": {
+    "value": 0.5
+   },
+   "Mo_Min": {
+    "value": 0.05
+   },
+   "Mo_Min_W": {
+    "weight_rule": {
+     "nutrient": "Mo",
+     "observed_from": "total",
+     "observed_name": "Mo_Total",
+     "satisfied": 0.0,
+     "threshold": "Mo_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "Mo_Toxic": {
+    "value": 0.5,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Mo_Toxic_W": {
+    "value": 10
+   },
+   "Mo_W": {
+    "value": 1
+   },
+   "NH4_U_N_Ratio_Ideal_W": {
+    "value": 0.0
+   },
+   "NH4_U_N_ideal_Ratio_Ideal_W": {
+    "value": 0.0
+   },
+   "NH4_Urea_Ideal_Ratio_Max": {
+    "value": 0.15,
+    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+   },
+   "NH4_Urea_Ideal_Ratio_Min": {
+    "value": 0.05,
+    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+   },
+   "NH4_Urea_Ideal_Ratio_W": {
+    "value": 0.1
+   },
+   "NH4_Urea_Ratio_Max": {
+    "value": 0.25,
+    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+   },
+   "NH4_Urea_Ratio_Min": {
+    "value": 0
+   },
+   "NH4_Urea_Ratio_W": {
+    "value": 1
+   },
+   "NO3_N_Ratio_Ideal_W": {
+    "value": 0.0
+   },
+   "NO3_N_Ratio_W": {
+    "value": 0.0
+   },
+   "NPK_Ratio_N": {
+    "value": 3,
+    "note": "Display only: N value of the Ratios-tab N-P-K summary (#86). Not scored. Must be > 0."
+   },
+   "NS_Ideal_Ratio": {
+    "value": 5,
+    "note": "Issue #179 decision 6."
+   },
+   "NS_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "NS_Ratio_Max": {
+    "value": 8,
+    "note": "Issue #179 decision 6: derived S_Min = 12.5 ppm at 100 N."
+   },
+   "NS_Ratio_Min": {
+    "value": 3,
+    "note": "Issue #179 decision 6."
+   },
+   "NS_Ratio_W": {
+    "value": 1
+   },
+   "N_Abs": {
+    "value": 100.0
+   },
+   "N_Abs_W": {
+    "value": 5
+   },
+   "N_Max": {
+    "value": 250
+   },
+   "N_Min": {
+    "value": 100
+   },
+   "N_Min_W": {
+    "value": 0.0
+   },
+   "N_P2O5_Ideal_Ratio": {
+    "value": 3
+   },
+   "N_P2O5_Ratio_Max": {
+    "value": 5,
+    "note": "Issue #179 decision 11: P need is roughly absolute, 5-15 ppm for constant feed (Henry 2017; Fisher & Shreckhise 2019); UF foliage 3:1:2. Band inert while N_P2O5_Ratio_Range_W is 0; the point target (N_P2O5_Ideal_Ratio) stays the active term."
+   },
+   "N_P2O5_Ratio_Min": {
+    "value": 2,
+    "note": "Issue #179 decision 11: P need is roughly absolute, 5-15 ppm for constant feed (Henry 2017; Fisher & Shreckhise 2019); UF foliage 3:1:2. Band inert while N_P2O5_Ratio_Range_W is 0; the point target (N_P2O5_Ideal_Ratio) stays the active term."
+   },
+   "N_P2O5_Ratio_Range_W": {
+    "value": 0,
+    "note": "Issue #179 decision 11: no range weight chosen yet; LEAFY/SUCCZ must stay at the point target."
+   },
+   "N_P2O5_Ratio_W": {
+    "value": 5
+   },
+   "N_Toxic": {
+    "value": 300,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "N_Toxic_W": {
+    "value": 10
+   },
+   "N_W": {
+    "value": 0
+   },
+   "Na4EDTA_Molar_Mass": {
+    "bounds": [
+     380.17,
+     470
+    ],
+    "note": "Display only (#134), g/mol: molar mass of the Na4EDTA jar. 452.23 (tetrahydrate) is SOLNZ.xlsx's assumption; the jar's real water content is unmeasured (Sitting E drying test). Anhydrous 380.17. Scales the vials' EDTA supply and every ppm Na4EDTA figure. Bounds 380.17-470.",
+    "value": 452.23
+   },
+   "Na_Max": {
+    "value": 69,
+    "note": "Root-zone limit: de Kreij et al. 2003, PPO-Glas Brochure 191, Anthurium Na < 3 mmol/L x 22.99 = 69 ppm (docs/sources/ppo-brochure-191-nutrient-solutions-water-quality-soilless.pdf). The old 50 was an irrigation-water limit (Arkansas FSA6061). Feed ceiling = Drain x 69 = 13.8 ppm at Drain 0.2 (issue #182, T45)."
+   },
+   "Na_Min": {
+    "value": 1
+   },
+   "Na_Min_W": {
+    "weight_rule": {
+     "nutrient": "Na",
+     "observed_from": "low",
+     "observed_name": "Na_Min_L",
+     "satisfied": 0.0001,
+     "threshold": "Na_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "Na_Toxic": {
+    "value": 92,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Na_Toxic_W": {
+    "value": 0
+   },
+   "Na_W": {
+    "value": 2
+   },
+   "On_ASN": {
+    "value": true
+   },
+   "On_Agsil_16H": {
+    "value": true
+   },
+   "On_BioThrive_Bloom": {
+    "value": true
+   },
+   "On_BioThrive_Grow": {
+    "value": true
+   },
+   "On_Tap_H2O": {
+    "value": false
+   },
+   "On_Buffers": {
+    "value": true
+   },
+   "On_C6H11KO7": {
+    "value": false
+   },
+   "On_CaCl2": {
+    "value": false
+   },
+   "On_Ca_Prills": {
+    "value": true
+   },
+   "On_Cal_Mag": {
+    "value": true
+   },
+   "On_CuSO4_5H2O_Na4EDTA": {
+    "value": true
+   },
+   "On_Epsom_Salts": {
+    "value": true
+   },
+   "On_Expert_Plant_Food": {
+    "value": true
+   },
+   "On_Extra_RO_H2O": {
+    "value": false
+   },
+   "On_Extra_RO_H2O_Inferred": {
+    "value": false
+   },
+   "On_Extra_Rain": {
+    "value": false
+   },
+   "On_FeNa_EDDHA": {
+    "value": true
+   },
+   "On_FeSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "On_FloraGro": {
+    "value": false
+   },
+   "On_FloraNova_Bloom": {
+    "value": true
+   },
+   "On_FloraNova_Grow": {
+    "value": false
+   },
+   "On_Foliage_Pro": {
+    "value": true
+   },
+   "On_Gypsum": {
+    "value": true
+   },
+   "On_H2SO4": {
+    "value": true
+   },
+   "On_H2SO4_93_2": {
+    "value": false
+   },
+   "On_H3PO4": {
+    "value": false
+   },
+   "On_HCl": {
+    "value": false
+   },
+   "On_K2S2O3": {
+    "value": false
+   },
+   "On_K2SO4": {
+    "value": false
+   },
+   "On_K2SO4_2MgSO4": {
+    "value": false
+   },
+   "On_KH2PO4": {
+    "value": false
+   },
+   "On_KHCO3": {
+    "value": true
+   },
+   "On_KNO3": {
+    "value": true
+   },
+   "On_KOH": {
+    "value": false
+   },
+   "On_MaxiBloom": {
+    "value": true
+   },
+   "On_Mg_C2H4NO2_2": {
+    "value": false
+   },
+   "On_Mg_Prills": {
+    "value": true
+   },
+   "On_MnSO4_H2O_Na4EDTA": {
+    "value": true
+   },
+   "On_NH42HPO4": {
+    "value": false
+   },
+   "On_NH42S2O3": {
+    "value": false
+   },
+   "On_NH4H2PO4": {
+    "value": false
+   },
+   "On_NH4NO3": {
+    "value": false
+   },
+   "On_NH4_6Mo7O24_4H2O": {
+    "value": true
+   },
+   "On_Na2B4O7_10H2O": {
+    "value": true
+   },
+   "On_NaCl": {
+    "value": true
+   },
+   "On_NaHCO3": {
+    "value": true
+   },
+   "On_Orchid_Food": {
+    "value": true
+   },
+   "On_RO_H2O": {
+    "value": false
+   },
+   "On_RO_H2O_Inferred": {
+    "value": true
+   },
+   "On_Resinator": {
+    "value": true
+   },
+   "On_Si_Tech": {
+    "value": false
+   },
+   "On_Urea": {
+    "value": false
+   },
+   "On_ZnSO4_7H2O_Na4EDTA": {
+    "value": true
+   },
+   "On_pH_Down": {
+    "value": false
+   },
+   "P_ASN": {
+    "value": 0
+   },
+   "P_Agsil_16H": {
+    "value": 0
+   },
+   "P_BioThrive_Bloom": {
+    "value": 0
+   },
+   "P_BioThrive_Grow": {
+    "value": 0
+   },
+   "P_Tap_H2O": {
+    "value": 0
+   },
+   "P_Buffer_Total": {
+    "value": 0
+   },
+   "P_C6H11KO7": {
+    "value": 0
+   },
+   "P_CaCl2": {
+    "value": 0
+   },
+   "P_Ca_Prills": {
+    "value": 0
+   },
+   "P_Cal_Mag": {
+    "value": 0
+   },
+   "P_CuSO4_5H2O_Na4EDTA": {
+    "value": 0
+   },
+   "P_Epsom_Salts": {
+    "value": 0
+   },
+   "P_Expert_Plant_Food": {
+    "value": 0
+   },
+   "P_Extra_RO_H2O": {
+    "value": 0
+   },
+   "P_Extra_RO_H2O_Inferred": {
+    "value": 0
+   },
+   "P_Extra_Rain": {
+    "value": 0
+   },
+   "P_FeNa_EDDHA": {
+    "value": 0
+   },
+   "P_FeSO4_7H2O_Na4EDTA": {
+    "value": 0
+   },
+   "P_FloraGro": {
+    "value": 0
+   },
+   "P_FloraNova_Bloom": {
+    "value": 0
+   },
+   "P_FloraNova_Grow": {
+    "value": 0
+   },
+   "P_Foliage_Pro": {
+    "value": 0
+   },
+   "P_Gypsum": {
+    "value": 0
+   },
+   "P_H2SO4": {
+    "value": 1
+   },
+   "P_H2SO4_93_2": {
+    "value": 0
+   },
+   "P_H3PO4": {
+    "value": 0
+   },
+   "P_HCl": {
+    "value": 0
+   },
+   "P_K2S2O3": {
+    "value": 0
+   },
+   "P_K2SO4": {
+    "value": 0
+   },
+   "P_K2SO4_2MgSO4": {
+    "value": 0
+   },
+   "P_KH2PO4": {
+    "value": 0
+   },
+   "P_KHCO3": {
+    "value": 0
+   },
+   "P_KNO3": {
+    "value": 0
+   },
+   "P_KOH": {
+    "value": 0
+   },
+   "P_Max": {
+    "value": 100
+   },
+   "P_MaxiBloom": {
+    "value": 0
+   },
+   "P_Mg_C2H4NO2_2": {
+    "value": 0
+   },
+   "P_Mg_Prills": {
+    "value": 0
+   },
+   "P_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "N_Min"
+        },
+        {
+         "parameter": "N_P2O5_Ratio_Max",
+         "invert": true
+        },
+        {
+         "parameter": "P2O5_to_P"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Unscored (P_W/K_W 0 since the workbook import; *_Toxic is the live cap, the ratios govern P and K). Derived so a future toggle is not a trap (issue #179 decision 16)."
+   },
+   "P_Min_W": {
+    "value": 0.0
+   },
+   "P_MnSO4_H2O_Na4EDTA": {
+    "value": 0
+   },
+   "P_NH42HPO4": {
+    "value": 0
+   },
+   "P_NH42S2O3": {
+    "value": 0
+   },
+   "P_NH4H2PO4": {
+    "value": 0
+   },
+   "P_NH4NO3": {
+    "value": 0
+   },
+   "P_NH4_6Mo7O24_4H2O": {
+    "value": 0
+   },
+   "P_Na2B4O7_10H2O": {
+    "value": 0
+   },
+   "P_NaCl": {
+    "value": 0
+   },
+   "P_NaHCO3": {
+    "value": 0
+   },
+   "P_Orchid_Food": {
+    "value": 0
+   },
+   "P_RO_H2O": {
+    "value": 1
+   },
+   "P_RO_H2O_Inferred": {
+    "value": 1
+   },
+   "P_Resinator": {
+    "value": 0
+   },
+   "P_Si_Tech": {
+    "value": 0
+   },
+   "P_Toxic": {
+    "value": 100,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "P_Toxic_W": {
+    "value": 10
+   },
+   "P_Urea": {
+    "value": 0
+   },
+   "P_W": {
+    "value": 0
+   },
+   "P_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0
+   },
+   "P_pH_Down": {
+    "value": 0
+   },
+   "Push_ASN": {
+    "value": 0
+   },
+   "Push_Agsil_16H": {
+    "value": 0
+   },
+   "Push_BioThrive_Bloom": {
+    "value": 0
+   },
+   "Push_BioThrive_Grow": {
+    "value": 0
+   },
+   "Push_Tap_H2O": {
+    "value": 0
+   },
+   "Push_C6H11KO7": {
+    "value": 0.1
+   },
+   "Push_CaCl2": {
+    "value": 0
+   },
+   "Push_Ca_Prills": {
+    "value": 0
+   },
+   "Push_Cal_Mag": {
+    "value": 0
+   },
+   "Push_CuSO4_5H2O_Na4EDTA": {
+    "value": 0
+   },
+   "Push_Epsom_Salts": {
+    "value": 0
+   },
+   "Push_Expert_Plant_Food": {
+    "value": 0
+   },
+   "Push_FeNa_EDDHA": {
+    "value": 0
+   },
+   "Push_FeSO4_7H2O_Na4EDTA": {
+    "value": 0
+   },
+   "Push_FloraGro": {
+    "value": 0
+   },
+   "Push_FloraNova_Bloom": {
+    "value": 0
+   },
+   "Push_FloraNova_Grow": {
+    "value": 0
+   },
+   "Push_Foliage_Pro": {
+    "value": 0
+   },
+   "Push_Gypsum": {
+    "value": 0.01
+   },
+   "Push_H2SO4": {
+    "value": 0
+   },
+   "Push_H2SO4_93_2": {
+    "value": 0
+   },
+   "Push_H3PO4": {
+    "value": 0
+   },
+   "Push_HCl": {
+    "value": 0.1
+   },
+   "Push_K2S2O3": {
+    "value": 0
+   },
+   "Push_K2SO4": {
+    "value": 0
+   },
+   "Push_K2SO4_2MgSO4": {
+    "value": 0
+   },
+   "Push_KH2PO4": {
+    "value": 0
+   },
+   "Push_KHCO3": {
+    "value": 0
+   },
+   "Push_KNO3": {
+    "value": 0
+   },
+   "Push_KOH": {
+    "value": 0
+   },
+   "Push_MaxiBloom": {
+    "value": 0
+   },
+   "Push_Mg_C2H4NO2_2": {
+    "value": 0.1
+   },
+   "Push_Mg_Prills": {
+    "value": 0
+   },
+   "Push_MnSO4_H2O_Na4EDTA": {
+    "value": 0
+   },
+   "Push_NH42HPO4": {
+    "value": 0
+   },
+   "Push_NH42S2O3": {
+    "value": 0
+   },
+   "Push_NH4H2PO4": {
+    "value": 0
+   },
+   "Push_NH4NO3": {
+    "value": 0
+   },
+   "Push_NH4_6Mo7O24_4H2O": {
+    "value": 0
+   },
+   "Push_Na2B4O7_10H2O": {
+    "value": 0
+   },
+   "Push_NaCl": {
+    "value": 0
+   },
+   "Push_NaHCO3": {
+    "value": 0
+   },
+   "Push_Orchid_Food": {
+    "value": 0
+   },
+   "Push_RO_H2O": {
+    "value": 0
+   },
+   "Push_RO_H2O_Inferred": {
+    "value": 0
+   },
+   "Push_Resinator": {
+    "value": 0
+   },
+   "Push_Si_Tech": {
+    "value": 0
+   },
+   "Push_Urea": {
+    "value": 0
+   },
+   "Push_ZnSO4_7H2O_Na4EDTA": {
+    "value": 0
+   },
+   "Push_pH_Down": {
+    "value": 0
+   },
+   "Quality_Threshold_Percent": {
+    "value": 0.8
+   },
+   "Quality_Threshold_Value": {
+    "value": 0.02
+   },
+   "Quarts": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Gallons"
+        },
+        {
+         "constant": 4.0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "RO_H2O_Max": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Quarts"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "RO_H2O_Max_W": {
+    "value": 0
+   },
+   "Reservoir_Report": {
+    "value": 0,
+    "note": "1 shows the reservoir dump point and top-off rule (Ratios tab, mixing sheet; issue #182); set by HYDRO. A layer property, no Settings-page entry."
+   },
+   "Root_Zone_pH": {
+    "bounds": [
+     5,
+     7.5
+    ],
+    "note": "Display only (#134): pH the EDTA chelation block evaluates for the root zone. Placeholder until the user's pour-through reading (Sitting E). Not scored. Bounds 5.0-7.5.",
+    "value": 6.5
+   },
+   "S_Max": {
+    "value": 200
+   },
+   "S_Min": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "N_Min"
+        },
+        {
+         "invert": true,
+         "parameter": "NS_Ratio_Max"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "S_Min_W": {
+    "weight_rule": {
+     "nutrient": "S",
+     "observed_from": "low",
+     "observed_name": "S_Min_L",
+     "satisfied": 0.0,
+     "threshold": "S_Min_Norm",
+     "violated": 0.001
+    }
+   },
+   "S_Toxic": {
+    "value": 200,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "S_Toxic_W": {
+    "value": 10
+   },
+   "S_W": {
+    "value": 1
+   },
+   "Si_Band_Span": {
+    "expression": {
+     "aggregate": "sum",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Max"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "constant": -1
+        },
+        {
+         "parameter": "Si_Min"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si_Max - Si_Min, the width of the Si band at 100 ppm N. Helper for Si_Ideal_Band_Pos (#214)."
+   },
+   "Si_Ideal": {
+    "value": 17.5,
+    "note": "Issue #179 decision 4: midpoint of AgSil 16H's 15-20 ppm Si fertigation rate, at 100 ppm N."
+   },
+   "Si_Ideal_Band_Min": {
+    "expression": {
+     "aggregate": "min",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Min"
+        },
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "invert": true,
+         "parameter": "N_Min"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Si_Min"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si nutrient block's lower bound: Si_Min x N_Abs / N_Min up to N 100, then held at Si_Min, so the block's width stays ln(Si_Max / Si_Min) above N 100 and the ideal term does not spike as the live floor reaches Si_Max (#214). Differs from Si_Min_Norm above N 100; the Ratios panel shows Si_Min_Norm. A defaults-backed name, as the #136 contract requires; only normalizes the Si ideal term."
+   },
+   "Si_Ideal_Band_Pos": {
+    "expression": {
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal_Rise"
+        },
+        {
+         "parameter": "Si_Band_Span",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si_Ideal's relative position in the band [Si_Min, Si_Max] at 100 ppm N: (Si_Ideal - Si_Min) / (Si_Max - Si_Min), 0.5 at the defaults. Helper for Si_Ideal_Hold (#214)."
+   },
+   "Si_Ideal_Hold": {
+    "expression": {
+     "aggregate": "sum",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal"
+        },
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "parameter": "N_Min",
+         "invert": true
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal_Band_Pos"
+        },
+        {
+         "parameter": "Si_Max"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "constant": -1
+        },
+        {
+         "parameter": "Si_Ideal_Band_Pos"
+        },
+        {
+         "parameter": "Si_Max"
+        },
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "parameter": "N_Min",
+         "invert": true
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si_Ideal x s + q x Si_Max x (1 - s), with s = N_Abs / N_Min and q = Si_Ideal_Band_Pos: the ideal at the same relative position in the live band [floor, Si_Max] as Si_Ideal holds in [Si_Min, Si_Max] (floor = Si_Min x s). Second term of Si_Ideal_Norm (#214)."
+   },
+   "Si_Ideal_Norm": {
+    "expression": {
+     "aggregate": "min",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal"
+        },
+        {
+         "parameter": "N_Abs"
+        },
+        {
+         "parameter": "N_Min",
+         "invert": true
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal_Hold"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Si_Max"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si nutrient block's ideal: Si_Ideal scaled with feed strength (N_Abs / N_Min) up to N 100; above that it holds Si_Ideal's relative position in the live band [Si_Min_Norm, Si_Max] (Si_Ideal_Hold) and is capped at Si_Max (#214)."
+   },
+   "Si_Ideal_Rise": {
+    "expression": {
+     "aggregate": "sum",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Si_Ideal"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "constant": -1
+        },
+        {
+         "parameter": "Si_Min"
+        }
+       ]
+      }
+     ]
+    },
+    "note": "Si_Ideal - Si_Min, how far the ideal sits above the unscaled floor. Helper for Si_Ideal_Band_Pos (#214)."
+   },
+   "Si_Max": {
+    "value": 20,
+    "note": "Issue #179 decision 4: clamp_scaled, defined at 100 ppm N. Drought benefit at 15 ppm in ornamentals is unproven (lowest effective dicot rate found ~21 ppm, tomato); 15-20 is AgSil 16H's fertigation rate. 20 is AgSil 16H's fertigation top and held-tank stability guidance (the user, T45; issue #182, was 25). ~1.07 ppm K per ppm Si (AgSil)."
+   },
+   "Si_Min": {
+    "value": 15,
+    "note": "Issue #179 decision 4: clamp_scaled, defined at 100 ppm N. Drought benefit at 15 ppm in ornamentals is unproven (lowest effective dicot rate found ~21 ppm, tomato); 15-20 is AgSil 16H's fertigation rate; <=20 is held-tank stability guidance; Si_Max 20 (25 until #182, T45) is well under the ~56 ppm silicic-acid limit. ~1.07 ppm K per ppm Si (AgSil)."
+   },
+   "Si_Min_W": {
+    "weight_rule": {
+     "nutrient": "Si",
+     "observed_from": "total",
+     "observed_name": "Si_Total",
+     "satisfied": 0.0,
+     "threshold": "Si_Min_Norm",
+     "violated": 0.001
+    },
+    "note": "Economy pressure above the floor, like the other macros (0.001). Was 10, which would pin Si to its floor against the Si ideal (issue #179)."
+   },
+   "Si_Ratio_Ideal_W": {
+    "value": 0.01,
+    "note": "Low ideal weight like the other ideals (issue #179 decision 4)."
+   },
+   "Si_Ratio_W": {
+    "value": 0,
+    "note": "Si nutrient block: no range term (the Si band is scored as a nutrient band)."
+   },
+   "Si_Toxic": {
+    "value": 200,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Si_Toxic_W": {
+    "value": 10
+   },
+   "Si_W": {
+    "value": 0.1
+   },
+   "Static_ASN": {
+    "value": false
+   },
+   "Static_Agsil_16H": {
+    "value": false
+   },
+   "Static_BioThrive_Bloom": {
+    "value": false
+   },
+   "Static_BioThrive_Grow": {
+    "value": false
+   },
+   "Static_Tap_H2O": {
+    "value": false
+   },
+   "Static_C6H11KO7": {
+    "value": false
+   },
+   "Static_CaCl2": {
+    "value": false
+   },
+   "Static_Ca_Prills": {
+    "value": false
+   },
+   "Static_Cal_Mag": {
+    "value": false
+   },
+   "Static_CuSO4_5H2O_Na4EDTA": {
+    "value": false
+   },
+   "Static_Epsom_Salts": {
+    "value": false
+   },
+   "Static_Expert_Plant_Food": {
+    "value": false
+   },
+   "Static_FeNa_EDDHA": {
+    "value": false
+   },
+   "Static_FeSO4_7H2O_Na4EDTA": {
+    "value": false
+   },
+   "Static_FloraGro": {
+    "value": false
+   },
+   "Static_FloraNova_Bloom": {
+    "value": false
+   },
+   "Static_FloraNova_Grow": {
+    "value": false
+   },
+   "Static_Foliage_Pro": {
+    "value": false
+   },
+   "Static_Gypsum": {
+    "value": false
+   },
+   "Static_H2SO4": {
+    "value": true
+   },
+   "Static_H2SO4_93_2": {
+    "value": false
+   },
+   "Static_H3PO4": {
+    "value": false
+   },
+   "Static_HCl": {
+    "value": false
+   },
+   "Static_K2S2O3": {
+    "value": false
+   },
+   "Static_K2SO4": {
+    "value": false
+   },
+   "Static_K2SO4_2MgSO4": {
+    "value": false
+   },
+   "Static_KH2PO4": {
+    "value": false
+   },
+   "Static_KHCO3": {
+    "value": false
+   },
+   "Static_KNO3": {
+    "value": false
+   },
+   "Static_KOH": {
+    "value": false
+   },
+   "Static_MaxiBloom": {
+    "value": false
+   },
+   "Static_Mg_C2H4NO2_2": {
+    "value": false
+   },
+   "Static_Mg_Prills": {
+    "value": false
+   },
+   "Static_MnSO4_H2O_Na4EDTA": {
+    "value": false
+   },
+   "Static_NH42HPO4": {
+    "value": false
+   },
+   "Static_NH42S2O3": {
+    "value": false
+   },
+   "Static_NH4H2PO4": {
+    "value": false
+   },
+   "Static_NH4NO3": {
+    "value": false
+   },
+   "Static_NH4_6Mo7O24_4H2O": {
+    "value": false
+   },
+   "Static_Na2B4O7_10H2O": {
+    "value": false
+   },
+   "Static_NaCl": {
+    "value": false
+   },
+   "Static_NaHCO3": {
+    "value": false
+   },
+   "Static_Orchid_Food": {
+    "value": false
+   },
+   "Static_RO_H2O": {
+    "value": true
+   },
+   "Static_RO_H2O_Inferred": {
+    "value": true
+   },
+   "Static_Resinator": {
+    "value": false
+   },
+   "Static_Si_Tech": {
+    "value": false
+   },
+   "Static_Urea": {
+    "value": false
+   },
+   "Static_ZnSO4_7H2O_Na4EDTA": {
+    "value": false
+   },
+   "Static_pH_Down": {
+    "value": false
+   },
+   "Stock_FeNa_EDDHA": {
+    "note": "Issue #198: true when the recipe's FeNa-EDDHA is made up as a stock solution (its composition_evidence stock layer applies); false (default) when weighed as powder. Changing it re-derives the FeNa-EDDHA composition, range and effective purity.",
+    "value": false
+   },
+   "TRACE_FLOOR": {
+    "value": 0.001,
+    "note": "Positive finite ppm surrogate for explicit zero nutrient maxima/caps and zero-floor nudges; missing maxima remain unconstrained (issue #4)."
+   },
+   "U_N_Ratio_Ideal_W": {
+    "value": 0.0
+   },
+   "Unalloc_N_W": {
+    "value": 0.001
+   },
+   "Urea_Ratio_Max": {
+    "value": 0.05
+   },
+   "Urea_Ratio_Min": {
+    "value": 0
+   },
+   "Urea_Ratio_W": {
+    "value": 0.1
+   },
+   "ZnCu_Ideal_Ratio": {
+    "value": 6.2,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+   },
+   "ZnCu_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "ZnCu_Ratio_Max": {
+    "value": 9.6,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+   },
+   "ZnCu_Ratio_Min": {
+    "value": 3.1,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+   },
+   "ZnCu_Ratio_W": {
+    "value": 1
+   },
+   "ZnMn_Ideal_Ratio": {
+    "value": 0.6,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+   },
+   "ZnMn_Ideal_Ratio_W": {
+    "value": 0.01
+   },
+   "ZnMn_Ratio_Max": {
+    "value": 1.2,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+   },
+   "ZnMn_Ratio_Min": {
+    "value": 0.48,
+    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+   },
+   "ZnMn_Ratio_W": {
+    "value": 1
+   },
+   "Zn_Max": {
+    "value": 1
+   },
+   "Zn_Min": {
+    "expression": {
+     "aggregate": "min",
+     "terms": [
+      {
+       "factors": [
+        {
+         "parameter": "Fe_Min"
+        },
+        {
+         "invert": true,
+         "parameter": "FeZn_Ratio_Max"
+        }
+       ]
+      },
+      {
+       "factors": [
+        {
+         "parameter": "Mn_Min"
+        },
+        {
+         "parameter": "ZnMn_Ratio_Min"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "Zn_Min_W": {
+    "weight_rule": {
+     "nutrient": "Zn",
+     "observed_from": "total",
+     "observed_name": "Zn_Total",
+     "satisfied": 0.0,
+     "threshold": "Zn_Min_Norm",
+     "violated": 0.01
+    }
+   },
+   "Zn_Toxic": {
+    "value": 5,
+    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+   },
+   "Zn_Toxic_W": {
+    "value": 10
+   },
+   "Zn_W": {
+    "value": 1
+   },
+   "pH": {
+    "value": 6
+   }
+  }
+ }
+}

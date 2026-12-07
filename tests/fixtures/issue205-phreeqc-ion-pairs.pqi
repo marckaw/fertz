@@ -1,0 +1,70 @@
+# PHREEQC 3.7.3 reference speciation for issue #205's Ca/Mg ion pairs.
+# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
+# PHREEQC_PIPELINE.md ("Version pinning").
+#
+# fertz/chemistry.py's ion_pair_state models eight pairs (CaH2PO4+,
+# MgH2PO4+, CaHPO4, MgHPO4, CaSO4, MgSO4, CaHCO3+, MgHCO3+) with the
+# phreeqc.dat constants, Davies activity coefficients and four fixed passes.
+# PHREEQC speciates the same totals with its own activity model and every
+# other species in the database (KSO4-, NaSO4-, KHPO4-, CaPO4-, CaCO3, ...).
+# The fixture records how each total divides, so the test can state how far
+# the reduced model is from the full one.
+#
+# Three constructed mixes at pH 6.00 and 25 C, totals in mmol/kgw; K and
+# nitrate fill out the salt, nitrate closing the charge balance:
+#   1 leafy-like   near the LEAFY-100 final mix
+#   2 dilute       a third of it
+#   3 strong       about twice it, with more sulfate and carbon
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength Ca Mg S P C Ca_free Mg_free SO4_free CaSO4 MgSO4 CaHPO4 MgHPO4 CaH2PO4 MgH2PO4 H2PO4_free HPO4_free CaHCO3 MgHCO3 HCO3_free CO2 KSO4 KHPO4
+    -start
+    10 PUNCH SIM_NO, -LA("H+"), MU
+    20 PUNCH TOT("Ca"), TOT("Mg"), TOT("S(6)"), TOT("P"), TOT("C(4)")
+    30 PUNCH MOL("Ca+2"), MOL("Mg+2"), MOL("SO4-2"), MOL("CaSO4"), MOL("MgSO4")
+    40 PUNCH MOL("CaHPO4"), MOL("MgHPO4"), MOL("CaH2PO4+"), MOL("MgH2PO4+")
+    50 PUNCH MOL("H2PO4-"), MOL("HPO4-2")
+    60 PUNCH MOL("CaHCO3+"), MOL("MgHCO3+"), MOL("HCO3-"), MOL("CO2")
+    70 PUNCH MOL("KSO4-"), MOL("KHPO4-")
+    -end
+
+SOLUTION 1 leafy-like
+    temp 25
+    pH 6.0
+    units mmol/kgw
+    Ca 4.0
+    Mg 2.0
+    K 6.0
+    S(6) 2.0
+    P 1.0
+    C(4) 0.5
+    N(5) 10 charge
+END
+
+SOLUTION 2 dilute
+    temp 25
+    pH 6.0
+    units mmol/kgw
+    Ca 1.3
+    Mg 0.7
+    K 2.0
+    S(6) 0.7
+    P 0.3
+    C(4) 0.2
+    N(5) 3 charge
+END
+
+SOLUTION 3 strong
+    temp 25
+    pH 6.0
+    units mmol/kgw
+    Ca 8.0
+    Mg 4.0
+    K 10.0
+    S(6) 6.0
+    P 2.0
+    C(4) 3.0
+    N(5) 15 charge
+END

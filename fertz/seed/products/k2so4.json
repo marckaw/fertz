@@ -1,0 +1,83 @@
+{
+  "anchor": {
+    "column": "I",
+    "kind": "fixed",
+    "nutrient": "K"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_K2SO4",
+  "chemistry": {
+    "fraction": 0.95,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 2,
+        "species": "K+"
+      },
+      {
+        "charge": -2,
+        "count": 1,
+        "species": "SO4-2"
+      }
+    ],
+    "molar_mass": 174.259,
+    "proton_components": [
+      {
+        "Ka": 0.012,
+        "count": 1,
+        "deprotonated_charge": -2,
+        "protonated_charge": -1,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "SOP, Sulfate of Potash",
+  "composition": {
+    "K": 0.41505,
+    "K2O": 0.5,
+    "S": 0.184
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_K2SO4",
+  "minimize": true,
+  "name": "K2SO4",
+  "on_name": "On_K2SO4",
+  "p_name": "P_K2SO4",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_K2SO4",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_K2SO4",
+  "unit": "mg"
+}

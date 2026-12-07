@@ -1,0 +1,38 @@
+{
+  "generator": "PHREEQC 3.8.6-17100 with phreeqc.dat; see issue71-phreeqc.pqi",
+  "database": "phreeqc.dat distributed with PHREEQC 3.8.6-17100",
+  "ammonium": [
+    {
+      "ionic_strength": 0.001103610818339,
+      "pH": 4.0,
+      "protonated_fraction": 0.9999945150272
+    },
+    {
+      "ionic_strength": 0.001000485368703,
+      "pH": 6.0,
+      "protonated_fraction": 0.9994508157047
+    },
+    {
+      "ionic_strength": 0.000947876735596,
+      "pH": 8.0,
+      "protonated_fraction": 0.9478663986457
+    }
+  ],
+  "phosphate": [
+    {
+      "ionic_strength": 0.0009873542059478,
+      "pH": 4.0,
+      "protonated_fraction": 0.9993105879698
+    },
+    {
+      "ionic_strength": 0.001129763050153,
+      "pH": 6.0,
+      "protonated_fraction": 0.9350413948347
+    },
+    {
+      "ionic_strength": 0.002757621556324,
+      "pH": 8.0,
+      "protonated_fraction": 0.1195573789095
+    }
+  ]
+}

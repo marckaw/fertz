@@ -1,0 +1,50 @@
+# PHREEQC 3.7.3 reference cases for issue #73's borax proton_component.
+# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
+# PHREEQC_PIPELINE.md ("Version pinning") before regenerating with a
+# different database vintage.
+#
+# fertz treats each of borax's 4 boron centers as an independent monoprotic
+# H3BO3 <-> H2BO3- + H+ equilibrium (Ka = 10^-9.24, no polyborate
+# polymerization -- see docs/issues/73-global-activity-demand-scaling.md).
+# phreeqc.dat's own H3BO3 = H2BO3- + H+ reaction uses the identical
+# -log_k -9.24, so this checks fertz's activity/equilibrium treatment of
+# that pair against PHREEQC's, not a different constant.
+#
+# Each solution fixes pH and supplies 1 mmol/kgw of total boron as H3BO3.
+# SELECTED_OUTPUT reports ionic strength and the H3BO3 (protonated) mole
+# fraction of total boron -- the same conjugate pair fertz's
+# reference_bound_protons=0.5 borate component tracks.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength H3BO3_fraction
+    -start
+    10 PUNCH SIM_NO, -LA("H+"), MU
+    20 IF TOT("B") > 0 THEN PUNCH MOL("H3BO3") / TOT("B") ELSE PUNCH 0
+    -end
+
+SOLUTION 1 borate-pH6
+    temp 25
+    pH 6
+    B 1 mmol/kgw as H3BO3
+    Na 1 mmol/kgw
+END
+SOLUTION 2 borate-pH8
+    temp 25
+    pH 8
+    B 1 mmol/kgw as H3BO3
+    Na 1 mmol/kgw
+END
+SOLUTION 3 borate-pH9.24
+    temp 25
+    pH 9.24
+    B 1 mmol/kgw as H3BO3
+    Na 1 mmol/kgw
+END
+SOLUTION 4 borate-pH11
+    temp 25
+    pH 11
+    B 1 mmol/kgw as H3BO3
+    Na 1 mmol/kgw
+END

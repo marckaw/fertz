@@ -1,0 +1,110 @@
+{
+  "anchor": {
+    "column": "V",
+    "kind": "fixed",
+    "nutrient": "HCO3"
+  },
+  "bounce": true,
+  "bounce_name": "Bounce_KHCO3",
+  "chemistry": {
+    "carbonate": {
+      "count": 1,
+      "reference": "bicarbonate"
+    },
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "K+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "HCO3-"
+      }
+    ],
+    "molar_mass": 100.12,
+    "proton_components": [
+      {
+        "count": 1,
+        "deprotonated_charge": -1,
+        "pKa_name": "HCO3_pKa",
+        "protonated_charge": 0,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Potassium Bicarbonate",
+  "composition": {
+    "HCO3": 0.6095,
+    "K": 0.3905,
+    "K2O": 0.4704252499698832
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "spec",
+      "spec": {
+        "assay": {
+          "high": 1.015,
+          "low": 0.99
+        },
+        "source": "FCC food grade: low end 99.0 % is the widest vendor reading (Spectrum, not archived); the high end 101.5 % is the dry-basis USP/Armand upper limit (docs/sources/khco3-armand-food-grade-specification.pdf REV. 05/22: 99.5-101.5 %, LOD <= 0.25 %, normal carbonate <= 2.5 %; docs/sources/khco3-usp35-monograph-drugfuture-mirror.html). BRAND UNVERIFIED: the user's Spicy World bag says \"food grade\" only; no brand spec, SDS or COA was found, and the ASIN/UPC the user gave identifies Spicy World potassium sorbate. The FCC monograph text itself was not accessible."
+      }
+    },
+    "note": "#201 (the user, 2026-10-12): Spicy World potassium bicarbonate, food grade; brand spec unverified (see content.spec.source). The assay midpoint 100.25 % exceeds the pure compound, so the pure-compound cap (#198: purity x fraction x s <= 1) holds s at 1; effective purity at central = 1 x 0.99 (1 % uptake) = 0.990. Normal carbonate <= 2.5 % (K2CO3) is not modelled: one-sided bound on issue #201.",
+    "water": {
+      "observed": "The user (2026-10-12): uptake 0-2 % is the same judgment as the Prills and NaHCO3 (solid bicarbonate is stable when dry, docs/sources/nahco3-usda-ams-2025-tr-sodium-bicarbonate-handling.pdf for the sodium salt); no KHCO3 humidity data was found.",
+      "uptake": {
+        "high": 0.02,
+        "low": 0.0
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "buffer",
+  "min_name": "Min_KHCO3",
+  "minimize": true,
+  "name": "KHCO3",
+  "on_name": "On_KHCO3",
+  "p_name": "P_KHCO3",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_KHCO3",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          },
+          {
+            "constant": 1.5607
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "HCO3_Dose_Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_KHCO3",
+  "unit": "mg"
+}

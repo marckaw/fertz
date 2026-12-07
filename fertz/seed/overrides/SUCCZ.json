@@ -1,0 +1,26 @@
+{
+  "Cl_Max": {
+    "value": 50
+  },
+  "Fe_Min": {
+    "value": 1
+  },
+  "Gallons": {
+    "value": 6
+  },
+  "K2O_N_Ideal_Ratio": {
+    "value": 1.5
+  },
+  "K2O_N_Ratio_Max": {
+    "value": 2.0
+  },
+  "K2O_N_Ratio_Min": {
+    "value": 1.0
+  },
+  "NH4_Urea_Ideal_Ratio_Max": {
+    "value": 0.1
+  },
+  "NH4_Urea_Ideal_Ratio_Min": {
+    "value": 0
+  }
+}

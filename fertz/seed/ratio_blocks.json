@@ -1,0 +1,1798 @@
+[
+  {
+    "denominator": [
+      "N"
+    ],
+    "ideal": 0.7,
+    "ideal_mode": "banded",
+    "ideal_name": "CaN_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "CaN_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Ca:N",
+    "max": 1.1,
+    "max_name": "CaN_Ratio_Max",
+    "min": 0.5,
+    "min_name": "CaN_Ratio_Min",
+    "numerator": [
+      "Ca"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "CaN_Ratio_W",
+    "row": 75,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Ca"
+    ],
+    "ideal": 1.423029,
+    "ideal_mode": "banded",
+    "ideal_name": "K_Ca_Ratio_Ideal",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "KCa_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "K:Ca",
+    "max": 3.0,
+    "max_name": "K_Ca_Ratio_Max",
+    "min": 0.8,
+    "min_name": "K_Ca_Ratio_Min",
+    "numerator": [
+      "K"
+    ],
+    "range_weight": 0.5,
+    "range_weight_name": "KCa_Ratio_W",
+    "row": 83,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "N"
+    ],
+    "ideal": 0.15,
+    "ideal_mode": "banded",
+    "ideal_name": "MgN_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "MgN_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Mg:N",
+    "max": 0.3,
+    "max_name": "MgN_Ratio_Max",
+    "min": 0.1,
+    "min_name": "MgN_Ratio_Min",
+    "numerator": [
+      "Mg"
+    ],
+    "range_weight": 2,
+    "range_weight_name": "MgN_Ratio_W",
+    "row": 91,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mg"
+    ],
+    "ideal": 6.6408,
+    "ideal_mode": "banded",
+    "ideal_name": "K_Mg_Ratio_Ideal",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "KMg_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "K:Mg",
+    "max": 10,
+    "max_name": "KMg_Ratio_Max",
+    "min": 4,
+    "min_name": "KMg_Ratio_Min",
+    "numerator": [
+      "K"
+    ],
+    "range_weight": 2,
+    "range_weight_name": "KMg_Ratio_W",
+    "row": 99,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mg"
+    ],
+    "ideal": 4.666667,
+    "ideal_mode": "banded",
+    "ideal_name": "CaMg_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "CaMg_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Ca:Mg",
+    "max": 7,
+    "max_name": "CaMg_Ratio_Max",
+    "min": 2,
+    "min_name": "CaMg_Ratio_Min",
+    "numerator": [
+      "Ca"
+    ],
+    "range_weight": 0.5,
+    "range_weight_name": "CaMg_Ratio_W",
+    "row": 107,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "N"
+    ],
+    "ideal": null,
+    "ideal_mode": null,
+    "ideal_name": null,
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "NO3_N_Ratio_Ideal_W",
+    "kind": "ratio",
+    "label": "NO3:N",
+    "max": null,
+    "max_name": null,
+    "min": null,
+    "min_name": null,
+    "numerator": [
+      "NO3"
+    ],
+    "range_weight": 0.0,
+    "range_weight_name": "NO3_N_Ratio_W",
+    "row": 121,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mn"
+    ],
+    "ideal": 3.0,
+    "ideal_mode": "banded",
+    "ideal_name": "FeMn_Ideal_Ratio",
+    "ideal_weight": 0.1,
+    "ideal_weight_name": "FeMn_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Fe:Mn",
+    "max": 7.3,
+    "max_name": "FeMn_Ratio_Max",
+    "min": 1.5,
+    "min_name": "FeMn_Ratio_Min",
+    "numerator": [
+      "Fe"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "FeMn_Ratio_W",
+    "row": 126,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mn"
+    ],
+    "ideal": 0.12,
+    "ideal_mode": "banded",
+    "ideal_name": "CuMn_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "CuMn_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Cu:Mn",
+    "max": 0.18,
+    "max_name": "CuMn_Ratio_Max",
+    "min": 0.087,
+    "min_name": "CuMn_Ratio_Min",
+    "numerator": [
+      "Cu"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "CuMn_Ratio_W",
+    "row": 129,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mn"
+    ],
+    "ideal": null,
+    "ideal_mode": null,
+    "ideal_name": null,
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "B_Mn_Ratio_Ideal_W",
+    "kind": "ratio",
+    "label": "B:Mn",
+    "max": 1.2,
+    "max_name": "B_Mn_Ratio_Max",
+    "min": 0.2,
+    "min_name": "BMn_Ratio_Min",
+    "numerator": [
+      "B"
+    ],
+    "range_weight": 0.0,
+    "range_weight_name": "BMn_Ratio_W",
+    "row": 132,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Zn"
+    ],
+    "ideal": 4.3,
+    "ideal_mode": "banded",
+    "ideal_name": "FeZn_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "FeZn_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Fe:Zn",
+    "max": 14,
+    "max_name": "FeZn_Ratio_Max",
+    "min": 2.6,
+    "min_name": "FeZn_Ratio_Min",
+    "numerator": [
+      "Fe"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "FeZn_Ratio_W",
+    "row": 134,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Cu"
+    ],
+    "ideal": 6.2,
+    "ideal_mode": "banded",
+    "ideal_name": "ZnCu_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "ZnCu_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Zn:Cu",
+    "max": 9.6,
+    "max_name": "ZnCu_Ratio_Max",
+    "min": 3.1,
+    "min_name": "ZnCu_Ratio_Min",
+    "numerator": [
+      "Zn"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "ZnCu_Ratio_W",
+    "row": 137,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Ca"
+    ],
+    "ideal": 0.0015,
+    "ideal_mode": "banded",
+    "ideal_name": "BCa_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "BCa_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "B:Ca",
+    "max": 0.0062,
+    "max_name": "BCa_Ratio_Max",
+    "min": 0.00067,
+    "min_name": "BCa_Ratio_Min",
+    "numerator": [
+      "B"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "BCa_Ratio_W",
+    "row": 140,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "S"
+    ],
+    "ideal": 5,
+    "ideal_mode": "banded",
+    "ideal_name": "NS_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "NS_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "N:S",
+    "max": 8,
+    "max_name": "NS_Ratio_Max",
+    "min": 3,
+    "min_name": "NS_Ratio_Min",
+    "numerator": [
+      "N"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "NS_Ratio_W",
+    "row": 143,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Na"
+    ],
+    "ideal": 1000,
+    "ideal_mode": "banded",
+    "ideal_name": "K_Na_Ratio_Ideal",
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "KNa_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "K:Na",
+    "max": 1000,
+    "max_name": "KNa_Ratio_Max",
+    "min": 4,
+    "min_name": "KNa_Ratio_Min",
+    "numerator": [
+      "K"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "KNa_Ratio_W",
+    "row": 146,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "ideal": 37,
+    "ideal_mode": "banded",
+    "ideal_name": "HCO3_Ideal",
+    "ideal_weight": 0,
+    "ideal_weight_name": "HCO3_Ratio_Ideal_W",
+    "kind": "nutrient",
+    "label": "HCO3",
+    "max": 60,
+    "max_name": "HCO3_Max",
+    "min": 0,
+    "min_name": "HCO3_Min",
+    "nutrient": "HCO3",
+    "range_weight": 0,
+    "range_weight_name": "HCO3_Ratio_W",
+    "row": 149,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Mn"
+    ],
+    "ideal": 0.6,
+    "ideal_mode": "banded",
+    "ideal_name": "ZnMn_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "ZnMn_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Zn:Mn",
+    "max": 1.2,
+    "max_name": "ZnMn_Ratio_Max",
+    "min": 0.48,
+    "min_name": "ZnMn_Ratio_Min",
+    "numerator": [
+      "Zn"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "ZnMn_Ratio_W",
+    "row": 151,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "Cu"
+    ],
+    "ideal": 28,
+    "ideal_mode": "banded",
+    "ideal_name": "FeCu_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "FeCu_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "Fe:Cu",
+    "max": 44,
+    "max_name": "FeCu_Ratio_Max",
+    "min": 13,
+    "min_name": "FeCu_Ratio_Min",
+    "numerator": [
+      "Fe"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "FeCu_Ratio_W",
+    "row": 154,
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "NH4",
+      "NO3",
+      "Urea"
+    ],
+    "ideal": null,
+    "ideal_mode": "banded",
+    "ideal_name": null,
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "NH4_U_N_Ratio_Ideal_W",
+    "kind": "ratio",
+    "label": "NH4+U:N",
+    "max": 0.25,
+    "max_name": "NH4_Urea_Ratio_Max",
+    "min": 0,
+    "min_name": "NH4_Urea_Ratio_Min",
+    "numerator": [
+      "NH4",
+      "Urea"
+    ],
+    "range_weight": 1,
+    "range_weight_name": "NH4_Urea_Ratio_W",
+    "skip_if_average_denominator_zero": false,
+    "term_prefix": "composite",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "NH4",
+      "NO3",
+      "Urea"
+    ],
+    "ideal": null,
+    "ideal_mode": "banded",
+    "ideal_name": null,
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "NH4_U_N_ideal_Ratio_Ideal_W",
+    "kind": "ratio",
+    "label": "NH4+U:N ideal",
+    "max": 0.15,
+    "max_name": "NH4_Urea_Ideal_Ratio_Max",
+    "min": 0.05,
+    "min_name": "NH4_Urea_Ideal_Ratio_Min",
+    "numerator": [
+      "NH4",
+      "Urea"
+    ],
+    "range_weight": 0.1,
+    "range_weight_name": "NH4_Urea_Ideal_Ratio_W",
+    "skip_if_average_denominator_zero": false,
+    "term_prefix": "composite",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "NH4",
+      "NO3",
+      "Urea"
+    ],
+    "ideal": null,
+    "ideal_mode": "banded",
+    "ideal_name": null,
+    "ideal_weight": 0.0,
+    "ideal_weight_name": "U_N_Ratio_Ideal_W",
+    "kind": "ratio",
+    "label": "U:N",
+    "max": 0.05,
+    "max_name": "Urea_Ratio_Max",
+    "min": 0,
+    "min_name": "Urea_Ratio_Min",
+    "numerator": [
+      "Urea"
+    ],
+    "range_weight": 0.1,
+    "range_weight_name": "Urea_Ratio_W",
+    "skip_if_average_denominator_zero": false,
+    "term_prefix": "composite",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "P2O5"
+    ],
+    "ideal": 3,
+    "ideal_mode": "target",
+    "ideal_name": "N_P2O5_Ideal_Ratio",
+    "ideal_weight": 5,
+    "ideal_weight_name": "N_P2O5_Ratio_W",
+    "kind": "ratio",
+    "label": "N:P2O5",
+    "max": 5,
+    "max_name": "N_P2O5_Ratio_Max",
+    "min": 2,
+    "min_name": "N_P2O5_Ratio_Min",
+    "numerator": [
+      "N"
+    ],
+    "range_weight": 0.0,
+    "range_weight_name": "N_P2O5_Ratio_Range_W",
+    "skip_if_average_denominator_zero": true,
+    "term_prefix": "composite",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "denominator": [
+      "N"
+    ],
+    "ideal": 1.2,
+    "ideal_mode": "banded",
+    "ideal_name": "K2O_N_Ideal_Ratio",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "K2O_N_Ideal_Ratio_W",
+    "kind": "ratio",
+    "label": "K2O:N",
+    "max": 2.2,
+    "max_name": "K2O_N_Ratio_Max",
+    "min": 0.6,
+    "min_name": "K2O_N_Ratio_Min",
+    "numerator": [
+      "K2O"
+    ],
+    "range_weight": 5,
+    "range_weight_name": "K2O_N_Ratio_W",
+    "skip_if_average_denominator_zero": true,
+    "term_prefix": "composite",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  },
+  {
+    "ideal": 17.5,
+    "ideal_mode": "banded",
+    "ideal_name": "Si_Ideal_Norm",
+    "ideal_weight": 0.01,
+    "ideal_weight_name": "Si_Ratio_Ideal_W",
+    "kind": "nutrient",
+    "label": "Si",
+    "max": 20,
+    "max_name": "Si_Max",
+    "min": 15.0,
+    "min_name": "Si_Ideal_Band_Min",
+    "nutrient": "Si",
+    "range_weight": 0,
+    "range_weight_name": "Si_Ratio_W",
+    "variants": [
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "L:L",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "L:A",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "L:H",
+        "numerator_aggregation": "low"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "A:L",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": true,
+        "denominator_aggregation": "avg",
+        "label": "A:A",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "A:H",
+        "numerator_aggregation": "avg"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "low",
+        "label": "H:L",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "avg",
+        "label": "H:A",
+        "numerator_aggregation": "high"
+      },
+      {
+        "carries_ideal": false,
+        "denominator_aggregation": "high",
+        "label": "H:H",
+        "numerator_aggregation": "high"
+      }
+    ]
+  }
+]

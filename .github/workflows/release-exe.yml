@@ -1,0 +1,42 @@
+name: Release (Windows build)
+
+# Runs when a version tag is pushed. Builds the Windows app with PyInstaller from fertz.spec and
+# attaches the zip to the GitHub release for that tag (created here if it does not exist yet).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - name: Fast tests
+        run: |
+          uv run pytest -q -m fast
+
+  windows-exe:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --locked --all-extras --group build
+      - name: Build
+        run: uv run pyinstaller fertz.spec --noconfirm
+      - name: Zip
+        run: Compress-Archive -Path dist/* -DestinationPath fertz-windows.zip
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" fertz-windows.zip --clobber

@@ -1,0 +1,85 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_BioThrive_Bloom",
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional historical-formula reconstruction. The official 2016 SDS lists 5-10% phosphoric acid and pH 5.5; the current 2-4-4 label caps pure H3PO4 at 5.52% from total P. Central 5.26% H3PO4 is the midpoint of the feasible 5.00-5.52% interval. Humic acids and the derived-from organic/rock-phosphate chemistry remain omitted, so this is not a physical titration.",
+      "included": true,
+      "sources": [
+        "https://generalhydroponics.com/wp-content/uploads/General-Hydroponics_label_BioThriveBloom.pdf",
+        "https://generalhydroponics.com/wp-content/uploads/assets/BioThriveBloomHCSv4_eng.pdf"
+      ],
+      "species": [
+        {
+          "moles_per_ml": 0.0006333857174929077,
+          "name": "phosphoric acid",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 3
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "K": 0.033204,
+    "K2O": 0.04,
+    "Mg": 0.005,
+    "Mo": 2e-05,
+    "N": 0.02,
+    "P": 0.01746,
+    "P2O5": 0.04,
+    "S": 0.01
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.18,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_BioThrive_Bloom",
+  "minimize": true,
+  "name": "BioThrive Bloom",
+  "on_name": "On_BioThrive_Bloom",
+  "p_name": "P_BioThrive_Bloom",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_BioThrive_Bloom",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_BioThrive_Bloom",
+  "unit": "mL"
+}

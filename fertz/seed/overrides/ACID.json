@@ -1,0 +1,14 @@
+{
+  "Min_H2SO4": {
+    "value": true
+  },
+  "On_H3PO4": {
+    "value": true
+  },
+  "On_HCl": {
+    "value": true
+  },
+  "Static_H2SO4": {
+    "value": false
+  }
+}

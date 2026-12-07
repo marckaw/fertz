@@ -1,0 +1,367 @@
+{
+  "B_Min": {
+    "derived": true,
+    "value": 0.075
+  },
+  "B_Min_Norm": {
+    "derived": true,
+    "value": 0.045
+  },
+  "B_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "B_Rate": {
+    "derived": true,
+    "value": 0.11121564293438105
+  },
+  "B_Total": {
+    "derived": true,
+    "value": 0.12309102354266899
+  },
+  "Ca_Min": {
+    "derived": true,
+    "value": 60
+  },
+  "Ca_Min_L": {
+    "derived": true,
+    "value": 42.63625717375242
+  },
+  "Ca_Min_Norm": {
+    "derived": true,
+    "value": 36
+  },
+  "Ca_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "Ca_Total": {
+    "derived": true,
+    "value": 44.48625717375242
+  },
+  "Cl_Min_L": {
+    "derived": true,
+    "value": 1.9503189788725321
+  },
+  "Cl_Min_Norm": {
+    "derived": true,
+    "value": 0.6000000000000001
+  },
+  "Cl_Min_W": {
+    "derived": true,
+    "value": 0.01
+  },
+  "Cl_Total": {
+    "derived": true,
+    "value": 4.670318978872532
+  },
+  "Cu_Min": {
+    "derived": true,
+    "value": 0.016666666666666666
+  },
+  "Cu_Min_L": {
+    "derived": true,
+    "value": 0.03584467405916019
+  },
+  "Cu_Min_Norm": {
+    "derived": true,
+    "value": 0.01
+  },
+  "Cu_Min_W": {
+    "derived": true,
+    "value": 0.01
+  },
+  "Cu_Rate": {
+    "derived": true,
+    "value": 0.028517580643682115
+  },
+  "Cu_Total": {
+    "derived": true,
+    "value": 0.03674467405916019
+  },
+  "Data_Last_Step": {
+    "value": "FINAL"
+  },
+  "ErrorValue": {
+    "derived": true,
+    "value": 118.00622906202031
+  },
+  "Fe_Meh_Percent": {
+    "derived": true,
+    "value": 0.16722497348370596
+  },
+  "Fe_Min_Norm": {
+    "derived": true,
+    "value": 0.6
+  },
+  "Fe_Min_W": {
+    "derived": true,
+    "value": 0.01
+  },
+  "Fe_Rate": {
+    "derived": true,
+    "value": 0.6
+  },
+  "Fe_Total": {
+    "derived": true,
+    "value": 0.6736901272103538
+  },
+  "Gallons_Total": {
+    "derived": true,
+    "value": 6
+  },
+  "HCO3_Base_Demand": {
+    "derived": true,
+    "value": 0.0
+  },
+  "HCO3_Capacity": {
+    "derived": true,
+    "value": 0.44268836623770746
+  },
+  "HCO3_Dose_Reference": {
+    "derived": true,
+    "value": 135.53552470764998
+  },
+  "HCO3_Min_L": {
+    "derived": true,
+    "value": 44.67355542135006
+  },
+  "HCO3_Min_Norm": {
+    "derived": true,
+    "value": 30
+  },
+  "HCO3_Rate": {
+    "derived": true,
+    "value": 135.53552470764998
+  },
+  "HCO3_Total": {
+    "derived": true,
+    "value": 72.67355542135006
+  },
+  "Limits_Count": {
+    "derived": true,
+    "value": 0
+  },
+  "Limits_W_0": {
+    "derived": true,
+    "value": 0
+  },
+  "Mg_Min": {
+    "derived": true,
+    "value": 13
+  },
+  "Mg_Min_L": {
+    "derived": true,
+    "value": 13.39564149519503
+  },
+  "Mg_Min_Norm": {
+    "derived": true,
+    "value": 7.8
+  },
+  "Mg_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "Mg_Total": {
+    "derived": true,
+    "value": 13.99064149519503
+  },
+  "Minimize_Count": {
+    "derived": true,
+    "value": 17
+  },
+  "Minimize_Sqz": {
+    "derived": true,
+    "value": 18.993723249067266
+  },
+  "Mn_Min": {
+    "derived": true,
+    "value": 0.25
+  },
+  "Mn_Min_Norm": {
+    "derived": true,
+    "value": 0.15
+  },
+  "Mn_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "Mn_Rate": {
+    "derived": true,
+    "value": 0.16842253180258845
+  },
+  "Mn_Total": {
+    "derived": true,
+    "value": 0.19011720429121412
+  },
+  "Mo_Min_Norm": {
+    "derived": true,
+    "value": 0.03
+  },
+  "Mo_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "Mo_Rate": {
+    "derived": true,
+    "value": 0.03
+  },
+  "Mo_Total": {
+    "derived": true,
+    "value": 0.04669459421810358
+  },
+  "Model": {
+    "derived": true,
+    "value": 17.810328908990794
+  },
+  "ModelAbs": {
+    "derived": true,
+    "value": 17.810652794733695
+  },
+  "Model_Ideal": {
+    "value": null
+  },
+  "Model_Ideal_Limits": {
+    "value": null
+  },
+  "Model_PassFail": {
+    "derived": true,
+    "value": null
+  },
+  "Model_Percent": {
+    "derived": true,
+    "value": null
+  },
+  "Model_Threshold": {
+    "derived": true,
+    "value": null
+  },
+  "N_Min_Norm": {
+    "derived": true,
+    "value": 60
+  },
+  "N_Total": {
+    "derived": true,
+    "value": 65.66719219991829
+  },
+  "Na_Min_L": {
+    "derived": true,
+    "value": 3.5149722611487553
+  },
+  "Na_Min_Norm": {
+    "derived": true,
+    "value": 0.2
+  },
+  "Na_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "Na_Total": {
+    "derived": true,
+    "value": 5.174972261148755
+  },
+  "Quality": {
+    "derived": true,
+    "value": 17.803306850011865
+  },
+  "Quality_Ideal": {
+    "value": null
+  },
+  "Quality_Ideal_Limits": {
+    "value": null
+  },
+  "Quality_PassFail": {
+    "derived": true,
+    "value": null
+  },
+  "Quality_Percent": {
+    "derived": true,
+    "value": null
+  },
+  "Quality_Threshold": {
+    "derived": true,
+    "value": null
+  },
+  "Quarts": {
+    "derived": true,
+    "value": 24
+  },
+  "RO_H2O_Max": {
+    "derived": true,
+    "value": 24
+  },
+  "S_Min": {
+    "derived": true,
+    "value": 8.333333333333334
+  },
+  "S_Min_L": {
+    "derived": true,
+    "value": 19.858446045909616
+  },
+  "S_Min_Norm": {
+    "derived": true,
+    "value": 5
+  },
+  "S_Min_W": {
+    "derived": true,
+    "value": 0.001
+  },
+  "S_Total": {
+    "derived": true,
+    "value": 20.00644604590962
+  },
+  "Score": {
+    "derived": true,
+    "value": 18.006229062020306
+  },
+  "ScoreAbs": {
+    "derived": true,
+    "value": 18.006552947763208
+  },
+  "Si_Min_Norm": {
+    "derived": true,
+    "value": 15
+  },
+  "Si_Min_W": {
+    "derived": true,
+    "value": 0
+  },
+  "Si_Total": {
+    "derived": true,
+    "value": 11.618949892835658
+  },
+  "SlopeAvg": {
+    "value": 0
+  },
+  "SlopeCur": {
+    "value": 0
+  },
+  "Total_Count": {
+    "derived": true,
+    "value": 21
+  },
+  "Water_Weight_Sum": {
+    "derived": true,
+    "value": 1
+  },
+  "Zn_Min": {
+    "derived": true,
+    "value": 0.058823529411764705
+  },
+  "Zn_Min_Norm": {
+    "derived": true,
+    "value": 0.03529411764705882
+  },
+  "Zn_Min_W": {
+    "derived": true,
+    "value": 0.01
+  },
+  "Zn_Rate": {
+    "derived": true,
+    "value": 0.22046804435496115
+  },
+  "Zn_Total": {
+    "derived": true,
+    "value": 0.19435580797091545
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "anchor": {
+    "column": "R",
+    "kind": "fixed",
+    "nutrient": "Mo"
+  },
+  "bounce": true,
+  "bounce_name": "Bounce_NH4_6Mo7O24_4H2O",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 6,
+        "species": "NH4+"
+      },
+      {
+        "charge": -6,
+        "count": 1,
+        "species": "Mo7O24-6"
+      }
+    ],
+    "molar_mass": 1235.92,
+    "proton_components": [
+      {
+        "Ka": 5.6e-10,
+        "count": 6,
+        "deprotonated_charge": 0,
+        "protonated_charge": 1,
+        "reference_bound_protons": 1
+      }
+    ]
+  },
+  "common_name": "Ammonium Molybdate",
+  "composition": {
+    "Mo": 0.54,
+    "N": 0.068,
+    "NH4": 0.068
+  },
+  "composition_evidence": {
+    "note": "The user (2026-10-10): 0.001 g scale, sub-gram weighings (+/-0.1-0.5 %, worst 0.5 % used); 10 mL vials filled with 3 mL syringes at 0.1 mL marks (+/-1 % RSS, +/-2 % worst used); sealed months-years, evaporation +1-3 %.",
+    "stock": {
+      "evaporation": {
+        "high": 0.03,
+        "low": 0.01
+      },
+      "volume_rel": 0.02,
+      "weighing_rel": 0.005
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "analog": true,
+    "analog_n": 10,
+    "analog_term": "Molybd",
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 579.0,
+        "low": 1.55
+      },
+      "Cd": {
+        "high": 116.0,
+        "low": 0.7
+      },
+      "Co": {
+        "high": 3250.0,
+        "low": 2.0
+      },
+      "Hg": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.01
+      },
+      "Mo": {
+        "high": 420000.0,
+        "low": 3.6
+      },
+      "Ni": {
+        "high": 579.0,
+        "low": 0.1
+      },
+      "Pb": {
+        "high": 579.0,
+        "low": 1.3
+      },
+      "Se": {
+        "high": 579.0,
+        "low": 0.5
+      },
+      "Zn": {
+        "high": 579.0,
+        "low": 0.01
+      }
+    },
+    "note": "Analog: min-max over 10 WSDA registrant record(s) of 'Molybd' (brand not measured); '<' = reporting limit. No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "product",
+  "min_name": "Min_NH4_6Mo7O24_4H2O",
+  "minimize": true,
+  "name": "(NH4)6Mo7O24.4H2O",
+  "on_name": "On_NH4_6Mo7O24_4H2O",
+  "p_name": "P_NH4_6Mo7O24_4H2O",
+  "purity": 0.99,
+  "push": 0,
+  "push_name": "Push_NH4_6Mo7O24_4H2O",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Mo_Min_Norm"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_NH4_6Mo7O24_4H2O",
+  "unit": "mg"
+}

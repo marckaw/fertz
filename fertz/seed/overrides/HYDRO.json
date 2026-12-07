@@ -1,0 +1,48 @@
+{
+  "Cu_Max": {
+    "value": 0.15
+  },
+  "Mn_Max": {
+    "value": 1.0
+  },
+  "Zn_Max": {
+    "value": 0.5
+  },
+  "B_Max": {
+    "value": 0.6
+  },
+  "Mo_Max": {
+    "value": 0.1
+  },
+  "pH": {
+    "value": 5.8
+  },
+  "Cu_Toxic": {
+    "value": 0.25,
+    "note": "HortScience 58(4):459 (Cu-EDTA, deep-flow culture): toxicity above 0.25 ppm (lettuce) and 0.5 ppm (tomato); 0.25 is the low end of that hydro range. Substrate recipes keep Cu_Toxic 1 (issue #182, T45)."
+  },
+  "EC_W": {
+    "value": 50,
+    "note": "EC guard only: base EC_Max 2.5 mS/cm, no EC_Min. Weight 50 so EC outranks N_Abs in hydro (the user, T45; issue #182)."
+  },
+  "CO2_Exchange_Fraction": {
+    "value": 1.0,
+    "note": "Aerated kit at full air exchange (a pumped reservoir runs near open-air equilibrium). Set with #149's sealed-vs-open titration (issue #182, T45)."
+  },
+  "NH4_Urea_Ideal_Ratio_Min": {
+    "value": 0,
+    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0 (no reliable microbial conversion in a reservoir). Same values as SUCCZ. The user, T45 (issue #182)."
+  },
+  "NH4_Urea_Ideal_Ratio_Max": {
+    "value": 0.1,
+    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0. Same values as SUCCZ. The user, T45 (issue #182)."
+  },
+  "Urea_Ratio_Max": {
+    "value": 0,
+    "note": "Urea about 0 in a recirculating reservoir. The user, T45 (issue #182)."
+  },
+  "Reservoir_Report": {
+    "value": 1,
+    "note": "1 shows the reservoir dump point and top-off rule (Ratios tab, mixing sheet; issue #182)."
+  }
+}

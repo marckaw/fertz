@@ -1,0 +1,82 @@
+{
+  "anchor": {
+    "column": "I",
+    "kind": "fixed",
+    "nutrient": "K"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_C6H11KO7",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "K+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "C6H11O7-"
+      }
+    ],
+    "molar_mass": 234.25,
+    "proton_components": [
+      {
+        "Ka": 0.000138,
+        "count": 1,
+        "deprotonated_charge": -1,
+        "protonated_charge": 0,
+        "reference_bound_protons": 0
+      }
+    ]
+  },
+  "common_name": "Potassium Gluconate",
+  "composition": {
+    "K": 0.1669,
+    "K2O": 0.20106011323936876
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_C6H11KO7",
+  "minimize": true,
+  "name": "C6H11KO7",
+  "on_name": "On_C6H11KO7",
+  "p_name": "P_C6H11KO7",
+  "purity": 1,
+  "push": 0.1,
+  "push_name": "Push_C6H11KO7",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_C6H11KO7",
+  "unit": "mg"
+}

@@ -1,0 +1,147 @@
+{
+  "anchor": {
+    "column": "J",
+    "kind": "fixed",
+    "nutrient": "Ca"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Ca_Prills",
+  "chemistry": {
+    "fraction": 0.8408,
+    "ions": [
+      {
+        "charge": 2,
+        "count": 1,
+        "species": "Ca+2"
+      },
+      {
+        "charge": -1,
+        "count": 2.1657,
+        "species": "NO3-"
+      },
+      {
+        "charge": 1,
+        "count": 0.1657,
+        "species": "NH4+"
+      }
+    ],
+    "molar_mass": 177.35
+  },
+  "common_name": null,
+  "composition": {
+    "Ca": 0.19,
+    "N": 0.155,
+    "NH4": 0.011,
+    "NO3": 0.144
+  },
+  "composition_evidence": {
+    "water": {
+      "observed": "The user (2026-10-10): dry, free-flowing.",
+      "uptake": {
+        "high": 0.02,
+        "low": 0.0
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 0.25,
+        "limit": true,
+        "low": 0.1,
+        "source": "low Yara UK 2020 declaration 0.1; high WSDA 1531-0023 <0.25"
+      },
+      "Cd": {
+        "high": 1.0,
+        "limit": true,
+        "low": 0.01,
+        "source": "low Yara UK 2020 declaration 0.01; high WSDA 1531-0023 <1"
+      },
+      "Co": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.01,
+        "source": "low Yara UK 2020 declaration 0.01; high WSDA 1531-0023 <5"
+      },
+      "Hg": {
+        "high": 0.06,
+        "low": 0.06,
+        "source": "low Yara UK 2020 declaration 0.06; high WSDA 1531-0023 <0.02"
+      },
+      "Mo": {
+        "high": 2.5,
+        "limit": true,
+        "low": 0.06,
+        "source": "low Yara UK 2020 declaration 0.06; high WSDA 1531-0023 <2.5"
+      },
+      "Ni": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.08,
+        "source": "low Yara UK 2020 declaration 0.08; high WSDA 1531-0023 <5"
+      },
+      "Pb": {
+        "high": 18.0,
+        "low": 0.11,
+        "source": "low Yara UK 2020 declaration 0.11; high WSDA 1531-0023 18"
+      },
+      "Se": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.2,
+        "source": "low Yara UK 2020 declaration 0.2; high WSDA 1531-0023 <0.5"
+      },
+      "Zn": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.4,
+        "source": "low Yara UK 2020 declaration 0.4; high WSDA 1531-0023 <5"
+      }
+    },
+    "note": "Range across two sources: the low end is Yara UK's 2020 YaraTera Calcinit declaration (UK grade, not the US greenhouse grade the user uses); the high end is WSDA's registrant value for YaraLiva Calcinit Greenhouse Grade (Pb 18; the rest are '<' reporting limits). No source reports Al.",
+    "source": "docs/sources/yaratera-calcinit-heavy-metal-declaration-2020-09-08.pdf; docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 1531-0023)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Ca_Prills",
+  "minimize": true,
+  "name": "Ca Prills",
+  "on_name": "On_Ca_Prills",
+  "p_name": "P_Ca_Prills",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Ca_Prills",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Ca_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "N_Min_Norm"
+          },
+          {
+            "parameter": "CaN_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Ca_Prills",
+  "unit": "mg"
+}

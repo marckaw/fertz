@@ -1,0 +1,976 @@
+{
+  "source": "PHREEQC v3.7.3, minteq.v4.dat; phreeqc-pipeline/generate_issue134_edta_fixture.py",
+  "metal_mg_per_l": {
+    "Fe": 2.0,
+    "Mn": 0.5,
+    "Zn": 0.3,
+    "Cu": 0.1,
+    "Co": 0.01
+  },
+  "ca_mmol_per_l": 4.0,
+  "mg_mmol_per_l": 1.5,
+  "pe": 4.0,
+  "tolerance_points": 2.0,
+  "scan_tolerance_points": 3.0,
+  "ph_limit_tolerance": 0.1,
+  "cases": [
+    {
+      "edta_multiple": 1.0,
+      "pH": 5.8,
+      "ionic_strength": 0.016517678852852817,
+      "chelated_fraction": {
+        "Fe": 0.999816,
+        "Mn": 0.571635,
+        "Zn": 0.997259,
+        "Cu": 0.999991,
+        "Co": 0.998015
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.076352
+    },
+    {
+      "edta_multiple": 1.0,
+      "pH": 6.3,
+      "ionic_strength": 0.01651760622019599,
+      "chelated_fraction": {
+        "Fe": 0.999768,
+        "Mn": 0.571715,
+        "Zn": 0.997258,
+        "Cu": 0.99999,
+        "Co": 0.998015
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.07638
+    },
+    {
+      "edta_multiple": 1.5,
+      "pH": 5.8,
+      "ionic_strength": 0.016466406817689284,
+      "chelated_fraction": {
+        "Fe": 0.999838,
+        "Mn": 0.900989,
+        "Zn": 0.999597,
+        "Cu": 0.999999,
+        "Co": 0.999706
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.345045
+    },
+    {
+      "edta_multiple": 1.5,
+      "pH": 6.3,
+      "ionic_strength": 0.016476182693557412,
+      "chelated_fraction": {
+        "Fe": 0.999701,
+        "Mn": 0.900999,
+        "Zn": 0.999594,
+        "Cu": 0.999998,
+        "Co": 0.999705
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.345152
+    },
+    {
+      "edta_multiple": 2.0,
+      "pH": 5.8,
+      "ionic_strength": 0.016415096136111855,
+      "chelated_fraction": {
+        "Fe": 0.99984,
+        "Mn": 0.946989,
+        "Zn": 0.999795,
+        "Cu": 0.999999,
+        "Co": 0.99985
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.504661
+    },
+    {
+      "edta_multiple": 2.0,
+      "pH": 6.3,
+      "ionic_strength": 0.016415118603225046,
+      "chelated_fraction": {
+        "Fe": 0.999839,
+        "Mn": 0.946992,
+        "Zn": 0.999794,
+        "Cu": 0.999999,
+        "Co": 0.99985
+      },
+      "fe_precipitated_fraction": 0.0,
+      "ca_mg_edta_fraction": 0.504708
+    }
+  ],
+  "ph_scan": {
+    "1.0": [
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.0,
+        "ionic_strength": 0.016526577895461997,
+        "chelated_fraction": {
+          "Fe": 0.99982,
+          "Mn": 0.571211,
+          "Zn": 0.997246,
+          "Cu": 0.999991,
+          "Co": 0.998008
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076214
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.1,
+        "ionic_strength": 0.016524308457832985,
+        "chelated_fraction": {
+          "Fe": 0.99982,
+          "Mn": 0.571366,
+          "Zn": 0.99725,
+          "Cu": 0.999991,
+          "Co": 0.99801
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076263
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.2,
+        "ionic_strength": 0.01652251844083021,
+        "chelated_fraction": {
+          "Fe": 0.99982,
+          "Mn": 0.571464,
+          "Zn": 0.997253,
+          "Cu": 0.999991,
+          "Co": 0.998012
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076295
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.3,
+        "ionic_strength": 0.016521111149593735,
+        "chelated_fraction": {
+          "Fe": 0.99982,
+          "Mn": 0.571527,
+          "Zn": 0.997255,
+          "Cu": 0.999991,
+          "Co": 0.998013
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076316
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.4,
+        "ionic_strength": 0.01652001073794554,
+        "chelated_fraction": {
+          "Fe": 0.999819,
+          "Mn": 0.571568,
+          "Zn": 0.997256,
+          "Cu": 0.999991,
+          "Co": 0.998014
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076329
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.5,
+        "ionic_strength": 0.01651915798305553,
+        "chelated_fraction": {
+          "Fe": 0.999819,
+          "Mn": 0.571595,
+          "Zn": 0.997257,
+          "Cu": 0.999991,
+          "Co": 0.998014
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076338
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.6,
+        "ionic_strength": 0.016518507001414814,
+        "chelated_fraction": {
+          "Fe": 0.999818,
+          "Mn": 0.571613,
+          "Zn": 0.997258,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076344
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.7,
+        "ionic_strength": 0.016518022706583084,
+        "chelated_fraction": {
+          "Fe": 0.999817,
+          "Mn": 0.571625,
+          "Zn": 0.997258,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076349
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.8,
+        "ionic_strength": 0.016517678852852817,
+        "chelated_fraction": {
+          "Fe": 0.999816,
+          "Mn": 0.571635,
+          "Zn": 0.997259,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076352
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 5.9,
+        "ionic_strength": 0.01651745654217223,
+        "chelated_fraction": {
+          "Fe": 0.999813,
+          "Mn": 0.571644,
+          "Zn": 0.997259,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076355
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.0,
+        "ionic_strength": 0.01651734309841149,
+        "chelated_fraction": {
+          "Fe": 0.999808,
+          "Mn": 0.571654,
+          "Zn": 0.997259,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076359
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.1,
+        "ionic_strength": 0.016517331223573753,
+        "chelated_fraction": {
+          "Fe": 0.9998,
+          "Mn": 0.571667,
+          "Zn": 0.997258,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076364
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.2,
+        "ionic_strength": 0.01651741836505771,
+        "chelated_fraction": {
+          "Fe": 0.999787,
+          "Mn": 0.571686,
+          "Zn": 0.997258,
+          "Cu": 0.999991,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.07637
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.3,
+        "ionic_strength": 0.01651760622019599,
+        "chelated_fraction": {
+          "Fe": 0.999768,
+          "Mn": 0.571715,
+          "Zn": 0.997258,
+          "Cu": 0.99999,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.07638
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.4,
+        "ionic_strength": 0.01651790029705854,
+        "chelated_fraction": {
+          "Fe": 0.999736,
+          "Mn": 0.57176,
+          "Zn": 0.997257,
+          "Cu": 0.99999,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076395
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.5,
+        "ionic_strength": 0.016518309437239833,
+        "chelated_fraction": {
+          "Fe": 0.999687,
+          "Mn": 0.571831,
+          "Zn": 0.997256,
+          "Cu": 0.99999,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076418
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.6,
+        "ionic_strength": 0.01651884518475892,
+        "chelated_fraction": {
+          "Fe": 0.999609,
+          "Mn": 0.571941,
+          "Zn": 0.997256,
+          "Cu": 0.99999,
+          "Co": 0.998015
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.076454
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.7,
+        "ionic_strength": 0.01652068248945023,
+        "chelated_fraction": {
+          "Fe": 0.957969,
+          "Mn": 0.626254,
+          "Zn": 0.997809,
+          "Cu": 0.999992,
+          "Co": 0.998413
+        },
+        "fe_precipitated_fraction": 0.041607,
+        "ca_mg_edta_fraction": 0.095858
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.8,
+        "ionic_strength": 0.016524656317447286,
+        "chelated_fraction": {
+          "Fe": 0.834775,
+          "Mn": 0.739,
+          "Zn": 0.998701,
+          "Cu": 0.999995,
+          "Co": 0.999056
+        },
+        "fe_precipitated_fraction": 0.164871,
+        "ca_mg_edta_fraction": 0.16185
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 6.9,
+        "ionic_strength": 0.016528957436550685,
+        "chelated_fraction": {
+          "Fe": 0.682219,
+          "Mn": 0.816822,
+          "Zn": 0.999173,
+          "Cu": 0.999997,
+          "Co": 0.999397
+        },
+        "fe_precipitated_fraction": 0.317486,
+        "ca_mg_edta_fraction": 0.254606
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.0,
+        "ionic_strength": 0.01653299294633151,
+        "chelated_fraction": {
+          "Fe": 0.51199,
+          "Mn": 0.864894,
+          "Zn": 0.999423,
+          "Cu": 0.999998,
+          "Co": 0.999578
+        },
+        "fe_precipitated_fraction": 0.487768,
+        "ca_mg_edta_fraction": 0.365021
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.1,
+        "ionic_strength": 0.016535952831722083,
+        "chelated_fraction": {
+          "Fe": 0.35032,
+          "Mn": 0.892564,
+          "Zn": 0.999554,
+          "Cu": 0.999998,
+          "Co": 0.999673
+        },
+        "fe_precipitated_fraction": 0.649484,
+        "ca_mg_edta_fraction": 0.47309
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.2,
+        "ionic_strength": 0.016537352050314463,
+        "chelated_fraction": {
+          "Fe": 0.221232,
+          "Mn": 0.907876,
+          "Zn": 0.999623,
+          "Cu": 0.999998,
+          "Co": 0.999723
+        },
+        "fe_precipitated_fraction": 0.778611,
+        "ca_mg_edta_fraction": 0.560589
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.3,
+        "ionic_strength": 0.016537271421550204,
+        "chelated_fraction": {
+          "Fe": 0.132082,
+          "Mn": 0.916193,
+          "Zn": 0.999659,
+          "Cu": 0.999998,
+          "Co": 0.999749
+        },
+        "fe_precipitated_fraction": 0.867794,
+        "ca_mg_edta_fraction": 0.621422
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.4,
+        "ionic_strength": 0.01653610039986783,
+        "chelated_fraction": {
+          "Fe": 0.076385,
+          "Mn": 0.920684,
+          "Zn": 0.999677,
+          "Cu": 0.999998,
+          "Co": 0.999763
+        },
+        "fe_precipitated_fraction": 0.923517,
+        "ca_mg_edta_fraction": 0.659556
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.5,
+        "ionic_strength": 0.016534227576885593,
+        "chelated_fraction": {
+          "Fe": 0.043584,
+          "Mn": 0.923113,
+          "Zn": 0.999686,
+          "Cu": 0.999998,
+          "Co": 0.99977
+        },
+        "fe_precipitated_fraction": 0.956339,
+        "ca_mg_edta_fraction": 0.682053
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.6,
+        "ionic_strength": 0.016531921533538,
+        "chelated_fraction": {
+          "Fe": 0.024828,
+          "Mn": 0.924434,
+          "Zn": 0.99969,
+          "Cu": 0.999998,
+          "Co": 0.999773
+        },
+        "fe_precipitated_fraction": 0.97511,
+        "ca_mg_edta_fraction": 0.694931
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.7,
+        "ionic_strength": 0.016529335771650472,
+        "chelated_fraction": {
+          "Fe": 0.014218,
+          "Mn": 0.925156,
+          "Zn": 0.99969,
+          "Cu": 0.999997,
+          "Co": 0.999775
+        },
+        "fe_precipitated_fraction": 0.985731,
+        "ca_mg_edta_fraction": 0.702221
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.8,
+        "ionic_strength": 0.01652654211705918,
+        "chelated_fraction": {
+          "Fe": 0.008215,
+          "Mn": 0.925552,
+          "Zn": 0.999688,
+          "Cu": 0.999997,
+          "Co": 0.999776
+        },
+        "fe_precipitated_fraction": 0.991743,
+        "ca_mg_edta_fraction": 0.706349
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 7.9,
+        "ionic_strength": 0.01652355584100458,
+        "chelated_fraction": {
+          "Fe": 0.004798,
+          "Mn": 0.925767,
+          "Zn": 0.999684,
+          "Cu": 0.999996,
+          "Co": 0.999776
+        },
+        "fe_precipitated_fraction": 0.995167,
+        "ca_mg_edta_fraction": 0.708701
+      },
+      {
+        "edta_multiple": 1.0,
+        "pH": 8.0,
+        "ionic_strength": 0.016520348918506057,
+        "chelated_fraction": {
+          "Fe": 0.002834,
+          "Mn": 0.925879,
+          "Zn": 0.999679,
+          "Cu": 0.999995,
+          "Co": 0.999776
+        },
+        "fe_precipitated_fraction": 0.997136,
+        "ca_mg_edta_fraction": 0.710056
+      }
+    ],
+    "1.5": [
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.0,
+        "ionic_strength": 0.016475083960462773,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900753,
+          "Zn": 0.999595,
+          "Cu": 0.999999,
+          "Co": 0.999705
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344113
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.1,
+        "ionic_strength": 0.0164728446490869,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.90084,
+          "Zn": 0.999595,
+          "Cu": 0.999999,
+          "Co": 0.999705
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344453
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.2,
+        "ionic_strength": 0.016471089595556043,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900896,
+          "Zn": 0.999596,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344671
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.3,
+        "ionic_strength": 0.016469717093748594,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900932,
+          "Zn": 0.999596,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344812
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.4,
+        "ionic_strength": 0.01646864876857247,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900955,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344904
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.5,
+        "ionic_strength": 0.01646782432159548,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900969,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.344963
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.6,
+        "ionic_strength": 0.0164671976121383,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900979,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345002
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.7,
+        "ionic_strength": 0.016466733730901115,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900985,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345028
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.8,
+        "ionic_strength": 0.016466406817689284,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900989,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345045
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 5.9,
+        "ionic_strength": 0.016466198440002893,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900991,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345057
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.0,
+        "ionic_strength": 0.016466096398756295,
+        "chelated_fraction": {
+          "Fe": 0.999838,
+          "Mn": 0.900993,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345065
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.1,
+        "ionic_strength": 0.01646609385403141,
+        "chelated_fraction": {
+          "Fe": 0.999837,
+          "Mn": 0.900994,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345071
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.2,
+        "ionic_strength": 0.016466188685332582,
+        "chelated_fraction": {
+          "Fe": 0.999836,
+          "Mn": 0.900994,
+          "Zn": 0.999597,
+          "Cu": 0.999999,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345076
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.3,
+        "ionic_strength": 0.016476182693557412,
+        "chelated_fraction": {
+          "Fe": 0.999701,
+          "Mn": 0.900999,
+          "Zn": 0.999594,
+          "Cu": 0.999998,
+          "Co": 0.999705
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345152
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.4,
+        "ionic_strength": 0.016466682745588313,
+        "chelated_fraction": {
+          "Fe": 0.99983,
+          "Mn": 0.900995,
+          "Zn": 0.999597,
+          "Cu": 0.999998,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345084
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.5,
+        "ionic_strength": 0.016467097219920384,
+        "chelated_fraction": {
+          "Fe": 0.999823,
+          "Mn": 0.900995,
+          "Zn": 0.999596,
+          "Cu": 0.999998,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345088
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.6,
+        "ionic_strength": 0.016467638558893116,
+        "chelated_fraction": {
+          "Fe": 0.999813,
+          "Mn": 0.900995,
+          "Zn": 0.999596,
+          "Cu": 0.999998,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345095
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.7,
+        "ionic_strength": 0.016468320890866642,
+        "chelated_fraction": {
+          "Fe": 0.999797,
+          "Mn": 0.900996,
+          "Zn": 0.999596,
+          "Cu": 0.999998,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345104
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.8,
+        "ionic_strength": 0.016469159142596883,
+        "chelated_fraction": {
+          "Fe": 0.999771,
+          "Mn": 0.900997,
+          "Zn": 0.999595,
+          "Cu": 0.999998,
+          "Co": 0.999706
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345117
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 6.9,
+        "ionic_strength": 0.016471386892264833,
+        "chelated_fraction": {
+          "Fe": 0.999701,
+          "Mn": 0.901001,
+          "Zn": 0.999594,
+          "Cu": 0.999998,
+          "Co": 0.999705
+        },
+        "fe_precipitated_fraction": 0.0,
+        "ca_mg_edta_fraction": 0.345152
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.0,
+        "ionic_strength": 0.01647432990606019,
+        "chelated_fraction": {
+          "Fe": 0.861124,
+          "Mn": 0.915055,
+          "Zn": 0.999657,
+          "Cu": 0.999999,
+          "Co": 0.99975
+        },
+        "fe_precipitated_fraction": 0.138605,
+        "ca_mg_edta_fraction": 0.408052
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.1,
+        "ionic_strength": 0.016480316970661206,
+        "chelated_fraction": {
+          "Fe": 0.592289,
+          "Mn": 0.93357,
+          "Zn": 0.999736,
+          "Cu": 0.999999,
+          "Co": 0.999807
+        },
+        "fe_precipitated_fraction": 0.407491,
+        "ca_mg_edta_fraction": 0.531116
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.2,
+        "ionic_strength": 0.016483905771052423,
+        "chelated_fraction": {
+          "Fe": 0.375326,
+          "Mn": 0.943591,
+          "Zn": 0.999778,
+          "Cu": 0.999999,
+          "Co": 0.999837
+        },
+        "fe_precipitated_fraction": 0.624499,
+        "ca_mg_edta_fraction": 0.63102
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.3,
+        "ionic_strength": 0.016485188406700827,
+        "chelated_fraction": {
+          "Fe": 0.224564,
+          "Mn": 0.948971,
+          "Zn": 0.9998,
+          "Cu": 0.999999,
+          "Co": 0.999852
+        },
+        "fe_precipitated_fraction": 0.775298,
+        "ca_mg_edta_fraction": 0.700631
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.4,
+        "ionic_strength": 0.016484806690664978,
+        "chelated_fraction": {
+          "Fe": 0.130034,
+          "Mn": 0.951858,
+          "Zn": 0.999811,
+          "Cu": 0.999999,
+          "Co": 0.99986
+        },
+        "fe_precipitated_fraction": 0.869857,
+        "ca_mg_edta_fraction": 0.744338
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.5,
+        "ionic_strength": 0.016483417343288554,
+        "chelated_fraction": {
+          "Fe": 0.074249,
+          "Mn": 0.953415,
+          "Zn": 0.999816,
+          "Cu": 0.999999,
+          "Co": 0.999865
+        },
+        "fe_precipitated_fraction": 0.925666,
+        "ca_mg_edta_fraction": 0.770149
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.6,
+        "ionic_strength": 0.016481483099011155,
+        "chelated_fraction": {
+          "Fe": 0.042313,
+          "Mn": 0.954259,
+          "Zn": 0.999818,
+          "Cu": 0.999999,
+          "Co": 0.999867
+        },
+        "fe_precipitated_fraction": 0.95762,
+        "ca_mg_edta_fraction": 0.784933
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.7,
+        "ionic_strength": 0.016479280915712134,
+        "chelated_fraction": {
+          "Fe": 0.024236,
+          "Mn": 0.954721,
+          "Zn": 0.999818,
+          "Cu": 0.999998,
+          "Co": 0.999868
+        },
+        "fe_precipitated_fraction": 0.975709,
+        "ca_mg_edta_fraction": 0.793303
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.8,
+        "ionic_strength": 0.01647696196401132,
+        "chelated_fraction": {
+          "Fe": 0.014005,
+          "Mn": 0.954973,
+          "Zn": 0.999817,
+          "Cu": 0.999998,
+          "Co": 0.999868
+        },
+        "fe_precipitated_fraction": 0.98595,
+        "ca_mg_edta_fraction": 0.798042
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 7.9,
+        "ionic_strength": 0.0164745973979737,
+        "chelated_fraction": {
+          "Fe": 0.00818,
+          "Mn": 0.955111,
+          "Zn": 0.999815,
+          "Cu": 0.999998,
+          "Co": 0.999868
+        },
+        "fe_precipitated_fraction": 0.991783,
+        "ca_mg_edta_fraction": 0.800742
+      },
+      {
+        "edta_multiple": 1.5,
+        "pH": 8.0,
+        "ionic_strength": 0.01647220141173772,
+        "chelated_fraction": {
+          "Fe": 0.004831,
+          "Mn": 0.955182,
+          "Zn": 0.999812,
+          "Cu": 0.999997,
+          "Co": 0.999868
+        },
+        "fe_precipitated_fraction": 0.995137,
+        "ca_mg_edta_fraction": 0.802295
+      }
+    ]
+  }
+}

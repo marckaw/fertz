@@ -1,0 +1,40 @@
+# PHREEQC 3.7.3 reference states for issue #165's blend-carbonate species.
+# Each solution contains 1 mmol/kgw conserved C(4) at fixed pH; the test
+# derives carbonate- and bicarbonate-reference acid demand from the reported
+# target alkalinity.  NaCl changes ionic strength without adding alkalinity.
+SELECTED_OUTPUT 1
+    -reset false
+    -high_precision true
+USER_PUNCH 1
+    -headings case pH ionic_strength dic carbonate_alkalinity water_alkalinity
+    -start
+    10 C = TOT("C(4)")
+    20 CALK = MOL("HCO3-") + 2 * MOL("CO3-2")
+    30 WAT = MOL("OH-") - MOL("H+")
+    40 PUNCH SIM_NO, -LA("H+"), MU, C, CALK, WAT
+    -end
+
+SOLUTION 1 dilute-pH6
+    temp 25
+    pH 6.0
+    C(4) 1 mmol/kgw
+END
+SOLUTION 2 salt-pH6
+    temp 25
+    pH 6.0
+    Na 20 mmol/kgw
+    Cl 20 mmol/kgw
+    C(4) 1 mmol/kgw
+END
+SOLUTION 3 dilute-pH8
+    temp 25
+    pH 8.0
+    C(4) 1 mmol/kgw
+END
+SOLUTION 4 salt-pH8
+    temp 25
+    pH 8.0
+    Na 20 mmol/kgw
+    Cl 20 mmol/kgw
+    C(4) 1 mmol/kgw
+END

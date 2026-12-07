@@ -1,0 +1,123 @@
+{
+  "anchor": {
+    "column": "I",
+    "kind": "fixed",
+    "nutrient": "K"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_KNO3",
+  "chemistry": {
+    "fraction": 1,
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1,
+        "species": "K+"
+      },
+      {
+        "charge": -1,
+        "count": 1,
+        "species": "NO3-"
+      }
+    ],
+    "molar_mass": 101.1
+  },
+  "common_name": "Saltpeter",
+  "composition": {
+    "K": 0.3867,
+    "K2O": 0.4658474882544272,
+    "N": 0.1385,
+    "NO3": 0.1385
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_commodity"
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "analog": true,
+    "analog_n": 6,
+    "analog_term": "Potassium Nitrate",
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 10.0,
+        "low": 0.5
+      },
+      "Cd": {
+        "high": 15.0,
+        "low": 0.1
+      },
+      "Co": {
+        "high": 1.0,
+        "low": 0.1
+      },
+      "Hg": {
+        "high": 0.5,
+        "low": 0.025
+      },
+      "Mo": {
+        "high": 7.1,
+        "low": 0.4
+      },
+      "Ni": {
+        "high": 1.2,
+        "low": 0.4
+      },
+      "Pb": {
+        "high": 10.0,
+        "low": 1.2
+      },
+      "Se": {
+        "high": 10.0,
+        "low": 0.6
+      },
+      "Zn": {
+        "high": 5.0,
+        "low": 0.5
+      }
+    },
+    "note": "Analog: min-max over 6 WSDA registrant record(s) of 'Potassium Nitrate' (brand not measured); '<' = reporting limit. No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_KNO3",
+  "minimize": true,
+  "name": "KNO3",
+  "on_name": "On_KNO3",
+  "p_name": "P_KNO3",
+  "purity": 0.998,
+  "push": 0,
+  "push_name": "Push_KNO3",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "parameter": "K2O_N_Ideal_Ratio"
+          },
+          {
+            "parameter": "K2O_to_K"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_KNO3",
+  "unit": "mg"
+}

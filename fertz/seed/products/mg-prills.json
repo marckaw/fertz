@@ -1,0 +1,125 @@
+{
+  "anchor": {
+    "column": "K",
+    "kind": "fixed",
+    "nutrient": "Mg"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Mg_Prills",
+  "chemistry": {
+    "fraction": 0.5817,
+    "ions": [
+      {
+        "charge": 2,
+        "count": 1,
+        "species": "Mg+2"
+      },
+      {
+        "charge": -1,
+        "count": 2,
+        "species": "NO3-"
+      }
+    ],
+    "molar_mass": 148.31
+  },
+  "common_name": null,
+  "composition": {
+    "Mg": 0.096,
+    "N": 0.11,
+    "NO3": 0.11
+  },
+  "composition_evidence": {
+    "water": {
+      "observed": "The user (2026-10-10): dry, free-flowing.",
+      "uptake": {
+        "high": 0.02,
+        "low": 0.0
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Cd": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Co": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Hg": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Mo": {
+        "high": 2.91,
+        "low": 2.91
+      },
+      "Ni": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Pb": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Se": {
+        "high": 2.0,
+        "low": 2.0
+      },
+      "Zn": {
+        "high": 2.0,
+        "low": 2.0
+      }
+    },
+    "note": "WSDA registrant-reported Haifa North America Magnisal Soluble Fertilizer (registration 2583-0001); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2583-0001)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Mg_Prills",
+  "minimize": true,
+  "name": "Mg Prills",
+  "on_name": "On_Mg_Prills",
+  "p_name": "P_Mg_Prills",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Mg_Prills",
+  "rate_expression": {
+    "aggregate": "max",
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "Mg_Min_Norm"
+          }
+        ]
+      },
+      {
+        "factors": [
+          {
+            "parameter": "N_Min_Norm"
+          },
+          {
+            "parameter": "MgN_Ideal_Ratio"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Mg_Prills",
+  "unit": "mg"
+}

@@ -1,0 +1,80 @@
+{
+  "acid_stock": {
+    "assay": {
+      "basis": "w/w",
+      "fraction": 0.315
+    },
+    "atoms": {
+      "Cl": 1,
+      "H": 1
+    },
+    "density": {
+      "g_ml": 1.16,
+      "temperature_c": 15.6
+    },
+    "formula": "HCl",
+    "identity": "Hydrochloric acid",
+    "preparation": {
+      "kind": "commercial",
+      "provenance": "Sunnyside Muriatic Acid (the user's brand, 2026-10-12; label 31.45 % HCl, 20 deg Baume)"
+    },
+    "sources": [
+      "https://www.oxy.com/siteassets/documents/chemicals/products/chlor-alkali/hydrochloric_acid_handbook.pdf",
+      "https://assets.unilogcorp.com/187/ITEM/DOC/Sunnyside_101894418_SDS.pdf"
+    ],
+    "strength_range": {
+      "basis": "Sunnyside Muriatic Acid label 31.45 % (20 deg Baume). docs/sources/hcl-sunnyside-muriatic-acid-sds.pdf (rev. 2013-11-08) gives hydrogen chloride '15 - 40' weight-% with the exact value withheld as a trade secret: a hazard-classification band, not a strength tolerance. No sourced tolerance, so zero width, matching the 93.2 % H2SO4 point-value rule (the user, 2026-10-12, #198). Water pickup or HCl loss from an opened bottle could only lower it and is unquantified.",
+      "rel_high": 0.0,
+      "rel_low": 0.0
+    }
+  },
+  "anchor": {
+    "kind": "chemistry"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_HCl",
+  "chemistry": {
+    "acid_speciation": {
+      "species": [
+        "Cl-"
+      ],
+      "steps": [],
+      "strong_protons": 1
+    },
+    "ions": [
+      {
+        "charge": 1,
+        "count": 1
+      },
+      {
+        "charge": -1,
+        "count": 1
+      }
+    ],
+    "proton_form": "other",
+    "protons": 1
+  },
+  "common_name": "Muriatic Acid",
+  "composition": {
+    "Cl": 0.9723517472159745
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "is_fe_chelate": false,
+  "is_trace": true,
+  "kind": "acid",
+  "min_name": "Min_HCl",
+  "minimize": true,
+  "name": "HCl",
+  "on_name": "On_HCl",
+  "p_name": "P_HCl",
+  "purity": 0.315,
+  "push": 0.1,
+  "push_name": "Push_HCl",
+  "rate_expression": null,
+  "rate_mode": "fixed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_HCl",
+  "unit": "mL"
+}

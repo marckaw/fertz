@@ -1,0 +1,221 @@
+{
+  "anchor": {
+    "column": "E",
+    "kind": "fixed",
+    "nutrient": "N"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_MaxiBloom",
+  "chelates": {
+    "Fe": {
+      "agent": "DTPA",
+      "ligand_per_metal": 1.0,
+      "source": "MaxiBloom 2017 bag label: Fe DTPA (docs/sources/README.md; issue #134 Findings)."
+    }
+  },
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional reconstruction for the user's copyright-2017 MaxiBloom bag (label transcribed 2026-10-08): monopotassium phosphate plus ammonium phosphate, calcium nitrate, magnesium sulfate, potassium nitrate/sulfate, iron DTPA and ammonium molybdate. At label N/P/K/Ca/Mg values, allowing sulfur above its 4% guarantee closes charge balance; the former residual reference 1.582489 incorrectly treated that sulfur guarantee as an assay. Central assumption assigns half the ammonium-N to MAP and half to DAP, giving phosphate reference_bound_protons=1.9577824879547567 (conditional endpoints about 1.915565-2.0). Nutrient S stays at the printed 4% label guarantee (a minimum, not an assay); the tighter Mg-sulfate-derived floor of 4.6167455% is documented in issue #154 and is deferred to #198 composition_evidence, not stored in composition. Other guarantees remain label values, not exact assays. Trace ligand states, adjustment additives and above-guarantee assays remain unknown; the historical 2016 SDS citrate range is not assigned to this bag.",
+      "included": true,
+      "sources": [
+        "docs/sources/ (bottle-label transcription, 2026-10-08)",
+        "docs/reports/product-research-milestone-2026-10-08.md",
+        "https://generalhydroponics.com/products/gh-maxibloom"
+      ],
+      "species": [
+        {
+          "moles_per_g": 0.0021138859399771974,
+          "name": "phosphate",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 1.9577824879547567
+          }
+        },
+        {
+          "moles_per_g": 0.0003569720205330306,
+          "name": "ammonium",
+          "proton_series": {
+            "Ka": [
+              5.6e-10
+            ],
+            "charges": [
+              1,
+              0
+            ],
+            "reference_bound_protons": 1
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "Ca": 0.05,
+    "Fe": 0.001,
+    "K": 0.116214,
+    "K2O": 0.14,
+    "Mg": 0.035,
+    "Mo": 2e-05,
+    "N": 0.049999999999999996,
+    "NH4": 0.005,
+    "NO3": 0.045,
+    "P": 0.06547499999999999,
+    "P2O5": 0.15,
+    "S": 0.04
+  },
+  "composition_evidence": {
+    "content": {
+      "assays": [
+        {
+          "sample": "Fert24-026",
+          "source": "docs/sources/ct-caes-tb41-fertilizer-2024.pdf",
+          "values": {
+            "Ca": 0.049,
+            "Fe": 0.0014,
+            "K2O": 0.132,
+            "Mg": 0.051,
+            "N": 0.061,
+            "P2O5": 0.15,
+            "S": 0.065
+          },
+          "year": 2024
+        },
+        {
+          "sample": "Fert25-024",
+          "source": "docs/sources/ct-caes-tb44-fertilizer-2025.pdf",
+          "values": {
+            "Ca": 0.05905,
+            "Fe": 0.0012,
+            "K2O": 0.1437,
+            "Mg": 0.0561,
+            "N": 0.064,
+            "P2O5": 0.1531,
+            "S": 0.06754
+          },
+          "year": 2025
+        },
+        {
+          "sample": "2948-0015",
+          "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2948-0015)",
+          "values": {
+            "Mo": 1.3e-05
+          },
+          "year": 2026
+        }
+      ],
+      "basis": "assay",
+      "prior": {
+        "population": "ky_specialty"
+      },
+      "stoichiometric_floor": {
+        "S": 0.046167455
+      }
+    },
+    "note": "S floor: Mg >= 3.5 % entirely as MgSO4 implies S >= 4.6167455 % (label S 4 % is a minimum). Central stays label x KY specialty median; CT 2024/2025 assays only widen the range.",
+    "titration": {
+      "basis": "Charge balance on each CT assay (K+ from K2O, NH4+, 2Ca2+, 2Mg2+ against NO3-, 2SO4(2-) from S, phosphate; the model's P2O5_TO_P/K2O_TO_K): z = (K + NH4 + 2Ca + 2Mg - NO3 - 2S) / P mol, bound protons = 3 - z. The assays report total N only, so NH4 is either the label's 10 % share of assay N or the label NH4 with all excess N as nitrate: Fert24-026 2.098546 / 2.172848, Fert25-024 1.727563 / 1.820214. Excess N as ammonium is excluded: it gives 0.893702 for Fert25-024, below DAP's 1.0, the most basic phosphate the bag declares. The label itself returns the old 1.582438 residual (check). Brackets the record's MAP/DAP midpoint 1.9578 (exact-label MAP/DAP 1.9156-2.0). The 2016 SDS citrate (0.156-0.468 meq/g swing) and CAN are not on the user's 2017 bag and are not included; 2024-25 lots may differ from his bag. #198 phase 3.",
+      "reference_bound_protons": {
+        "phosphate": {
+          "high": 2.172848,
+          "low": 1.727563
+        }
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.0
+      },
+      "Cd": {
+        "high": 0.5,
+        "limit": true,
+        "low": 0.0
+      },
+      "Co": {
+        "high": 2.47,
+        "low": 2.47
+      },
+      "Hg": {
+        "high": 0.05,
+        "limit": true,
+        "low": 0.0
+      },
+      "Mo": {
+        "high": 13.0,
+        "low": 13.0
+      },
+      "Ni": {
+        "high": 1.0,
+        "limit": true,
+        "low": 0.0
+      },
+      "Pb": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.0
+      },
+      "Se": {
+        "high": 5.0,
+        "limit": true,
+        "low": 0.0
+      },
+      "Zn": {
+        "high": 33.3,
+        "low": 33.3
+      }
+    },
+    "note": "WSDA registrant-reported General Hydroponics MaxiBloom (registration 2948-0015); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2948-0015)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_MaxiBloom",
+  "minimize": true,
+  "name": "MaxiBloom",
+  "note": "Fe is chelated (label: chelated Fe 0.1 % from DTPA) but deliberately not counted as is_fe_chelate: that flag marks the EDDHA-class chelate for the Meh-Fe diagnostic, which sums whole product proportions, and the user decided 2026-10-11 (#200) not to count Fe-DTPA.",
+  "on_name": "On_MaxiBloom",
+  "p_name": "P_MaxiBloom",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_MaxiBloom",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_MaxiBloom",
+  "unit": "mg"
+}

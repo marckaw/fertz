@@ -1,0 +1,154 @@
+{
+  "anchor": {
+    "column": "G",
+    "kind": "fixed",
+    "nutrient": "P"
+  },
+  "bounce": false,
+  "bounce_name": "Bounce_Resinator",
+  "chemistry": {
+    "blend_titration": {
+      "basis": "Provisional 0-7-8 label charge-balance reconstruction using monopotassium phosphate and potassium hydroxide, both confirmed on the user's bottle 2026-10-08. Density 1.1884120094 g/mL is nominal net label mass (2.62 lb) / volume (1 L), excluding container mass by the label's explicit Net weight wording; it is not a lot measurement. It supersedes the estimated 1.05 midpoint for this bottle while retaining the conflicting 2015 SDS SG 1.0-1.1 as an unresolved revision/physical-validation limit. Species inventory per mL is rescaled with density; reference protons and guarantee percentages are unchanged. Issues #147/#153.",
+      "included": true,
+      "sources": [
+        "docs/sources/ (bottle-label transcription, 2026-10-08)",
+        "https://www.rocknutrients.com/resinator",
+        "https://s3.amazonaws.com/hydrofarmpubdocs/sdsresinator_3187.pdf"
+      ],
+      "species": [
+        {
+          "moles_per_ml": 0.0011723448042753632,
+          "name": "phosphate",
+          "proton_series": {
+            "Ka": [
+              0.00711,
+              6.32e-08,
+              4.49e-13
+            ],
+            "charges": [
+              0,
+              -1,
+              -2,
+              -3
+            ],
+            "reference_bound_protons": 1.2782337319442585
+          }
+        }
+      ],
+      "status": "provisional_inferred",
+      "valid_target_pH": {
+        "max": 8.0,
+        "min": 4.5
+      }
+    }
+  },
+  "common_name": null,
+  "composition": {
+    "K": 0.066408,
+    "K2O": 0.08,
+    "P": 0.030555000000000002,
+    "P2O5": 0.07
+  },
+  "composition_evidence": {
+    "content": {
+      "basis": "prior",
+      "prior": {
+        "population": "ky_specialty"
+      }
+    },
+    "titration": {
+      "basis": "analyze_product_bounds.bounds([MKP, KOH], {P, K}, label_equality, pH 6, I 0) at the derived composition low / central / high (KY specialty p10 / median / p90 on P2O5 and K2O): bound protons 1.267674 / 1.263225 / 1.392973 (label 1.278234 = record). Paired (the user, 2026-10-12): low = the bound protons at composition low, high = at composition high, moving with the phosphate content as one band dimension; the central composition's 1.263225 is not an end. P and K varied independently (low P with high K and the reverse) would span 0.874281-1.690375; not adopted because the prior gives no joint P/K distribution. #198 phases 3 and 5.",
+      "paired": [
+        "phosphate"
+      ],
+      "reference_bound_protons": {
+        "phosphate": {
+          "high": 1.3929730477785085,
+          "low": 1.2676740426624122
+        }
+      }
+    }
+  },
+  "composition_high": null,
+  "composition_low": null,
+  "density_g_ml": 1.1884120094,
+  "impurities": {
+    "metals": {
+      "Al": {
+        "status": "no_data"
+      },
+      "As": {
+        "high": 2.6,
+        "low": 2.6
+      },
+      "Cd": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Co": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Hg": {
+        "high": 0.05,
+        "low": 0.05
+      },
+      "Mo": {
+        "high": 1.0,
+        "low": 1.0
+      },
+      "Ni": {
+        "high": 0.1,
+        "low": 0.1
+      },
+      "Pb": {
+        "high": 1.2,
+        "low": 1.2
+      },
+      "Se": {
+        "high": 5.5,
+        "low": 5.5
+      },
+      "Zn": {
+        "high": 0.6,
+        "low": 0.6
+      }
+    },
+    "note": "WSDA registrant-reported Rock Resinator Heavy Yields (registration 2422-0006); '<' = reporting limit (0 low, the limit high). No source reports Al.",
+    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2422-0006)"
+  },
+  "is_fe_chelate": false,
+  "is_trace": false,
+  "kind": "product",
+  "min_name": "Min_Resinator",
+  "minimize": true,
+  "name": "Resinator",
+  "on_name": "On_Resinator",
+  "p_name": "P_Resinator",
+  "purity": 1,
+  "push": 0,
+  "push_name": "Push_Resinator",
+  "rate_expression": {
+    "terms": [
+      {
+        "factors": [
+          {
+            "parameter": "N_Abs"
+          },
+          {
+            "invert": true,
+            "parameter": "N_P2O5_Ideal_Ratio"
+          },
+          {
+            "parameter": "P2O5_to_P"
+          }
+        ]
+      }
+    ]
+  },
+  "rate_mode": "computed",
+  "rate_value": null,
+  "static": false,
+  "static_name": "Static_Resinator",
+  "unit": "mL"
+}
