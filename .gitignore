@@ -12,6 +12,10 @@ dist/
 venv/
 .env
 
+# Local data and settings
+data/
+config.toml
+
 # Tools
 .pytest_cache/
 .ruff_cache/

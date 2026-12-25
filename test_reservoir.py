@@ -275,7 +275,7 @@ def test_concentrate_cap_notes() -> None:
 
 
 def test_text_surfaces() -> None:
-    from fertz_gui.mixing_sheet import render_mixing_html, result_notes
+    from fertz_gui.mixing_sheet import result_notes
     from fertz_gui.panels.ratios import conflict_summary, reservoir_summary
     from fertz_gui.panels.toxic import CONCENTRATE_CAP
     f = _hydro("LEAFY", 150)
@@ -284,13 +284,6 @@ def test_text_surfaces() -> None:
     check(len(notes) == 3 and notes[0].startswith("Floor clipped by its max: Si")
           and notes[1].startswith("Dump after ") and notes[2] == reporting.RULE_TEXT,
           f"mixing-sheet notes: clipped floor, dump point, rule ({len(notes)})")
-    page = render_mixing_html(
-        [{"name": "X", "qty": 1.0, "unit": "mL"}], notes=notes)
-    check(all(f'<p class="note">{n}</p>' in page for n in notes),
-          "render_mixing_html prints one note paragraph per note")
-    check('class="note"' not in render_mixing_html(
-        [{"name": "X", "qty": 1.0, "unit": "mL"}]),
-          "no notes, no note paragraph")
     text, tip = conflict_summary(r.conflicts)
     check(text.startswith("Floor clipped by its max: Si") and "cap wins" in tip,
           "Ratios panel conflict line and tooltip")

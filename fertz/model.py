@@ -157,7 +157,8 @@ MODEL_CONSTANTS = {
 
 # Stock metadata is authoritative for formula-defined titrated acids.  Keep
 # these deliberately fixed: issue #75's derivations must not silently change
-# with a periodic-table package or a workbook display rounding edit.
+# with a periodic-table package or a workbook display rounding edit. Frozen
+# apart from chemistry.ELEMENT_MASS on purpose: Cl is 35.45 here, 35.453 there.
 ACID_STOCK_ATOMIC_WEIGHTS = {"H": 1.008, "O": 15.999, "Cl": 35.45,
                              "S": 32.06, "P": 30.974, "N": 14.007}
 
@@ -554,6 +555,11 @@ class Product:
     so a future water needs no fertz/model.py change to support either
     role, or both at once.
     """
+
+    def composition_ends(self) -> tuple[dict, dict]:
+        """The low and high analyses, each falling back to the average."""
+        return (self.composition_low or self.composition,
+                self.composition_high or self.composition)
 
     @property
     def is_liquid(self) -> bool:
@@ -993,6 +999,8 @@ class Formulation:
         # Issue #218: display caps for the Trace contaminants rows
         # (impurities.parse_caps); empty for a spec without the file.
         self.trace_caps = impurities.parse_caps(spec.get("trace_caps"))
+        # Issue #226: raw data/concentrate.json (concentrate.settings parses).
+        self.concentrate_settings: dict | None = spec.get("concentrate")
         # Records whose stock layer follows a per-recipe Stock_* switch, kept
         # raw so _apply_settings_from_parameters can re-derive them.
         self._stock_switched: dict[str, dict] = {}
@@ -2016,6 +2024,13 @@ class Formulation:
 
     # -- stage 2: proportions ---------------------------------------------
 
+    def _static_free(self, members: list,
+                     parameters: dict) -> tuple[list, list]:
+        """The enabled members of a group, split into (static, free)."""
+        enabled = [p for p in members if self.is_enabled(p, parameters)]
+        return ([p for p in enabled if self.is_static(p, parameters)],
+                [p for p in enabled if not self.is_static(p, parameters)])
+
     def _static_remainder_shares(self, raw: dict[str, float], members: list,
                                  parameters: dict,
                                  target: float) -> dict[str, float]:
@@ -2041,10 +2056,7 @@ class Formulation:
         normalization exactly -- so wiring a group that has never had a
         static member before changes nothing until one is actually set.
         """
-        statics = [p for p in members if self.is_enabled(p, parameters)
-                  and self.is_static(p, parameters)]
-        frees = [p for p in members if self.is_enabled(p, parameters)
-                and not self.is_static(p, parameters)]
+        statics, frees = self._static_free(members, parameters)
         static_total = sum(raw[p.name] for p in statics)
         free_total = sum(raw[p.name] for p in frees)
         if not static_total:
@@ -2501,6 +2513,55 @@ class Formulation:
             in chemistry.PAIR_ION_NUTRIENTS.items()
             if nutrient in stock.element_mass_per_mole}
 
+    def _water_carbon_args(self, product, share, parameters) -> dict:
+        """
+        The ``add_water_carbon`` arguments for one water row, for both
+        evaluation paths (`share` is a float or an (N,) array).
+
+        ``include_in_acid``: base water always reaches the proton block;
+        supplementary water is opt-in through the recipe parameter, and
+        ``include_in_buffer`` has its own switch.
+        """
+        low_composition, high_composition = product.composition_ends()
+        analyses = {
+            "low": low_composition,
+            "avg": product.composition,
+            "high": high_composition,
+        }
+        source_hco3_ppm = product.composition.get("HCO3", 0.0)
+        return {
+            "hco3_ppm": {key: table.get("HCO3", source_hco3_ppm)
+                         for key, table in analyses.items()},
+            "delivered_litres": share * self.settings.litres,
+            "carbonate": product.carbonate,
+            "source_strength": {
+                key: chemistry.ionic_strength(
+                    chemistry.water_ionic_contribution(table, 1.0))
+                for key, table in analyses.items()
+            },
+            "include_in_acid": (product.is_base_water or bool(parameters.get(
+                ACID_INCLUDE_SUPPLEMENTARY_WATER, False))),
+            "include_in_buffer": (product.is_base_water or bool(parameters.get(
+                BUFFER_INCLUDE_SUPPLEMENTARY_WATER, False))),
+        }
+
+    @staticmethod
+    def _water_ionic_args(product, diluted) -> dict:
+        """The ``add_ionic`` arguments for one water row, for both evaluation
+        paths; `diluted` is its share of the final volume."""
+        low_composition, high_composition = product.composition_ends()
+        return {
+            "contribution": chemistry.water_ionic_contribution(
+                product.composition, diluted),
+            "species": chemistry.water_species_inventory(
+                product.composition, diluted),
+            "endpoint_species": {
+                "low": chemistry.water_species_inventory(
+                    low_composition, diluted),
+                "high": chemistry.water_species_inventory(
+                    high_composition, diluted)},
+        }
+
     def _add_water(self, product, proportion, doses, totals, low, high,
                    pH_block, parameters, contributions=None):
         """
@@ -2524,8 +2585,7 @@ class Formulation:
         share = quarts / self.settings.quarts if self.settings.quarts else 0.0
         dilution = self.settings.dilution
 
-        low_composition = product.composition_low or product.composition
-        high_composition = product.composition_high or product.composition
+        low_composition, high_composition = product.composition_ends()
 
         for nutrient in totals:
             average = product.composition.get(nutrient, 0.0)
@@ -2570,15 +2630,8 @@ class Formulation:
         # Acid accounting is deliberately separate: it needs the source's actual
         # HCO3 mass (source ppm * source share * base litres), never a
         # final-diluted concentration multiplied by the old base volume.
-        # Base water always reaches the proton block; supplementary water is
-        # opt-in through the recipe parameter.
-        include_in_acid = (product.is_base_water
-                           or bool(parameters.get(
-                               ACID_INCLUDE_SUPPLEMENTARY_WATER, False)))
-        include_in_buffer = (product.is_base_water or bool(parameters.get(
-            BUFFER_INCLUDE_SUPPLEMENTARY_WATER, False)))
         if pH_block is not None and "HCO3" in totals:
-            source_hco3_ppm = product.composition.get("HCO3", 0.0)
+            carbon = self._water_carbon_args(product, share, parameters)
             # Every ion the analysis reports, not bicarbonate alone (issue
             # #84). Sits outside the hco3_mg guard below because a water with
             # dissolved ions but no bicarbonate still raises ionic strength,
@@ -2586,50 +2639,83 @@ class Formulation:
             # only matters here through the activity coefficients the proton
             # balance uses, so a water excluded from that balance has nothing
             # to contribute to it either.
-            if include_in_acid:
+            if carbon["include_in_acid"]:
                 pH_block.add_ionic(
-                    chemistry.water_ionic_contribution(
-                        product.composition, share * dilution),
+                    **self._water_ionic_args(product, share * dilution),
                     label=product.name,
                     endpoints={
                         "low": chemistry.water_ionic_contribution(
                             low_composition, share * dilution),
                         "high": chemistry.water_ionic_contribution(
-                            high_composition, share * dilution)},
-                    species=chemistry.water_species_inventory(
-                        product.composition, share * dilution),
-                    endpoint_species={
-                        "low": chemistry.water_species_inventory(
-                            low_composition, share * dilution),
-                        "high": chemistry.water_species_inventory(
                             high_composition, share * dilution)})
-            analyses = {
-                "low": low_composition,
-                "avg": product.composition,
-                "high": high_composition,
-            }
-            pH_block.add_water_carbon(
-                hco3_ppm={key: table.get("HCO3", source_hco3_ppm)
-                          for key, table in analyses.items()},
-                delivered_litres=share * self.settings.litres,
-                carbonate=product.carbonate,
-                source_strength={
-                    key: chemistry.ionic_strength(
-                        chemistry.water_ionic_contribution(table, 1.0))
-                    for key, table in analyses.items()
-                },
-                label=product.name,
-                include_in_acid=include_in_acid,
-                include_in_buffer=include_in_buffer,
-            )
+            pH_block.add_water_carbon(**carbon, label=product.name)
+
+    @staticmethod
+    def _dose_factor(product) -> float:
+        """ppm delivered per gallon by one mL or mg of pure nutrient."""
+        # `or 1.0`: unchanged historical treatment for every liquid without
+        # a sourced density -- see Product.density_g_ml. Issue #153.
+        return (ML_PER_GALLON_TO_PPM * (product.density_g_ml or 1.0)
+                if product.is_liquid else MG_PER_GALLON_TO_PPM)
+
+    @staticmethod
+    def _dosed_fractions(product, nutrient: str, low_composition: dict,
+                         high_composition: dict) -> tuple[float, float, float]:
+        """A dosed product's (average, low, high) fraction of one nutrient."""
+        fraction = product.composition.get(nutrient, 0.0)
+        low_fraction = low_composition.get(nutrient, fraction)
+        high_fraction = max(
+            high_composition.get(nutrient, fraction),
+            product.impurity_band_high.get(nutrient, 0.0)
+            / (product.purity or 1.0))   # #216: mg/kg as dosed
+        return fraction, low_fraction, high_fraction
+
+    @staticmethod
+    def _add_dosed_to_block(pH_block, product, dose, add_ions: bool = True,
+                            **label) -> None:
+        """
+        Hand one dosed (non-water) product to the pH block, on either path
+        (`dose` is a float or an (N,) array). `label` is the scalar path's
+        per-source attribution; `add_ions` lets it skip an undosed blend.
+
+        The pH block counts moles of the *titratable species*, so it is
+        handed the active mass -- the physical dose derated by the assay
+        (`purity`), exactly the factor the dose sizing divided out.
+        `chemistry.fraction` then only converts that active mass to the
+        species (a hydrate's or a partly-neutralised salt's share), which
+        is why the two fields must never state the same thing (issue
+        #186). Blend titration records are per physical mL or g, so they
+        keep the physical dose (every blend has purity 1 anyway).
+        """
+        active_mass = dose * (product.purity or 1.0)
+
+        # Fully characterised solids enter directly. A deliberately narrow
+        # subset of blends -- liquid or, since issue #154, mg-dosed solid --
+        # carries a separate provisional titration record; every other
+        # blend remains explicit diagnostic unknown.
+        if product.blend_titration:
+            pH_block.add_blend_titration(
+                dose, product.blend_titration, product.unit, **label)
+            # The blend's label ions (#204): a titration record carries
+            # only the weak species, never the spectator salts.
+            if add_ions and product.blend_ionic_per_unit:
+                pH_block.add_ionic(
+                    chemistry.molarity(dose * product.blend_ionic_per_unit,
+                                       pH_block.volume_l),
+                    species=ions.scaled(
+                        product.blend_ion_species,
+                        chemistry.molarity(dose, pH_block.volume_l)),
+                    **label)
+        elif product.chemistry.get("carbonate"):
+            pH_block.add_carbonate_salt(
+                active_mass, product.chemistry, **label)
+        else:
+            pH_block.add(active_mass, product.chemistry, **label)
 
     def _add_dosed(self, product, proportion, rates, parameters,
                    previous_totals, doses, totals, low, high, pH_block,
                    contributions=None):
-        # `or 1.0`: unchanged historical treatment for every liquid without
-        # a sourced density -- see Product.density_g_ml. Issue #153.
-        factor = (ML_PER_GALLON_TO_PPM * (product.density_g_ml or 1.0)
-                  if product.is_liquid else MG_PER_GALLON_TO_PPM)
+        factor = self._dose_factor(product)
         anchor = self._anchor_fraction(product, rates.get(product.name, 0.0),
                                        parameters, previous_totals)
         if not anchor:
@@ -2660,52 +2746,14 @@ class Formulation:
         # rule _acid_stock_consequence applies to acids.
         floored = quantity > 0 and doses[product.name] == 0
 
-        # The pH block counts moles of the *titratable species*, so it is
-        # handed the active mass -- the physical dose derated by the assay
-        # (`purity`), exactly the factor `quantity` above divided out.
-        # `chemistry.fraction` then only converts that active mass to the
-        # species (a hydrate's or a partly-neutralised salt's share), which
-        # is why the two fields must never state the same thing (issue
-        # #186). Blend titration records are per physical mL or g, so they
-        # keep the physical dose (every blend has purity 1 anyway).
-        active_mass = doses[product.name] * (product.purity or 1.0)
+        self._add_dosed_to_block(pH_block, product, doses[product.name],
+                                 add_ions=bool(doses[product.name]),
+                                 label=product.name)
 
-        # Fully characterised solids enter directly. A deliberately narrow
-        # subset of blends -- liquid or, since issue #154, mg-dosed solid --
-        # carries a separate provisional titration record; every other
-        # blend remains explicit diagnostic unknown.
-        if product.blend_titration:
-            pH_block.add_blend_titration(
-                doses[product.name], product.blend_titration, product.unit,
-                label=product.name)
-            # The blend's label ions (#204): a titration record carries
-            # only the weak species, never the spectator salts.
-            if doses[product.name] and product.blend_ionic_per_unit:
-                pH_block.add_ionic(
-                    chemistry.molarity(
-                        doses[product.name] * product.blend_ionic_per_unit,
-                        pH_block.volume_l),
-                    label=product.name,
-                    species=ions.scaled(
-                        product.blend_ion_species,
-                        chemistry.molarity(doses[product.name],
-                                           pH_block.volume_l)))
-        elif product.chemistry.get("carbonate"):
-            pH_block.add_carbonate_salt(
-                active_mass, product.chemistry, label=product.name)
-        else:
-            pH_block.add(active_mass, product.chemistry,
-                         label=product.name)
-
-        low_composition = product.composition_low or product.composition
-        high_composition = product.composition_high or product.composition
+        low_composition, high_composition = product.composition_ends()
         for nutrient in totals:
-            fraction = product.composition.get(nutrient, 0.0)
-            low_fraction = low_composition.get(nutrient, fraction)
-            high_fraction = max(
-                high_composition.get(nutrient, fraction),
-                product.impurity_band_high.get(nutrient, 0.0)
-                / (product.purity or 1.0))   # #216: mg/kg as dosed
+            fraction, low_fraction, high_fraction = self._dosed_fractions(
+                product, nutrient, low_composition, high_composition)
             supplied = 0.0 if floored else reference * factor * proportion
             contribution = supplied * fraction
             low_contribution = supplied * low_fraction
@@ -2966,10 +3014,8 @@ class Formulation:
                     maximum = self._block_bound(block, "max", parameters)
                     if not (_is_numeric(minimum) and _is_numeric(maximum)):
                         continue
-                    denominator = block.get("denominator", ())
-                    denominator = ([denominator] if isinstance(denominator, str)
-                                   else denominator)
-                    if (block.get("skip_if_average_denominator_zero")
+                    denominator = self._average_gate(block)
+                    if (denominator is not None
                             and not sum(shifted["avg"].get(key, 0.0)
                                         for key in denominator)):
                         continue
@@ -3456,19 +3502,14 @@ class Formulation:
         total = 0.0
 
         for block in self.ratio_blocks:
-            minimum = self._block_bound(block, "min", parameters)
-            maximum = self._block_bound(block, "max", parameters)
-            ideal = self._block_bound(block, "ideal", parameters)
-            range_weight = parameters.get(
-                block.get("range_weight_name"), block.get("range_weight")) or 0.0
-            ideal_weight = parameters.get(
-                block.get("ideal_weight_name"), block.get("ideal_weight")) or 0.0
-            target_mode = block.get("ideal_mode") == "target"
-            if (not target_mode
-                    and (not _is_numeric(minimum) or not _is_numeric(maximum))):
+            targets = self._block_targets(block, parameters)
+            if targets is None:
                 continue
-            if (block.get("skip_if_average_denominator_zero")
-                    and not sum(totals.get(k, 0.0) for k in block.get("denominator", ()) )):
+            (minimum, maximum, ideal, range_weight, ideal_weight,
+             target_mode) = targets
+            denominator = self._average_gate(block)
+            if (denominator is not None
+                    and not sum(totals.get(k, 0.0) for k in denominator)):
                 continue
 
             worst = 0.0
@@ -3497,6 +3538,35 @@ class Formulation:
             total += worst
 
         return total
+
+    def _block_targets(self, block, parameters: dict) -> tuple | None:
+        """
+        One ratio block's (minimum, maximum, ideal, range_weight,
+        ideal_weight, target_mode), live-resolved, or None when a range block
+        has no numeric bounds to score against.
+        """
+        minimum = self._block_bound(block, "min", parameters)
+        maximum = self._block_bound(block, "max", parameters)
+        ideal = self._block_bound(block, "ideal", parameters)
+        range_weight = parameters.get(
+            block.get("range_weight_name"), block.get("range_weight")) or 0.0
+        ideal_weight = parameters.get(
+            block.get("ideal_weight_name"), block.get("ideal_weight")) or 0.0
+        target_mode = block.get("ideal_mode") == "target"
+        if (not target_mode
+                and (not _is_numeric(minimum) or not _is_numeric(maximum))):
+            return None
+        return (minimum, maximum, ideal, range_weight, ideal_weight,
+                target_mode)
+
+    @staticmethod
+    def _average_gate(block) -> list | tuple | None:
+        """The nutrients whose average total must be non-zero for a block
+        that asks to be skipped otherwise; None for any other block."""
+        if not block.get("skip_if_average_denominator_zero"):
+            return None
+        denominator = block.get("denominator", ())
+        return [denominator] if isinstance(denominator, str) else denominator
 
     @staticmethod
     def _block_bound(block, key: str, parameters: dict):
@@ -3584,9 +3654,36 @@ class Formulation:
         """
         return sum(
             abs((1 - proportions.get(product.name, 0.0) / 2) ** 2)
-            for product in self.products
-            if self.is_minimized(product, parameters) and product.parameter
-            and self.is_enabled(product, parameters))
+            for product in self._minimize_candidates(parameters))
+
+    def _minimize_candidates(self, parameters: dict) -> list:
+        """The products the minimize pressure squeezes."""
+        return [product for product in self.products
+                if self.is_minimized(product, parameters) and product.parameter
+                and self.is_enabled(product, parameters)]
+
+    def _shaper_groups(self, parameters: dict, proportions: dict, raw: dict):
+        """(kind, members, source) for each group whose split is held at
+        100%. The buffer term reads the raw proportions."""
+        for kind, flag, source in (("acid", None, proportions),
+                                   ("buffer", "On_Buffers", raw)):
+            if flag and not parameters.get(flag):
+                continue
+            yield kind, [p for p in self.products if p.kind == kind], source
+
+    @staticmethod
+    def _limits_shaping(parameters: dict) -> tuple | None:
+        """(on_max, on_0, w_max, w_0, power_max, power_0) for LIMITS' soft
+        terms, or None while both switches are off."""
+        on_max = bool(parameters.get("Limits_On_Max", False))
+        on_0 = bool(parameters.get("Limits_On_0", False))
+        if not (on_max or on_0):
+            return None
+        w_max = parameters.get("Limits_W_Max", 0.0) or 0.0
+        divisor = parameters.get("Limits_W_0_Divisor", 0.0) or 100.0
+        return (on_max, on_0, w_max, w_max / divisor,
+                parameters.get("Limits_W_Max_Power", 0.0) or 0.0,
+                parameters.get("Limits_W_0_Power", 0.0) or 0.0)
 
     def _shapers_external(self, proportions, doses, parameters,
                           terms: list | None = None) -> float:
@@ -3605,14 +3702,10 @@ class Formulation:
         # from a full allocation. The buffer term reads the raw proportions
         # rather than the normalized ones, because normalizing would make the
         # sum unity by construction and the shaper meaningless.
-        for kind, flag, source in (
-            ("acid", None, proportions),
-            ("buffer", "On_Buffers", self._raw_proportions),
-        ):
-            if flag and not parameters.get(flag):
-                continue
-            group_sum = sum(source.get(p.name, 0.0) for p in self.products
-                            if p.kind == kind and doses.get(p.name, 0.0) != 0)
+        for kind, members, source in self._shaper_groups(
+                parameters, proportions, self._raw_proportions):
+            group_sum = sum(source.get(p.name, 0.0) for p in members
+                            if doses.get(p.name, 0.0) != 0)
             if weight:
                 # An intentionally empty group (every member's raw dial is 0,
                 # read from the unmasked raw dials for both kinds -- the
@@ -3630,12 +3723,11 @@ class Formulation:
                 # unmasked sum is itself non-positive does the big-penalty
                 # fallback (errors.BIG here) apply.
                 if all(self._raw_proportions.get(p.name, 0.0) == 0
-                       for p in self.products if p.kind == kind):
+                       for p in members):
                     value = 0.0
                 else:
                     denom = group_sum if group_sum != 0 else sum(
-                        source.get(p.name, 0.0) for p in self.products
-                        if p.kind == kind)
+                        source.get(p.name, 0.0) for p in members)
                     value = (weight * math.log(1 / denom) ** 2
                             if denom > 0 else errors.BIG)
                 if terms is not None:
@@ -3665,14 +3757,9 @@ class Formulation:
         # 2026-09-02 (issue #27) -- Formulation._shapers_external previously
         # had no such term at all, so escalating Limits_W_Max never touched
         # the objective.
-        on_max = bool(parameters.get("Limits_On_Max", False))
-        on_0 = bool(parameters.get("Limits_On_0", False))
-        if on_max or on_0:
-            w_max = parameters.get("Limits_W_Max", 0.0) or 0.0
-            divisor = parameters.get("Limits_W_0_Divisor", 0.0) or 100.0
-            w_0 = w_max / divisor
-            power_max = parameters.get("Limits_W_Max_Power", 0.0) or 0.0
-            power_0 = parameters.get("Limits_W_0_Power", 0.0) or 0.0
+        limits = self._limits_shaping(parameters)
+        if limits:
+            on_max, on_0, w_max, w_0, power_max, power_0 = limits
             ao_sum = aq_sum = 0.0
             for product in self.straddling_products(doses):
                 floor = self._minimum_floor(product)
@@ -3936,10 +4023,7 @@ class Formulation:
         totals/scale/remainder) are arrays. `target` may be a plain scalar
         (broadcast here) or an already-batched array.
         """
-        statics = [p for p in members if self.is_enabled(p, parameters)
-                  and self.is_static(p, parameters)]
-        frees = [p for p in members if self.is_enabled(p, parameters)
-                and not self.is_static(p, parameters)]
+        statics, frees = self._static_free(members, parameters)
         target = self._broadcast(target, n)
         static_total = sum((raw[p.name] for p in statics), np.zeros(n))
         free_total = sum((raw[p.name] for p in frees), np.zeros(n))
@@ -4136,8 +4220,7 @@ class Formulation:
         doses[product.name] = quarts
         share = quarts / quarts_static if quarts_static else np.zeros(n)
 
-        low_composition = product.composition_low or product.composition
-        high_composition = product.composition_high or product.composition
+        low_composition, high_composition = product.composition_ends()
 
         for nutrient in totals:
             average = product.composition.get(nutrient, 0.0)
@@ -4155,51 +4238,18 @@ class Formulation:
             high[nutrient] = high[nutrient] + (
                 high_composition.get(nutrient, average) * share * dilution * basis)
 
-        source_hco3_ppm = product.composition.get("HCO3", 0.0)
-        include_in_acid = (product.is_base_water
-                           or bool(parameters.get(
-                               ACID_INCLUDE_SUPPLEMENTARY_WATER, False)))
-        include_in_buffer = (product.is_base_water or bool(parameters.get(
-            BUFFER_INCLUDE_SUPPLEMENTARY_WATER, False)))
         if pH_block is not None and "HCO3" in totals:
+            carbon = self._water_carbon_args(product, share, parameters)
             # Multi-ion ionic strength, matching _add_water (issue #84).
-            if include_in_acid:
+            if carbon["include_in_acid"]:
                 pH_block.add_ionic(
-                    chemistry.water_ionic_contribution(
-                        product.composition, share * dilution),
-                    species=chemistry.water_species_inventory(
-                        product.composition, share * dilution),
-                    endpoint_species={
-                        "low": chemistry.water_species_inventory(
-                            low_composition, share * dilution),
-                        "high": chemistry.water_species_inventory(
-                            high_composition, share * dilution)})
-            analyses = {
-                "low": low_composition,
-                "avg": product.composition,
-                "high": high_composition,
-            }
-            pH_block.add_water_carbon(
-                hco3_ppm={key: table.get("HCO3", source_hco3_ppm)
-                          for key, table in analyses.items()},
-                delivered_litres=share * self.settings.litres,
-                carbonate=product.carbonate,
-                source_strength={
-                    key: chemistry.ionic_strength(
-                        chemistry.water_ionic_contribution(table, 1.0))
-                    for key, table in analyses.items()
-                },
-                include_in_acid=include_in_acid,
-                include_in_buffer=include_in_buffer,
-            )
+                    **self._water_ionic_args(product, share * dilution))
+            pH_block.add_water_carbon(**carbon)
 
     def _add_dosed_batch(self, product, proportion, rates, parameters,
                          previous_totals, doses, totals, low, high, pH_block,
                          total_gallons, n: int) -> None:
-        # `or 1.0`: unchanged historical treatment for every liquid without
-        # a sourced density -- see Product.density_g_ml. Issue #153.
-        factor = (ML_PER_GALLON_TO_PPM * (product.density_g_ml or 1.0)
-                  if product.is_liquid else MG_PER_GALLON_TO_PPM)
+        factor = self._dose_factor(product)
         rate = rates.get(product.name, np.zeros(n))
         anchor = self._anchor_fraction_batch(product, rate, parameters,
                                              previous_totals, n)
@@ -4221,35 +4271,12 @@ class Formulation:
         supplied_mask = (doses[product.name] != 0) | (quantity <= 0)
         reference = reference * supplied_mask
 
-        # Active mass for the species-moles paths -- see _add_dosed (#186).
-        active_mass = doses[product.name] * (product.purity or 1.0)
-        if product.blend_titration:
-            pH_block.add_blend_titration(
-                doses[product.name], product.blend_titration, product.unit)
-            # Blend label ions, matching _add_dosed (#204).
-            if product.blend_ionic_per_unit:
-                pH_block.add_ionic(
-                    chemistry.molarity(
-                        doses[product.name] * product.blend_ionic_per_unit,
-                        pH_block.volume_l),
-                    species=ions.scaled(
-                        product.blend_ion_species,
-                        chemistry.molarity(doses[product.name],
-                                           pH_block.volume_l)))
-        elif product.chemistry.get("carbonate"):
-            pH_block.add_carbonate_salt(active_mass, product.chemistry)
-        else:
-            pH_block.add(active_mass, product.chemistry)
+        self._add_dosed_to_block(pH_block, product, doses[product.name])
 
-        low_composition = product.composition_low or product.composition
-        high_composition = product.composition_high or product.composition
+        low_composition, high_composition = product.composition_ends()
         for nutrient in totals:
-            fraction = product.composition.get(nutrient, 0.0)
-            low_fraction = low_composition.get(nutrient, fraction)
-            high_fraction = max(
-                high_composition.get(nutrient, fraction),
-                product.impurity_band_high.get(nutrient, 0.0)
-                / (product.purity or 1.0))   # #216: mg/kg as dosed
+            fraction, low_fraction, high_fraction = self._dosed_fractions(
+                product, nutrient, low_composition, high_composition)
             contribution = reference * factor * fraction * proportion
             totals[nutrient] = totals[nutrient] + contribution
             low[nutrient] = low[nutrient] + (
@@ -4528,24 +4555,17 @@ class Formulation:
         total = np.zeros(n)
 
         for block in self.ratio_blocks:
-            minimum = self._block_bound(block, "min", parameters)
-            maximum = self._block_bound(block, "max", parameters)
-            ideal = self._block_bound(block, "ideal", parameters)
-            range_weight = parameters.get(
-                block.get("range_weight_name"), block.get("range_weight")) or 0.0
-            ideal_weight = parameters.get(
-                block.get("ideal_weight_name"), block.get("ideal_weight")) or 0.0
-            target_mode = block.get("ideal_mode") == "target"
-            if (not target_mode
-                    and (not _is_numeric(minimum) or not _is_numeric(maximum))):
+            targets = self._block_targets(block, parameters)
+            if targets is None:
                 continue
+            (minimum, maximum, ideal, range_weight, ideal_weight,
+             target_mode) = targets
             # Scalar parity: the skip gates each individual, not the whole
             # population -- a row with a zero average denominator scores 0
             # for this block while its neighbours are still scored.
             gate = None
-            if block.get("skip_if_average_denominator_zero"):
-                denominator = block.get("denominator", ())
-                denominator = [denominator] if isinstance(denominator, str) else denominator
+            denominator = self._average_gate(block)
+            if denominator is not None:
                 gate = sum((totals.get(k, np.zeros(n)) for k in denominator),
                            np.zeros(n)) != 0
 
@@ -4770,18 +4790,12 @@ class Formulation:
         total = np.zeros(n)
         weight = parameters.get("Acid_100_W", 0.0)
 
-        for kind, flag, source in (
-            ("acid", None, proportions),
-            ("buffer", "On_Buffers", raw_proportions),
-        ):
-            if flag and not parameters.get(flag):
-                continue
+        for kind, members, source in self._shaper_groups(
+                parameters, proportions, raw_proportions):
             group_sum = np.zeros(n)
             unmasked_sum = np.zeros(n)
             empty = np.ones(n, dtype=bool)
-            for p in self.products:
-                if p.kind != kind:
-                    continue
+            for p in members:
                 raw = source.get(p.name, np.zeros(n))
                 dosed = doses.get(p.name, np.zeros(n)) != 0
                 group_sum = group_sum + np.where(dosed, raw, 0.0)
@@ -4801,14 +4815,9 @@ class Formulation:
                 total = total + np.where(
                     empty, 0.0, np.where(positive, value, errors.BIG))
 
-        on_max = bool(parameters.get("Limits_On_Max", False))
-        on_0 = bool(parameters.get("Limits_On_0", False))
-        if on_max or on_0:
-            w_max = parameters.get("Limits_W_Max", 0.0) or 0.0
-            divisor = parameters.get("Limits_W_0_Divisor", 0.0) or 100.0
-            w_0 = w_max / divisor
-            power_max = parameters.get("Limits_W_Max_Power", 0.0) or 0.0
-            power_0 = parameters.get("Limits_W_0_Power", 0.0) or 0.0
+        limits = self._limits_shaping(parameters)
+        if limits:
+            on_max, on_0, w_max, w_0, power_max, power_0 = limits
             ao_sum = np.zeros(n)
             aq_sum = np.zeros(n)
             for product in self.free_products():
@@ -4833,11 +4842,9 @@ class Formulation:
         minimize_weight = parameters.get("Minimize_W", 0.0)
         if minimize_weight:
             squeeze = np.zeros(n)
-            for product in self.products:
-                if (self.is_minimized(product, parameters) and product.parameter
-                        and self.is_enabled(product, parameters)):
-                    squeeze = squeeze + np.abs(
-                        (1 - proportions.get(product.name, np.zeros(n)) / 2) ** 2)
+            for product in self._minimize_candidates(parameters):
+                squeeze = squeeze + np.abs(
+                    (1 - proportions.get(product.name, np.zeros(n)) / 2) ** 2)
             nonzero_squeeze = squeeze != 0
             safe_squeeze = np.where(nonzero_squeeze, squeeze, 1.0)
             total = total + (np.where(nonzero_squeeze, count / safe_squeeze, 0.0)

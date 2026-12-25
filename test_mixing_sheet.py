@@ -29,9 +29,7 @@ from fertz import Formulation
 from fertz.recipes import resolve_chain
 from fertz_gui.app import MainWindow
 from fertz_gui.columns import ColumnSpec, columns_for
-from fertz_gui.mixing_sheet import (
-    mixing_category, mixing_sort_key, render_mixing_html,
-)
+from fertz_gui.mixing_sheet import mixing_category, mixing_sort_key
 from fertz_gui.panels.doses import PANEL as DOSES_PANEL
 from fertz_gui.panels.doses import build as build_doses_panel
 from fertz_gui.panels.doses import build_rows as build_dose_rows
@@ -147,9 +145,8 @@ def test_mixing_rows_keep_canonical_and_common_names_in_doses_order() -> None:
     ]
 
 
-def test_mixing_rows_carry_acid_band_and_stages() -> None:
-    """Issue #198: the acid row carries its dose band; the export passes the
-    staged additions; both rescale with the multiplier client-side."""
+def test_mixing_rows_carry_acid_band() -> None:
+    """Issue #198: the acid row carries its dose band."""
     session = Session()
     session.load(list(resolve_chain(data_dir(), "SUCCZ-60")))
     result = session.snapshot.result
@@ -161,63 +158,12 @@ def test_mixing_rows_carry_acid_band_and_stages() -> None:
                                    "rss_high")}
     assert all("band" not in row for name, row in by_name.items()
                if name != "H2SO4 (60.3%)")
-
-    stages = result.acid_dose_stages
-    rendered = render_mixing_html(rows, title="t", stages=stages)
-    assert "<h2>Acid staging</h2>" in rendered
-    assert ("<th>pH now</th><th>pH rested</th><th>pH air</th>") in rendered
-    assert "after 90% of the CO2 exchange" in rendered
-    unresolved = [{**stages[0], "predicted_pH_fresh": None}]
-    assert '<td class="ph fresh">?</td>' in render_mixing_html(
-        rows, title="t", stages=unresolved)
-    assert rendered.count('<tr class="stage">') == len(stages)
-    for stage in stages:
-        assert f'>{stage["label"]}</td>' in rendered
-        # Issue #203: fresh, rested and air pH, in that column order.
-        assert (f'<td class="ph fresh">{stage["predicted_pH_fresh"]:.2f}</td>'
-                f'<td class="ph rested">{stage["predicted_pH"]:.2f}</td>'
-                f'<td class="ph air">{stage["predicted_pH_air"]:.2f}</td>'
-                ) in rendered
-        for qty in stage["add"].values():
-            assert f'data-qty="{float(qty)}"' in rendered
-    assert f'<span data-qty="{float(band["worst_high"])}"></span>' in rendered
-    # Stage ticks continue after the ingredient rows' keys.
-    assert f'data-key="{len(rows)}"' in rendered
-    assert "Acid staging" not in render_mixing_html(rows, title="t")
-
-
-def test_mixing_html_renders_and_escapes_both_name_columns() -> None:
-    rendered = render_mixing_html([
-        {
-            "name": "A&B <product>",
-            "common_name": 'Friendly "name" & more',
-            "qty": 1.25,
-            "unit": "mL",
-        },
-        {"name": "No alias", "qty": 2, "unit": "mg"},
-    ])
-
-    assert "<th>Product</th><th>Common name</th>" in rendered
-    assert '<td class="name">A&amp;B &lt;product&gt;</td>' in rendered
-    assert ('<td class="common-name">Friendly &quot;name&quot; &amp; more</td>'
-            in rendered)
-    assert '<td class="common-name"></td>' in rendered
-    assert '<tr data-qty="1.25">' in rendered
-    assert '<td class="unit">mL</td>' in rendered
-    assert "A&B <product>" not in rendered
-    assert 'Friendly "name" & more' not in rendered
-
-
-def test_mixing_html_shows_predicted_ec() -> None:
-    """Issue #169: the EC line sits under the title, outside the rescaled
-    quantities; without an EC the page is unchanged."""
-    rows = [{"name": "KNO3", "qty": 1.0, "unit": "g"}]
-    ec = {"low": 0.98, "avg": 1.05, "high": 1.12}
-    rendered = render_mixing_html(rows, title="t", ec=ec)
-    assert ('<p class="note ec">EC (77 \u00b0F): 1.05 mS/cm (low water 0.98, '
-            'high water 1.12)</p>') in rendered
-    assert rendered.index('class="note ec"') < rendered.index('id="mult"')
-    assert "note ec" not in render_mixing_html(rows, title="t")
+    # #226: the base water is marked, so plantz leaves it unscaled.
+    water = [row["name"] for row in rows if row.get("water")]
+    assert water and all(
+        p.is_base_water for p in session.formulation.products if p.name in water)
+    assert not any(row.get("water") for row in rows
+                   if row["name"] not in water)
 
 
 def test_non_stretch_column_keeps_content_or_manual_width() -> None:
@@ -288,8 +234,6 @@ if __name__ == "__main__":
     test_doses_show_product_and_common_name_with_compact_unit()
     test_doses_export_button_tracks_snapshot()
     test_mixing_rows_keep_canonical_and_common_names_in_doses_order()
-    test_mixing_rows_carry_acid_band_and_stages()
-    test_mixing_html_renders_and_escapes_both_name_columns()
-    test_mixing_html_shows_predicted_ec()
+    test_mixing_rows_carry_acid_band()
     test_non_stretch_column_keeps_content_or_manual_width()
     print("all mixing_sheet tests passed")

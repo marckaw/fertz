@@ -5,11 +5,12 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import (
-    QCheckBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox,
-    QListWidget, QListWidgetItem, QPlainTextEdit, QVBoxLayout,
+    QCheckBox, QDialog, QDialogButtonBox, QFormLayout, QPlainTextEdit,
+    QVBoxLayout,
 )
 
 from . import flags
+from .layer_picker import LayerPicker
 from .widgets import ComboBox
 
 _SWATCH_SIZE = 14
@@ -56,18 +57,14 @@ class FlagDialog(QDialog):
         self.scope_combo.addItem("Layers", "layers")
         self.scope_combo.addItem("Everywhere", "everywhere")
 
-        self.layer_box = QGroupBox("Layers", self)
-        layer_layout = QVBoxLayout(self.layer_box)
-        self.layer_list = QListWidget(self.layer_box)
-        layer_layout.addWidget(self.layer_list)
-        self.linked_check = QCheckBox("Keep selected layers linked", self.layer_box)
-        self.linked_check.setChecked(True)
+        self.layer_box = LayerPicker(self)
+        self.layer_list = self.layer_box.layer_list
+        self.linked_check = self.layer_box.linked_check
         self.detach_check = QCheckBox("Detach selected members from this linked group", self.layer_box)
         self._detach_available = False
         self.detach_check.setVisible(False)
-        layer_layout.addWidget(self.linked_check)
-        layer_layout.addWidget(self.detach_check)
-        self._add_layers(regular_layers or [], solved_layers or [])
+        self.layer_box.layout().addWidget(self.detach_check)
+        self.layer_box.set_layers(self._chain, regular_layers or [], solved_layers or [])
 
         form = QFormLayout()
         form.addRow("Colour:", self.color_combo)
@@ -93,36 +90,11 @@ class FlagDialog(QDialog):
         found = self.scope_combo.findData(initial)
         self.scope_combo.setCurrentIndex(found if found >= 0 else self.scope_combo.findData("everywhere"))
         if resolved is not None and resolved.target.kind == "layers":
-            self._select_layers(resolved.target.layers)
+            self.layer_box.select_layers(resolved.target.layers)
             self.linked_check.setChecked(resolved.target.linked)
             self._set_detach_available(
                 resolved.target.linked and len(resolved.target.layers) > 1)
         self._scope_changed()
-
-    def _add_layers(self, regular: list[str], solved: list[str]) -> None:
-        active = list(dict.fromkeys(self._chain))
-        remaining_regular = [name for name in regular if name not in active]
-        remaining_solved = [name for name in solved if name not in active]
-        for heading, names in (("Active chain", active), ("Other layers", remaining_regular),
-                               ("Solved layers", remaining_solved)):
-            if not names:
-                continue
-            heading_item = QListWidgetItem(heading)
-            heading_item.setFlags(Qt.NoItemFlags)
-            self.layer_list.addItem(heading_item)
-            for name in names:
-                item = QListWidgetItem(name)
-                item.setData(Qt.UserRole, name)
-                item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
-                item.setCheckState(Qt.Unchecked)
-                self.layer_list.addItem(item)
-
-    def _select_layers(self, names) -> None:
-        selected = set(names)
-        for index in range(self.layer_list.count()):
-            item = self.layer_list.item(index)
-            if item.data(Qt.UserRole):
-                item.setCheckState(Qt.Checked if item.data(Qt.UserRole) in selected else Qt.Unchecked)
 
     def _load_flag(self, entry: dict | None) -> None:
         self._loading = True
@@ -182,10 +154,7 @@ class FlagDialog(QDialog):
         return self.scope_combo.currentData()
 
     def layer_names(self) -> list[str]:
-        return [self.layer_list.item(i).data(Qt.UserRole)
-                for i in range(self.layer_list.count())
-                if self.layer_list.item(i).data(Qt.UserRole)
-                and self.layer_list.item(i).checkState() == Qt.Checked]
+        return self.layer_box.layer_names()
 
     def target(self, chain_key: str) -> flags.FlagTarget:
         kind = self.scope_kind()

@@ -1,0 +1,30 @@
+{
+  "note": "Issue #226. Factors offered for every recipe; targets are keyed by an override-layer token of the recipe's chain (the first token with an entry wins). Display only.",
+  "factors": [
+    1,
+    2,
+    3
+  ],
+  "targets": {
+    "100": [
+      {
+        "label": "100",
+        "strength": 1
+      },
+      {
+        "label": "33",
+        "strength": 0.3333333333333333
+      }
+    ],
+    "60": [
+      {
+        "label": "60",
+        "strength": 1
+      },
+      {
+        "label": "30",
+        "strength": 0.5
+      }
+    ]
+  }
+}

@@ -222,6 +222,6 @@ def purity_tooltip(product: Any, spec: dict) -> str:
         return ""
     reason = next(iter(provenance.values()), "")
     return (f"Record purity {record:.6g} (the figure in "
-            f"data/products/*.json). Effective purity is {effective:.6g}"
+            f"products/*.json in the data folder). Effective purity is {effective:.6g}"
             + (f" because {reason}" if reason else "")
             + ". Edit the record JSON to change the evidence.")

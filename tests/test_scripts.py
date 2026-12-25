@@ -25,6 +25,7 @@ SCRIPTS = {
     "test_batch3_carbonate.py": "fast",
     "test_chelation.py": "fast",
     "test_chemistry.py": "fast",
+    "test_concentrate.py": "fast",
     "test_ec.py": "fast",
     "test_envelope.py": "fast",
     "test_evidence.py": "fast",

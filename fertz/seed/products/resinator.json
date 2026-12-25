@@ -57,14 +57,14 @@
       }
     },
     "titration": {
-      "basis": "analyze_product_bounds.bounds([MKP, KOH], {P, K}, label_equality, pH 6, I 0) at the derived composition low / central / high (KY specialty p10 / median / p90 on P2O5 and K2O): bound protons 1.267674 / 1.263225 / 1.392973 (label 1.278234 = record). Paired (the user, 2026-10-12): low = the bound protons at composition low, high = at composition high, moving with the phosphate content as one band dimension; the central composition's 1.263225 is not an end. P and K varied independently (low P with high K and the reverse) would span 0.874281-1.690375; not adopted because the prior gives no joint P/K distribution. #198 phases 3 and 5.",
+      "basis": "analyze_product_bounds.bounds([MKP, KOH], {P, K}, label_equality, pH 6, I 0) at the derived composition low / central / high (KY specialty p10 / median / p90 on P2O5 and K2O): bound protons 1.267647 / 1.263198 / 1.392948 (label 1.278207; the record keeps 1.278234, computed with the tool's earlier element masses). Paired (the user, 2026-10-12): low = the bound protons at composition low, high = at composition high, moving with the phosphate content as one band dimension; the central composition's 1.263198 is not an end. P and K varied independently (low P with high K and the reverse) would span 0.874248-1.690355; not adopted because the prior gives no joint P/K distribution. #198 phases 3 and 5.",
       "paired": [
         "phosphate"
       ],
       "reference_bound_protons": {
         "phosphate": {
-          "high": 1.3929730477785085,
-          "low": 1.2676740426624122
+          "high": 1.392948368651718,
+          "low": 1.2676474393177175
         }
       }
     }

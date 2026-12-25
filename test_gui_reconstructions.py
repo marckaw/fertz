@@ -28,7 +28,8 @@ from PySide6.QtCore import QObject, QRect, Qt, Signal  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtGui import QFontMetrics, QImage  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
-    QApplication, QCheckBox, QComboBox, QDialogButtonBox, QDoubleSpinBox,
+    QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox,
+    QDoubleSpinBox,
     QLabel, QListWidget, QPlainTextEdit, QPushButton, QStyle, QStyleOptionViewItem,
     QTableView,
 )
@@ -65,6 +66,7 @@ from fertz_gui.panels.ingredients import (
     build as build_ingredients_panel,
     build_rows as build_ingredient_rows,
 )
+from fertz_gui.panels.edit_ratio import EditRatioDialog
 from fertz_gui.panels.notes import build as build_notes_panel
 from fertz_gui.panels import nutrients as nutrients_panel
 from fertz_gui.save_layer_dialog import SaveLayerDialog
@@ -3966,7 +3968,7 @@ def check_issue202_evidence_view_and_range_guard() -> bool:
                  *editor._clear_buttons.values()]
         locked.append(spins and not any(w.isEnabled() for w in spins)
                       and all("composition_evidence" in w.toolTip()
-                              and "data/products/" in w.toolTip()
+                              and "in the data folder" in w.toolTip()
                               for w in spins) and editor.range_locked
                       and panel._has_evidence)
     ok &= run("Low/High/Clear are disabled with a tooltip for every "
@@ -4282,6 +4284,43 @@ def check_ingredient_editor_range_editing() -> bool:
     return ok
 
 
+def check_edit_ratio_dialog_keeps_operands() -> bool:
+    """"Edit ratio..." opens on every block, and saving it untouched keeps
+    the definition, sums included (operands are stored as nutrient lists)."""
+    print("Edit ratio dialog keeps each block's operands")
+    app = QApplication.instance() or QApplication([])
+    with tempfile.TemporaryDirectory() as temp_dir:
+        temp_data = Path(temp_dir) / "data"
+        shutil.copytree(data_dir(), temp_data)
+        session = Session(data_dir=str(temp_data))
+        session.load(list(CHAINS["LEAFY-100"]))
+        fields = ("kind", "numerator", "denominator", "nutrient")
+
+        def definitions():
+            return {block["label"]: tuple(block.get(f) for f in fields)
+                    for block in session.formulation.ratio_blocks}
+
+        before = definitions()
+        refused = []
+        for label in before:
+            block = next(b for b in session.formulation.ratio_blocks
+                         if b["label"] == label)
+            dialog = EditRatioDialog(session, block)
+            dialog._accept()
+            if dialog.result() != QDialog.Accepted:
+                refused.append(f"{label}: {dialog.error_label.text()}")
+        app.processEvents()
+        changed = [label for label, value in definitions().items()
+                   if value != before[label]]
+        sums = [value for value in before.values() if len(value[1] or ()) > 1]
+        ok = run("every untouched save is accepted", not refused,
+                 f"refused: {refused}")
+        ok &= run("every definition survives an untouched save",
+                  not changed, f"changed: {changed}")
+        ok &= run("the sweep covered a summed operand", bool(sums))
+    return ok
+
+
 def main() -> int:
     ok = check_wslg_combo_popup_workaround()
     print()
@@ -4386,6 +4425,8 @@ def main() -> int:
     ok &= check_tab_refresh_lifecycle()
     print()
     ok &= check_notes_panel_scoping_and_autosave()
+    print()
+    ok &= check_edit_ratio_dialog_keeps_operands()
     print()
     ok &= check_grid_refresh_work_avoidance()
     print()

@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QGridLayout, QLabel, QMenu, QSplitter, QVBoxLayout, QWidget)
 
 from fertz import chelation, errors, ions, reporting
+from fertz.ratio_blocks import AGGREGATIONS
 
 from .. import formatting
 from ..columns import ColumnSpec, columns_for, register_columns
@@ -323,9 +324,6 @@ def edta_summary(report, reason: str | None = None) -> tuple[str, str]:
     return text, "\n".join(tip)
 
 
-_AGGREGATIONS = ("low", "avg", "high")
-
-
 def conflict_summary(conflicts) -> tuple[str, str]:
     """Issue #182: the clipped-floor warning line of the Ratios tab and its
     tooltip. Empty text when no floor is clipped (the label is hidden)."""
@@ -402,17 +400,17 @@ class RatioDetailView(QWidget):
         corner = QLabel("num \\ den")
         corner.setStyleSheet("color: gray; font-size: 10px;")
         grid.addWidget(corner, 0, 0)
-        for col, den_agg in enumerate(_AGGREGATIONS, start=1):
+        for col, den_agg in enumerate(AGGREGATIONS, start=1):
             header = QLabel(_ABBR[den_agg])
             header.setAlignment(Qt.AlignCenter)
             grid.addWidget(header, 0, col)
 
         self._cells: dict[str, QLabel] = {}
-        for row_index, num_agg in enumerate(_AGGREGATIONS, start=1):
+        for row_index, num_agg in enumerate(AGGREGATIONS, start=1):
             header = QLabel(_ABBR[num_agg])
             header.setAlignment(Qt.AlignCenter)
             grid.addWidget(header, row_index, 0)
-            for col, den_agg in enumerate(_AGGREGATIONS, start=1):
+            for col, den_agg in enumerate(AGGREGATIONS, start=1):
                 cell = QLabel("--")
                 cell.setAlignment(Qt.AlignCenter)
                 cell.setMinimumSize(72, 30)

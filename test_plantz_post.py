@@ -1,8 +1,9 @@
 """
-Issue #211 (plantz #188 step 7): EXPORT posts the mixing sheet to plantz.
-A local HTTP server stands in for plantz (success, 401, a timeout); a closed
-port stands in for an unreachable plantz. Since #223 EXPORT writes no file;
-the unwired legacy writer is checked separately. #225: under WSL a key
+Issue #211 (plantz #188 step 7): EXPORT posts the mixing sheet's data to
+plantz. A local HTTP server stands in for plantz (success, 401, a timeout); a
+closed port stands in for an unreachable plantz. Since #223 EXPORT writes no
+file, and since #226 it sends no html: the payload carries the snapshot and
+the concentrate report (built in the post thread). #225: under WSL a key
 missing from the environment is read from the Windows user variable (the URL
 too; posting is off with no URL). No live
 solve: Session.load() evaluates the saved recipe only.
@@ -112,17 +113,29 @@ def test_target_defaults_and_env() -> None:
 def test_payload_carries_an_offset_and_the_sheet_inputs() -> None:
     moment = datetime(2026, 11, 20, 9, 30, tzinfo=timezone(timedelta(hours=-5)))
     payload = plantz_post.export_payload(
-        "LEAFY-100", "LEAFY-100-mixing", "<html></html>", {"gallons": 5.0, "pH": 5.8},
-        [{"name": "KNO3", "qty": 1.0, "unit": "g"}], None, {"avg": 1.0}, ["note"], moment)
+        "LEAFY-100", "LEAFY-100-mixing", {"gallons": 5.0, "pH": 5.8},
+        [{"name": "KNO3", "qty": 1.0, "unit": "g"}], None, {"avg": 1.0}, ["note"],
+        exported_at=moment)
     assert payload["exported_at"] == "2026-11-20T09:30:00-05:00"
+    assert "html" not in payload
     assert datetime.fromisoformat(
-        plantz_post.export_payload("r", "t", "h", {}, [], None, None, [])["exported_at"]).tzinfo
+        plantz_post.export_payload("r", "t", {}, [], None, None, [])["exported_at"]).tzinfo
     assert payload["snapshot"] == {"gallons": 5.0, "pH": 5.8, "rows": [{"name": "KNO3", "qty": 1.0, "unit": "g"}],
                                    "stages": [], "ec": {"avg": 1.0}, "notes": ["note"]}
+    block = {"schema": 1, "factors": []}
+    with_block = plantz_post.export_payload("r", "t", {}, [], None, None, [], block)
+    assert with_block["snapshot"]["concentrate"] == block
+
+
+def test_concentrate_block_reports_a_failure() -> None:
+    """A report that raises still lets the export go out, with the reason."""
+    block = plantz_post.concentrate_block(object(), object())
+    assert block["schema"] == 1 and "concentrate report failed" in block["unsupported_reason"]
+    json.dumps(block, allow_nan=False)
 
 
 def test_post_success_and_refusals() -> None:
-    payload = {"recipe": "r", "title": "t", "exported_at": "x", "html": "h", "snapshot": {}}
+    payload = {"recipe": "r", "title": "t", "exported_at": "x", "snapshot": {}}
     fake = FakePlantz()
     try:
         result = plantz_post.post_export(payload, fake.url + "/", KEY)
@@ -213,10 +226,15 @@ def test_export_posts_without_files() -> None:
             [post] = fake.posts
             body = post["body"]
             assert body["title"] == title and body["recipe"] == window._export_default_name()
-            assert "<html" in body["html"].lower() and title in body["html"]
+            assert "html" not in body
             expected = json.loads(json.dumps(render_snapshot_json(window.session)))
             assert {k: body["snapshot"][k] for k in expected} == expected
-            assert set(body["snapshot"]) - set(expected) == {"rows", "stages", "ec", "notes"}
+            assert set(body["snapshot"]) - set(expected) == {
+                "rows", "stages", "ec", "notes", "concentrate"}
+            block = body["snapshot"]["concentrate"]  # built in the post thread
+            assert block["schema"] == 1
+            assert block.get("unsupported_reason") or (
+                [f["factor"] for f in block["factors"]] == [1, 2, 3] and block["strengths"])
             assert body["snapshot"]["rows"] and body["snapshot"]["gallons"] is not None
             assert datetime.fromisoformat(body["exported_at"]).tzinfo is not None
 
@@ -279,28 +297,11 @@ def test_export_control_follows_the_url() -> None:
     assert not result.ok and result.message == plantz_post.NO_URL_MESSAGE
 
 
-def test_legacy_file_writer_still_writes() -> None:
-    """#223: the unwired pre-#223 writer stays working until it is removed."""
-    _app = QApplication.instance() or QApplication([])  # noqa: F841
-    window = MainWindow()
-    window.session.load(list(resolve_chain("data", "LEAFY-100-ACID")))
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            html_path = Path(tmp) / "legacy.html"
-            with mock.patch.object(QFileDialog, "getSaveFileName",
-                                   return_value=(str(html_path), "")):
-                window._export_mixing_files_legacy()
-            assert "<html" in html_path.read_text().lower()
-            assert json.loads(html_path.with_suffix(".json").read_text())["gallons"] is not None
-    finally:
-        window.close()
-
-
 if __name__ == "__main__":
     test_target_defaults_and_env()
     test_payload_carries_an_offset_and_the_sheet_inputs()
     test_post_success_and_refusals()
     test_export_posts_without_files()
     test_export_control_follows_the_url()
-    test_legacy_file_writer_still_writes()
+    test_concentrate_block_reports_a_failure()
     print("all plantz_post tests passed")

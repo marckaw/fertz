@@ -23,13 +23,13 @@ avoided (`store.save_json` backs up the file on every write).
 
 from __future__ import annotations
 
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import (
-    QCheckBox, QGroupBox, QHBoxLayout, QListWidget, QListWidgetItem,
-    QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+    QHBoxLayout, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
 
 from .. import flags
+from ..layer_picker import LayerPicker
 from ..layers import discover_layers
 from ..registry import panel
 from ..session import Session
@@ -69,13 +69,9 @@ class _NotesPanel(QWidget):
         self.scope_combo = ComboBox(self)
         layout.addWidget(self.scope_combo)
 
-        self.layer_box = QGroupBox("Layers", self)
-        layer_layout = QVBoxLayout(self.layer_box)
-        self.layer_list = QListWidget(self.layer_box)
-        layer_layout.addWidget(self.layer_list)
-        self.linked_check = QCheckBox("Keep selected layers linked", self.layer_box)
-        self.linked_check.setChecked(True)
-        layer_layout.addWidget(self.linked_check)
+        self.layer_box = LayerPicker(self)
+        self.layer_list = self.layer_box.layer_list
+        self.linked_check = self.layer_box.linked_check
         layout.addWidget(self.layer_box)
 
         self.text_edit = _AutosaveTextEdit(self._on_focus_out, self)
@@ -107,42 +103,8 @@ class _NotesPanel(QWidget):
     def _on_focus_out(self) -> None:
         self._flush()
 
-    def _add_layers(self, regular: list[str], solved: list[str]) -> None:
-        self.layer_list.clear()
-        active = list(dict.fromkeys(self._chain))
-        remaining_regular = [name for name in regular if name not in active]
-        remaining_solved = [name for name in solved if name not in active]
-        for heading, names in (("Active chain", active),
-                               ("Other layers", remaining_regular),
-                               ("Solved layers", remaining_solved)):
-            if not names:
-                continue
-            heading_item = QListWidgetItem(heading)
-            heading_item.setFlags(Qt.NoItemFlags)
-            self.layer_list.addItem(heading_item)
-            for name in names:
-                item = QListWidgetItem(name)
-                item.setData(Qt.UserRole, name)
-                item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
-                item.setCheckState(Qt.Unchecked)
-                self.layer_list.addItem(item)
-
-    def _layer_names(self) -> list[str]:
-        return [self.layer_list.item(i).data(Qt.UserRole)
-                for i in range(self.layer_list.count())
-                if self.layer_list.item(i).data(Qt.UserRole)
-                and self.layer_list.item(i).checkState() == Qt.Checked]
-
-    def _select_layers(self, names) -> None:
-        selected = set(names)
-        for i in range(self.layer_list.count()):
-            item = self.layer_list.item(i)
-            if item.data(Qt.UserRole):
-                item.setCheckState(Qt.Checked if item.data(Qt.UserRole) in selected
-                                   else Qt.Unchecked)
-
     def _layer_entry(self) -> dict | None:
-        wanted = set(self._layer_names())
+        wanted = set(self.layer_box.layer_names())
         for group in self._records.get("layers", []):
             if set(group.get("layers", ())) == wanted:
                 self.linked_check.setChecked(len(group.get("layers", ())) > 1)
@@ -156,7 +118,7 @@ class _NotesPanel(QWidget):
         if kind == "recipe":
             return (self._records.get("recipe"),
                     flags.FlagTarget.recipe_chain("+".join(self._chain)))
-        layers = self._layer_names()
+        layers = self.layer_box.layer_names()
         if not layers:
             return None, None
         return (self._layer_entry(), flags.FlagTarget.layer_group(
@@ -209,7 +171,7 @@ class _NotesPanel(QWidget):
             self.scope_combo.addItem("Layers", "layers")
             self.scope_combo.addItem("Everywhere", "everywhere")
             regular, solved = discover_layers(self._session.data_dir)
-            self._add_layers(regular, solved)
+            self.layer_box.set_layers(self._chain, regular, solved)
         finally:
             self._loading = False
 
@@ -223,7 +185,7 @@ class _NotesPanel(QWidget):
             self.scope_combo.setCurrentIndex(
                 found if found >= 0 else self.scope_combo.findData("everywhere"))
             if resolved is not None and resolved.target.kind == "layers":
-                self._select_layers(resolved.target.layers)
+                self.layer_box.select_layers(resolved.target.layers)
                 self.linked_check.setChecked(resolved.target.linked)
         finally:
             self._loading = False

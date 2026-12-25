@@ -77,6 +77,17 @@ ENVELOPE_TEMP_F_MIN = 50.0
 ENVELOPE_TEMP_F_MAX = 86.0
 DAVIES_A = 0.51
 
+# Standard atomic weights, g/mol: the one element-mass table for the package
+# and the scripts. Fixed here so a result does not drift with a periodic-table
+# package. model.ACID_STOCK_ATOMIC_WEIGHTS is frozen apart from it on purpose
+# (#75). Compound masses quoted as literals (NO3, HCO3) keep their rounding.
+ELEMENT_MASS = {
+    "H": 1.008, "B": 10.81, "C": 12.011, "N": 14.007, "O": 15.999,
+    "Na": 22.990, "Mg": 24.305, "P": 30.974, "S": 32.06, "Cl": 35.453,
+    "K": 39.098, "Ca": 40.078, "Mn": 54.938, "Fe": 55.845, "Co": 58.933,
+    "Cu": 63.546, "Zn": 65.38, "Mo": 95.95,
+}
+
 # Dissolved-ion species for a water analysis, keyed by the nutrient name the
 # analysis reports: (molar mass of the ion, charge). A water source states
 # ppm per nutrient, not per species, so each key names the form that nutrient
@@ -91,24 +102,24 @@ DAVIES_A = 0.51
 # order 1e-5 eq/L); and N, whose nitrate part is already counted through the
 # NO3 key. See issue #84.
 WATER_ION_SPECIES = {
-    "Ca": (40.078, 2),     # Ca2+
-    "Mg": (24.305, 2),     # Mg2+
-    "Na": (22.990, 1),     # Na+
-    "K": (39.098, 1),      # K+
-    "Cl": (35.453, -1),    # Cl-
-    "S": (32.06, -2),      # SO4^2-, from elemental S ppm
+    "Ca": (ELEMENT_MASS["Ca"], 2),     # Ca2+
+    "Mg": (ELEMENT_MASS["Mg"], 2),     # Mg2+
+    "Na": (ELEMENT_MASS["Na"], 1),     # Na+
+    "K": (ELEMENT_MASS["K"], 1),       # K+
+    "Cl": (ELEMENT_MASS["Cl"], -1),    # Cl-
+    "S": (ELEMENT_MASS["S"], -2),      # SO4^2-, from elemental S ppm
     "NO3": (62.004, -1),   # NO3-
     "HCO3": (61.02, -1),   # HCO3-, the same figure as model.HCO3_MOLAR_MASS
 }
 
-# Water analyses report NO3 as the nitrate *ion* (62.004 g/mol, WATER_ION_SPECIES),
-# while every product composition carries NO3 as nitrate-*nitrogen* (14.007
-# g/mol, summing into N). Water ingestion multiplies the water NO3 by this
+# Water analyses report NO3 as the nitrate *ion* (WATER_ION_SPECIES), while
+# every product composition carries NO3 as nitrate-*nitrogen* (the mass of N,
+# summing into N). Water ingestion multiplies the water NO3 by this
 # ratio so the shared NO3 total, the N-forms accounting (`Unalloc_N_W`) and
 # the ratio terms all sit on one basis (issue #187). The water records stay on
 # the lab-report ion basis, and water_ionic_contribution/water_charge_balance
 # keep reading them as ions.
-NITRATE_N_PER_NITRATE_ION = 14.007 / 62.004
+NITRATE_N_PER_NITRATE_ION = ELEMENT_MASS["N"] / WATER_ION_SPECIES["NO3"][0]
 
 CARBONATE_PKA1 = 6.35
 CARBONATE_PKA2 = 10.33
@@ -156,10 +167,10 @@ PHOSPHATE_KA2_WINDOW = (3.0e-08, 1.3e-07)
 # Final-mix totals that feed the pair balance: block argument -> (nutrient
 # key, molar mass the ppm is stated on). All S is taken as sulfate.
 PAIR_ION_NUTRIENTS = {
-    "calcium": ("Ca", 40.078),
-    "magnesium": ("Mg", 24.305),
-    "sulfate": ("S", 32.06),
-    "phosphate": ("P", 30.974),
+    "calcium": ("Ca", ELEMENT_MASS["Ca"]),
+    "magnesium": ("Mg", ELEMENT_MASS["Mg"]),
+    "sulfate": ("S", ELEMENT_MASS["S"]),
+    "phosphate": ("P", ELEMENT_MASS["P"]),
 }
 
 
@@ -861,27 +872,27 @@ def water_charge_balance(composition: dict) -> tuple[float, float]:
 # Omitted: B and Si (neutral acids near pH 6), urea and unspecified organic N
 # (neutral), and the K2O/P2O5 oxide mirrors of K and P. Issue #204.
 BLEND_ION_SPECIES = {
-    "Ca": (40.078, 2),
-    "Mg": (24.305, 2),
-    "Na": (22.990, 1),
-    "K": (39.098, 1),
-    "Cl": (35.453, -1),
-    "S": (32.06, -2),      # SO4^2-
-    "NO3": (14.007, -1),   # nitrate-N
-    "NH4": (14.007, 1),    # ammonium-N
+    "Ca": (ELEMENT_MASS["Ca"], 2),
+    "Mg": (ELEMENT_MASS["Mg"], 2),
+    "Na": (ELEMENT_MASS["Na"], 1),
+    "K": (ELEMENT_MASS["K"], 1),
+    "Cl": (ELEMENT_MASS["Cl"], -1),
+    "S": (ELEMENT_MASS["S"], -2),      # SO4^2-
+    "NO3": (ELEMENT_MASS["N"], -1),    # nitrate-N
+    "NH4": (ELEMENT_MASS["N"], 1),     # ammonium-N
 }
 # Micronutrients, counted since #209 (the user, 2026-11-16) as divalent ions:
 # the metals as M2+ (a DTPA chelate is 2- with the same z^2), molybdenum as
 # molybdate. Their counter-ions arrive through the unlisted-ion fill below.
 BLEND_TRACE_ION_SPECIES = {
-    "Fe": (55.845, 2),
-    "Mn": (54.938, 2),
-    "Zn": (65.38, 2),
-    "Cu": (63.546, 2),
-    "Co": (58.933, 2),
-    "Mo": (95.95, -2),     # MoO4^2-
+    "Fe": (ELEMENT_MASS["Fe"], 2),
+    "Mn": (ELEMENT_MASS["Mn"], 2),
+    "Zn": (ELEMENT_MASS["Zn"], 2),
+    "Cu": (ELEMENT_MASS["Cu"], 2),
+    "Co": (ELEMENT_MASS["Co"], 2),
+    "Mo": (ELEMENT_MASS["Mo"], -2),    # MoO4^2-
 }
-PHOSPHORUS_MOLAR_MASS = 30.974
+PHOSPHORUS_MOLAR_MASS = ELEMENT_MASS["P"]
 PHOSPHATE_SERIES_CHARGES = (0, -1, -2, -3)
 AMMONIUM_SERIES_CHARGES = (1, 0)
 # z^2 per equivalent of a blend's unlisted counter-ion (#209): the charge the
@@ -1791,7 +1802,84 @@ def block_conductance(block, scalar: bool, end_passes: int = 1) -> dict:
     return result
 
 
-class PHBlockBatch:
+def _salt_molarities(qty_mg, chem: dict, volume_l, zero):
+    """(mol, molarity, secondary-ion molarity) of one dosed salt, for both
+    pH blocks; `qty_mg` is a float or an array and `zero` matches it."""
+    mol = moles(qty_mg, chem.get("fraction") or 1.0, chem["molar_mass"])
+    molar_secondary = zero
+    secondary = chem.get("secondary")
+    if secondary and secondary.get("molar_mass"):
+        molar_secondary = molarity(
+            moles(qty_mg, secondary.get("fraction") or 1.0,
+                  secondary["molar_mass"]),
+            volume_l,
+        )
+    return mol, molarity(mol, volume_l), molar_secondary
+
+
+def _is_equilibrium_chem(chem: dict) -> bool:
+    """True when a salt's proton effect is solved at the final strength."""
+    return (chem.get("proton_series") is not None
+            or bool(chem.get("proton_components")))
+
+
+def _water_carbon_states(hco3_ppm: dict[str, float], carbonate: dict | None,
+                         source_strength: dict[str, float]) -> dict[str, dict]:
+    """One source water's carbonate state on the low/avg/high endpoints."""
+    record = carbonate or {}
+    initial_pH = (record.get("initial_pH") or {}).get("value")
+    measured = record.get("alkalinity_mg_l_as_caco3")
+    inferred = record.get("inferred_alkalinity_mg_l_as_caco3")
+    central_only = bool(record.get("central_only", False))
+    states = {}
+    for key in ("low", "avg", "high"):
+        ppm = float(hco3_ppm[key])
+        if initial_pH is None:
+            dic_molar = ppm / 1000.0 / WATER_ION_SPECIES["HCO3"][0]
+            state = {
+                "dic_mol_l": dic_molar,
+                "alkalinity_eq_l": dic_molar,
+                "hco3_mg_l": ppm,
+                "basis": "legacy_bicarbonate_reference",
+            }
+        else:
+            # Issue #171: a single central alkalinity has only one basis to
+            # resolve equilibrium fractions from -- the low/high bands' own
+            # ionic strength must not perturb it, or a fixed alkalinity turns
+            # into a non-monotonic residual.
+            strength_key = "avg" if central_only else key
+            state = carbonate_state(
+                hco3_mg_l=ppm, pH=float(initial_pH),
+                strength=float(source_strength[strength_key]),
+                alkalinity_mg_l_as_caco3=(
+                    measured if central_only or key == "avg" else None),
+                inferred_alkalinity_mg_l_as_caco3=(
+                    inferred if central_only or key == "avg" else None))
+        states[key] = state
+    return states
+
+
+class _SharedPHBlock:
+    """What PHBlock and PHBlockBatch read the same way off their totals."""
+
+    @property
+    def ionic_strength_as_added(self):
+        """Ionic strength of every ion in its as-added state (#207)."""
+        return ionic_strength(self.ionic_total)
+
+    @property
+    def inventory_complete(self) -> bool:
+        """True while every ionic term arrived with named species."""
+        return not self._untracked and None not in self.inventory
+
+    @property
+    def inventory_ionic_total(self):
+        """Sum of c * z^2 over :attr:`inventory`; equals ``ionic_total``
+        while :attr:`inventory_complete` (the #169 regression gate)."""
+        return ions.charge_squared_sum(self.inventory)
+
+
+class PHBlockBatch(_SharedPHBlock):
     """
     Batched sibling of PHBlock -- accumulates proton demand and ionic
     strength across a whole population at once, one row per individual.
@@ -1845,27 +1933,17 @@ class PHBlockBatch:
         but ignored -- per-source proton attribution (issue #101) is
         scalar-path-only, the same scope as ``Result.contributions``."""
         form = chem.get("proton_form")
-        molar_mass = chem.get("molar_mass")
-        if not molar_mass:
+        if not chem.get("molar_mass"):
             return
         qty_mg = np.asarray(qty_mg, dtype=float)
-        mol = moles(qty_mg, chem.get("fraction") or 1.0, molar_mass)
-        molar = molarity(mol, self.volume_l)
-        if chem.get("proton_series") is not None or chem.get("proton_components"):
+        mol, molar, molar_secondary = _salt_molarities(
+            qty_mg, chem, self.volume_l, np.zeros_like(qty_mg))
+        if _is_equilibrium_chem(chem):
             self._equilibrium_rows.append((mol, chem))
         elif form and form != "other":
             self._fixed_proton_total = (
                 self._fixed_proton_total
                 + proton_contribution_batch(form, mol, chem, self.pH, 0.0))
-
-        molar_secondary = np.zeros_like(qty_mg)
-        secondary = chem.get("secondary")
-        if secondary and secondary.get("molar_mass"):
-            molar_secondary = molarity(
-                moles(qty_mg, secondary.get("fraction") or 1.0,
-                      secondary["molar_mass"]),
-                self.volume_l,
-            )
 
         self.ionic_total = self.ionic_total + ionic_contribution_batch(
             molar, chem, molar_secondary)
@@ -1970,39 +2048,18 @@ class PHBlockBatch:
                          include_in_buffer: bool = True) -> None:
         """Add one source water's DIC/alkalinity on all three endpoints."""
         delivered_litres = np.asarray(delivered_litres, dtype=float)
-        initial_pH = ((carbonate or {}).get("initial_pH") or {}).get("value")
-        measured = (carbonate or {}).get("alkalinity_mg_l_as_caco3")
-        inferred = (carbonate or {}).get("inferred_alkalinity_mg_l_as_caco3")
-        central_only = bool((carbonate or {}).get("central_only", False))
-        for key in ("low", "avg", "high"):
-            ppm = float(hco3_ppm[key])
-            if initial_pH is None:
-                dic_molar = ppm / 1000.0 / WATER_ION_SPECIES["HCO3"][0]
-                alkalinity = dic_molar
-            else:
-                # Issue #171: a single central alkalinity has only one basis
-                # to resolve equilibrium fractions from -- the low/high
-                # bands' own ionic strength must not perturb it, or a fixed
-                # alkalinity turns into a non-monotonic residual.
-                strength_key = "avg" if central_only else key
-                state = carbonate_state(
-                    hco3_mg_l=ppm, pH=float(initial_pH),
-                    strength=float(source_strength[strength_key]),
-                    alkalinity_mg_l_as_caco3=(
-                        measured if central_only or key == "avg" else None),
-                    inferred_alkalinity_mg_l_as_caco3=(
-                        inferred if central_only or key == "avg" else None))
-                dic_molar = state["dic_mol_l"]
-                alkalinity = state["alkalinity_eq_l"]
+        states = _water_carbon_states(hco3_ppm, carbonate, source_strength)
+        for key, state in states.items():
+            carbon = state["dic_mol_l"] * delivered_litres
             if include_in_acid:
-                self._carbonate_dic[key] = (
-                    self._carbonate_dic[key] + dic_molar * delivered_litres)
+                self._carbonate_dic[key] = self._carbonate_dic[key] + carbon
             if include_in_buffer:
                 self._buffer_carbon_dic[key] = (
-                    self._buffer_carbon_dic[key] + dic_molar * delivered_litres)
+                    self._buffer_carbon_dic[key] + carbon)
             if key == "avg" and include_in_acid:
                 self._carbonate_initial_alk = (
-                    self._carbonate_initial_alk + alkalinity * delivered_litres)
+                    self._carbonate_initial_alk
+                    + state["alkalinity_eq_l"] * delivered_litres)
 
     def _carbonate_target(self):
         alpha0, alpha1, alpha2 = carbonate_fractions(
@@ -2043,22 +2100,6 @@ class PHBlockBatch:
     def ionic_strength(self):
         """Batched :attr:`PHBlock.ionic_strength` (final state, #207)."""
         return self._final_state().strength
-
-    @property
-    def ionic_strength_as_added(self):
-        """Ionic strength of every ion in its as-added state (#207)."""
-        return ionic_strength(self.ionic_total)
-
-    @property
-    def inventory_complete(self) -> bool:
-        """True while every ionic term arrived with named species."""
-        return not self._untracked and None not in self.inventory
-
-    @property
-    def inventory_ionic_total(self):
-        """Sum of c * z^2 over :attr:`inventory`; equals ``ionic_total``
-        while :attr:`inventory_complete` (the #169 regression gate)."""
-        return ions.charge_squared_sum(self.inventory)
 
     @property
     def gamma(self):
@@ -2184,7 +2225,7 @@ class ProtonBand:
                 for key in self.runs}
 
 
-class PHBlock:
+class PHBlock(_SharedPHBlock):
     """Accumulates proton demand and ionic strength across a batch."""
 
     def __init__(self, volume_l: float, pH: float,
@@ -2221,27 +2262,17 @@ class PHBlock:
         self._calls.append(("add", {"qty_mg": qty_mg, "chem": chem,
                                     "label": label}))
         form = chem.get("proton_form")
-        molar_mass = chem.get("molar_mass")
-        if not molar_mass or not qty_mg:
+        if not chem.get("molar_mass") or not qty_mg:
             return
-        mol = moles(qty_mg, chem.get("fraction") or 1.0, molar_mass)
-        molar = molarity(mol, self.volume_l)
-        if chem.get("proton_series") is not None or chem.get("proton_components"):
+        mol, molar, molar_secondary = _salt_molarities(
+            qty_mg, chem, self.volume_l, 0.0)
+        if _is_equilibrium_chem(chem):
             self._equilibrium_rows.append((mol, chem, label))
         elif form and form != "other":
             contribution = proton_contribution(form, mol, chem, self.pH, 0.0)
             key = label if label is not None else ""
             self._fixed_sources[key] = (
                 self._fixed_sources.get(key, 0.0) + contribution)
-
-        molar_secondary = 0.0
-        secondary = chem.get("secondary")
-        if secondary and secondary.get("molar_mass"):
-            molar_secondary = molarity(
-                moles(qty_mg, secondary.get("fraction") or 1.0,
-                      secondary["molar_mass"]),
-                self.volume_l,
-            )
 
         self.ionic_total += ionic_contribution(molar, chem, molar_secondary)
         ions.merge_into(self.inventory,
@@ -2422,32 +2453,8 @@ class PHBlock:
         initial_pH = initial_pH_record.get("value")
         measured = (carbonate or {}).get("alkalinity_mg_l_as_caco3")
         inferred = (carbonate or {}).get("inferred_alkalinity_mg_l_as_caco3")
-        central_only = bool((carbonate or {}).get("central_only", False))
-        endpoint_states = {}
-        for key in ("low", "avg", "high"):
-            ppm = float(hco3_ppm[key])
-            if initial_pH is None:
-                dic_molar = ppm / 1000.0 / WATER_ION_SPECIES["HCO3"][0]
-                state = {
-                    "dic_mol_l": dic_molar,
-                    "alkalinity_eq_l": dic_molar,
-                    "hco3_mg_l": ppm,
-                    "basis": "legacy_bicarbonate_reference",
-                }
-            else:
-                # Issue #171: a single central alkalinity has only one basis
-                # to resolve equilibrium fractions from -- the low/high
-                # bands' own ionic strength must not perturb it, or a fixed
-                # alkalinity turns into a non-monotonic residual.
-                strength_key = "avg" if central_only else key
-                state = carbonate_state(
-                    hco3_mg_l=ppm, pH=float(initial_pH),
-                    strength=float(source_strength[strength_key]),
-                    alkalinity_mg_l_as_caco3=(
-                        measured if central_only or key == "avg" else None),
-                    inferred_alkalinity_mg_l_as_caco3=(
-                        inferred if central_only or key == "avg" else None))
-            endpoint_states[key] = state
+        endpoint_states = _water_carbon_states(
+            hco3_ppm, carbonate, source_strength)
         if central != "avg":
             endpoint_states = dict.fromkeys(endpoint_states,
                                             endpoint_states[central])
@@ -2636,22 +2643,6 @@ class PHBlock:
         return self._final_state().strength
 
     @property
-    def ionic_strength_as_added(self) -> float:
-        """Ionic strength of every ion in its as-added state (#207)."""
-        return ionic_strength(self.ionic_total)
-
-    @property
-    def inventory_complete(self) -> bool:
-        """True while every ionic term arrived with named species."""
-        return not self._untracked and None not in self.inventory
-
-    @property
-    def inventory_ionic_total(self) -> float:
-        """Sum of c * z^2 over :attr:`inventory`; equals ``ionic_total``
-        while :attr:`inventory_complete` (the #169 regression gate)."""
-        return ions.charge_squared_sum(self.inventory)
-
-    @property
     def gamma(self) -> float:
         return activity_coefficient(self.ionic_strength)
 
@@ -2742,13 +2733,14 @@ class PHBlock:
         strength, the carbonate state and the CO2 exchange are recomputed;
         nothing is scaled after the fact.
 
-        ``scale_labels`` ({label: factor}) multiplies the ``add_ionic`` and
-        ``add_pair_ions`` terms recorded under that label (an acid product's
-        own ions), so a benchmark can ask for the same mix at another acid
-        dose (#169, stage D: the fresh-mix PHREEQC comparison). The acid's
-        ions reach the block only through those two calls (its proton demand
-        is the block's own), so nothing else needs scaling; do not use it
-        for a product that also enters through ``add``."""
+        ``scale_labels`` ({label: factor}) multiplies every amount recorded
+        under that label: the ``add_ionic`` and ``add_pair_ions`` terms, and
+        the ``add``, ``add_carbonate_salt`` and ``add_blend_titration``
+        quantities. A benchmark can ask for the same mix at another acid dose
+        (#169, stage D: the fresh-mix PHREEQC comparison); the concentrate
+        report (#226) asks for every product at another strength with the
+        waters unchanged. A water's row (``add_water_carbon``) is never
+        scaled: leave its label out."""
         exchange = self.co2_exchange_fraction
         by_label: dict[str | None, list[tuple[BandDimension, str]]] = {}
         for dimension, end in settings:
@@ -2769,6 +2761,21 @@ class PHBlock:
                 kwargs = _scaled_call(method, kwargs, factor)
             getattr(block, method)(**kwargs)
         return block
+
+    def replay_calls(self, calls: Sequence[tuple[str, dict]]) -> "PHBlock":
+        """A fresh block (same volume, pH and CO2 exchange) built from
+        ``calls`` instead of this block's own, so a caller can re-split a
+        recorded call (#226: the pair ions by source) and still use
+        :meth:`rerun` on the result."""
+        block = PHBlock(self.volume_l, self.pH,
+                        co2_exchange_fraction=self.co2_exchange_fraction)
+        for method, kwargs in calls:
+            getattr(block, method)(**kwargs)
+        return block
+
+    def recorded_calls(self) -> list[tuple[str, dict]]:
+        """The recorded add_* calls, in order (references, not copies)."""
+        return list(self._calls)
 
     def band_run(self) -> BandRun:
         return BandRun(self.proton_total, self.ionic_strength, self.ion_pairs)
@@ -2844,6 +2851,10 @@ def _scaled_call(method: str, kwargs: dict, factor: float) -> dict:
     elif method == "add_pair_ions":
         for key in ("calcium", "magnesium", "sulfate", "phosphate"):
             kwargs[key] = kwargs[key] * factor
+    elif method in ("add", "add_carbonate_salt"):
+        kwargs["qty_mg"] = kwargs["qty_mg"] * factor
+    elif method == "add_blend_titration":
+        kwargs["dose"] = kwargs["dose"] * factor
     return kwargs
 
 

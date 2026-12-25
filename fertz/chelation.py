@@ -36,10 +36,9 @@ COUNTED_METALS = ("Fe", "Mn", "Zn", "Cu", "Co")
 COMPETITORS = ("Ca", "Mg")
 BANDS = ("low", "avg", "high")
 
-# g/mol. Fixed here, like model.ACID_STOCK_ATOMIC_WEIGHTS, so a result does
-# not drift with a periodic-table package.
-ATOMIC_MASS = {"Fe": 55.845, "Mn": 54.938, "Zn": 65.38, "Cu": 63.546,
-               "Co": 58.933, "Ca": 40.078, "Mg": 24.305}
+# g/mol of the metals this module handles.
+ATOMIC_MASS = {metal: chemistry.ELEMENT_MASS[metal]
+               for metal in ("Fe", "Mn", "Zn", "Cu", "Co", "Ca", "Mg")}
 
 # Settings (data/defaults.json): name -> (lower bound, upper bound).
 SETTING_BOUNDS = {

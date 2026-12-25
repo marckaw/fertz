@@ -30,6 +30,7 @@ from fertz.model import (
     derive_acid_stock,
 )
 
+from .formatting import clamp_heat
 from .session import Session
 from .snapshot import Snapshot
 
@@ -548,7 +549,7 @@ class NutrientRow(_Row):
         under = (1.0 - self.percent_of_floor) if self.floor else 0.0
         percent = self.percent_of_ceiling
         over = (percent - 1.0) if percent is not None else 0.0
-        return min(max(under, over, 0.0), 1.0)
+        return clamp_heat(max(under, over))
 
     @property
     def floor_form(self) -> str:

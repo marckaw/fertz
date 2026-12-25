@@ -1,7 +1,8 @@
 """
-Issue #211 (plantz #188 step 7): EXPORT sends the mixing sheet to the
+Issue #211 (plantz #188 step 7): EXPORT sends the mixing sheet's data to the
 plantz app's Fertilizer tab. Since #223 (the user, 2026-11-26) EXPORT writes no
-.html or .json file; plantz holds both the sheet and the snapshot.
+.html or .json file, and since #226 it sends no html either: plantz renders
+the sheet from the snapshot (rows, stages, ec, notes, concentrate).
 
 No Qt here: app.py's EXPORT handler runs `post_export` in a worker thread
 and shows the `PostResult` (status line on success, a message box on
@@ -20,6 +21,10 @@ Posting is off by default. Target and key come from the environment:
 
 Strict JSON (allow_nan=False): plantz stores the snapshot under SQLite's
 json_valid, which refuses NaN and Infinity.
+
+The request is `POST <base URL>/api/fertz/exports` with the header
+`Authorization: Bearer <key>` and a JSON body {"recipe", "title",
+"exported_at", "snapshot"} (`export_payload`).
 
 plantz answers 201 {"id", "url"} with `url` a path, joined here to the base
 URL; 401 (key), 413 (over 2 MB) and 422 (a bad field) carry {"error"}.
@@ -99,23 +104,42 @@ def plantz_target(env: Mapping[str, str] | None = None,
     return (setting(URL_ENV) or DEFAULT_URL).rstrip("/"), setting(KEY_ENV)
 
 
-def export_payload(recipe: str, title: str, html_text: str,
-                   snapshot: dict[str, Any], rows: list[dict[str, Any]],
+def concentrate_block(formulation, result) -> dict[str, Any]:
+    """Issue #226: the report plantz's sheet reads as `snapshot["concentrate"]`
+    (fertz/concentrate.py). Slow (seconds: it reruns the pH block per factor
+    and target), so call it off the GUI thread. A failure is reported in the
+    block, not raised: the export still goes out and the sheet says why it has
+    no concentrate table."""
+    from fertz import concentrate
+    try:
+        factors, targets = concentrate.settings(formulation)
+        return concentrate.concentrate_report(
+            formulation, result, factors, targets)
+    except Exception as exc:  # noqa: BLE001 -- see the docstring
+        return {"schema": concentrate.SCHEMA,
+                "unsupported_reason": f"concentrate report failed: {exc}"}
+
+
+def export_payload(recipe: str, title: str, snapshot: dict[str, Any],
+                   rows: list[dict[str, Any]],
                    stages: list[dict[str, Any]] | None,
                    ec: dict[str, float] | None, notes: list[str],
+                   concentrate: dict[str, Any] | None = None,
                    exported_at: datetime | None = None) -> dict[str, Any]:
-    """The body plantz stores: the rendered sheet, and the .json snapshot
-    plus what the sheet was rendered from (rows, stages, ec, notes).
-    `exported_at` carries this machine's UTC offset (plantz refuses a
-    timestamp without one)."""
+    """The body plantz stores: the .json snapshot plus what the sheet is
+    rendered from (rows, stages, ec, notes, and the #226 concentrate block).
+    No html: plantz renders the sheet (#226). `exported_at` carries this
+    machine's UTC offset (plantz refuses a timestamp without one)."""
     moment = (exported_at or datetime.now()).astimezone()
+    body = {**snapshot, "rows": rows, "stages": list(stages or []),
+            "ec": ec, "notes": list(notes)}
+    if concentrate is not None:
+        body["concentrate"] = concentrate
     return {
         "recipe": recipe,
         "title": title,
         "exported_at": moment.isoformat(timespec="seconds"),
-        "html": html_text,
-        "snapshot": {**snapshot, "rows": rows, "stages": list(stages or []),
-                     "ec": ec, "notes": list(notes)},
+        "snapshot": body,
     }
 
 
@@ -132,7 +156,7 @@ def post_export(payload: dict[str, Any], base_url: str, key: str,
                 opener: Callable[..., Any] | None = None,
                 ) -> PostResult:
     """POST `payload` to plantz. Never raises for a network or HTTP
-    problem: the caller shows `message` (the files are already saved).
+    problem: the caller shows `message`; nothing is saved locally.
     `timeout` defaults to TIMEOUT_S, read per call."""
     timeout = TIMEOUT_S if timeout is None else timeout
     opener = opener or urllib.request.urlopen

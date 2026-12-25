@@ -34,7 +34,9 @@ from ..session import Session
 from ..tab_refresh import bind_tab_refresh
 from ..tablemodel import SpecTableModel
 from ..views import install_flag_context_menu, make_grid
-from .nutrients import nutrient_fmt
+from .nutrients import (
+    _over_heat, _target_dirty, _target_editable, _target_set, nutrient_fmt,
+)
 
 PANEL = "toxic"
 
@@ -54,25 +56,7 @@ def _cap_heat(row: NutrientRow) -> float:
     toxic_weight, the same way nutrients._ceiling_heat gates on the band
     weight -- a dormant check (weight 0, every nutrient today, issue #3)
     never highlights, which is the honest current state."""
-    percent = row.percent_of_toxic
-    if not row.toxic_weight or percent is None:
-        return 0.0
-    return min(max(percent - 1.0, 0.0), 1.0)
-
-
-def _target_set(key: str):
-    return lambda row, value: row.session.push_edit(row.target_name(key), value)
-
-
-def _target_editable(key: str):
-    """Only a target with a backing parameter name is editable -- a row for
-    which the nutrient's target is inapplicable has none, and an edit would
-    otherwise be pushed under the key None."""
-    return lambda row: bool(row.target_name(key))
-
-
-def _target_dirty(key: str):
-    return lambda row: bool(row.target_name(key) and row.session.is_edited(row.target_name(key)))
+    return _over_heat(row.toxic_weight, row.percent_of_toxic)
 
 
 register_columns(PANEL, [

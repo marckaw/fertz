@@ -47,6 +47,8 @@ field family instead of two.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from PySide6.QtCore import QSignalBlocker, Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox, QHBoxLayout, QMenu, QPushButton, QVBoxLayout, QWidget,
@@ -541,27 +543,20 @@ register_columns(PANEL, [
 ])
 
 
-def build_rows(session: Session, expanded: set[str] | None = None) -> list:
-    """Products in display order, with a heading row opening each band."""
-    if session.snapshot is None:
-        return []
-
+def _product_rows(session: Session, products, panel: str,
+                  expanded: set[str] | None,
+                  section_row: Callable[[str], SectionRow]) -> list:
+    """`products`, already in display order, as grid rows: a heading row
+    opening each band, then each product and, when it is expanded, its two
+    composition-range rows."""
     if expanded is None:
         expanded = set()
     rows: list = []
     current = None
-    for product in _products_in_display_order(
-            session.snapshot.formulation.products):
+    for product in products:
         section = _section_for(product)
         if section != current:
-            # Put every section's composition unit immediately above the
-            # nutrient values. Water is stored as raw ppm; all other kinds
-            # store composition as a mass fraction.
-            composition_label = ("ppm" if section in {
-                "Base water", "Supplementary water",
-            } else "%")
-            group_labels = {"Composition": composition_label}
-            rows.append(SectionRow(section, group_labels))
+            rows.append(section_row(section))
             current = section
         expandable = has_composition_range(product)
         is_expanded = expandable and product.name in expanded
@@ -571,9 +566,27 @@ def build_rows(session: Session, expanded: set[str] | None = None) -> list:
         if is_expanded:
             rows.extend(CompositionRangeRow(
                 session=session, product=product, endpoint=endpoint,
-                panel=PANEL)
+                panel=panel)
                 for endpoint in ("low", "high"))
     return rows
+
+
+def _composition_section_row(section: str) -> SectionRow:
+    # Put every section's composition unit immediately above the nutrient
+    # values. Water is stored as raw ppm; all other kinds store composition
+    # as a mass fraction.
+    unit = "ppm" if section in {"Base water", "Supplementary water"} else "%"
+    return SectionRow(section, {"Composition": unit})
+
+
+def build_rows(session: Session, expanded: set[str] | None = None) -> list:
+    """Products in display order, with a heading row opening each band."""
+    if session.snapshot is None:
+        return []
+    return _product_rows(
+        session,
+        _products_in_display_order(session.snapshot.formulation.products),
+        PANEL, expanded, _composition_section_row)
 
 
 def _flag_scope(row, spec: ColumnSpec) -> tuple:
@@ -659,7 +672,7 @@ def build(session: Session) -> QWidget:
     save_button.setEnabled(False)
     save_button.setToolTip(
         "Write pending purity/push/bounce/minimize edits to "
-        "data/products/<slug>.json.")
+        "products/<slug>.json in the data folder.")
     toolbar.addWidget(save_button)
     toolbar.addStretch(1)
     supplementary_water_acid_check = QCheckBox(

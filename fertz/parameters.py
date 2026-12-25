@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import json
 import math
+import operator
 from pathlib import Path
 
 import numpy as np
@@ -217,7 +218,15 @@ class ParameterSet:
         minimum chain is shallow (iron feeds manganese feeds copper and
         zinc) and settles in a few rounds.
         """
-        aggregates = aggregates or {}
+        resolved = self._derive(totals, base, expressions.evaluate,
+                                operator.eq)
+        self.resolve_weight_rules(resolved, totals, aggregates)
+        return resolved
+
+    def _derive(self, totals: dict, base: dict | None, evaluate,
+                unchanged) -> dict:
+        """The derivation passes resolve() and resolve_batch() share, down to
+        the fixed point `unchanged(resolved, before)` reports."""
         # `base` carries values computed live rather than stored as data.
         # Derived parameters reference them freely (HCO3_Max is
         # 40/HCO3_Capacity, and HCO3_Capacity is one of these live values),
@@ -228,14 +237,11 @@ class ParameterSet:
         for _ in range(len(self._expressions) + 1):
             before = dict(resolved)
             for name, expression in self._expressions.items():
-                resolved[name] = expressions.evaluate(
-                    expression, resolved, totals
-                )
-            if resolved == before:
+                resolved[name] = evaluate(expression, resolved, totals)
+            if unchanged(resolved, before):
                 break
 
         self.validate_trace_floor(resolved.get("TRACE_FLOOR", NOMINAL_FLOOR))
-        self.resolve_weight_rules(resolved, totals, aggregates)
         return resolved
 
     def resolve_weight_rules(self, resolved: dict, totals: dict,
@@ -272,20 +278,8 @@ class ParameterSet:
         `_dict_equal_batch`, an elementwise-array-aware version of the same
         "did anything actually change this pass" check.
         """
-        aggregates = aggregates or {}
-        resolved = dict(base or {})
-        resolved.update(self._values)
-
-        for _ in range(len(self._expressions) + 1):
-            before = dict(resolved)
-            for name, expression in self._expressions.items():
-                resolved[name] = expressions.evaluate_batch(
-                    expression, resolved, totals
-                )
-            if _dict_equal_batch(resolved, before):
-                break
-
-        self.validate_trace_floor(resolved.get("TRACE_FLOOR", NOMINAL_FLOOR))
+        resolved = self._derive(totals, base, expressions.evaluate_batch,
+                                _dict_equal_batch)
         self.resolve_weight_rules_batch(resolved, totals, aggregates)
         return resolved
 

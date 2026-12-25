@@ -65,7 +65,7 @@ class SaveLayerDialog(QDialog):
         if not self._existing_names:
             self.name_combo.setCurrentText("")
         name_layout.addWidget(self.name_combo)
-        name_hint = QLabel("data/overrides/<name>.json -- pick an existing "
+        name_hint = QLabel("overrides/<name>.json in the data folder -- pick an existing "
                             "one to update it, or type a new name.")
         name_hint.setWordWrap(True)
         name_layout.addWidget(name_hint)

@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 from fertz import impurities
 
 from ..columns import ColumnSpec, columns_for, register_columns
+from ..formatting import clamp_heat
 from ..registry import panel
 from ..rows import NutrientRow, TraceRow
 from ..session import Session
@@ -82,15 +83,20 @@ def _floor_heat(row: NutrientRow) -> float:
     """Warm as the soft-water end drops below its floor."""
     if not row.weight or not row.floor:
         return 0.0
-    return min(max(1.0 - row.percent_of_floor, 0.0), 1.0)
+    return clamp_heat(1.0 - row.percent_of_floor)
+
+
+def _over_heat(weight: float | None, percent: float | None) -> float:
+    """Heat for a value over its limit, `percent` being value / limit. A
+    zero weight (limit not scored) or no limit never highlights."""
+    if not weight or percent is None:
+        return 0.0
+    return clamp_heat(percent - 1.0)
 
 
 def _ceiling_heat(row: NutrientRow) -> float:
     """Warm as the hard-water end climbs past its ceiling."""
-    percent = row.percent_of_ceiling
-    if not row.weight or percent is None:
-        return 0.0
-    return min(max(percent - 1.0, 0.0), 1.0)
+    return _over_heat(row.weight, row.percent_of_ceiling)
 
 
 def _target_set(key: str):

@@ -65,6 +65,11 @@ def tone_brush(tone: str) -> QBrush | None:
     return QBrush(colour) if colour is not None else None
 
 
+def clamp_heat(fraction: float) -> float:
+    """A heat value held to the 0..1 ramp `heat_brush` draws."""
+    return min(max(fraction, 0.0), 1.0)
+
+
 def heat_brush(fraction: float) -> QBrush:
     """
     Blend HEAT_COLD -> HEAT_HOT across 0..1, mirroring the sheet's colour
@@ -72,7 +77,7 @@ def heat_brush(fraction: float) -> QBrush:
     than rejected: a heat callable is a display hint, and a panel that
     momentarily reports 1.4 should look maximally hot, not raise.
     """
-    fraction = min(max(fraction, 0.0), 1.0)
+    fraction = clamp_heat(fraction)
     return QBrush(QColor(
         round(HEAT_COLD.red() + (HEAT_HOT.red() - HEAT_COLD.red()) * fraction),
         round(HEAT_COLD.green() + (HEAT_HOT.green() - HEAT_COLD.green()) * fraction),

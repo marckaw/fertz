@@ -24,7 +24,6 @@ Console tab is where you actually run something.
 from __future__ import annotations
 
 import copy
-import json
 import os
 import sys
 import threading
@@ -33,7 +32,7 @@ from pathlib import Path
 from PySide6.QtCore import QEvent, QMargins, QObject, QRect, Qt, QTimer, Signal
 from PySide6.QtGui import QIcon, QKeySequence
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QDialog, QFileDialog,
+    QApplication, QCheckBox, QDialog,
     QFormLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
     QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QProgressBar,
     QPushButton, QSplitter, QSpinBox, QTabWidget, QVBoxLayout, QWidget,
@@ -48,8 +47,8 @@ from fertz.recipes import (
 from . import panels  # noqa: F401 -- import for its registration side effect
 from .layers import discover_layers
 from . import plantz_post
-from .mixing_sheet import (mixing_sort_key, render_mixing_html,
-                           render_snapshot_json, result_notes)
+from .mixing_sheet import (mixing_sort_key, render_snapshot_json,
+                           result_notes)
 from .progress_chart import ProgressChartWidget
 from .registry import ordered_panels
 from .save_layer_dialog import SaveLayerDialog
@@ -496,6 +495,18 @@ class MainWindow(QMainWindow):
             return self.batch_worker
         return None
 
+    def _end_solve_controls(self) -> None:
+        """A worker has ended: unlock the recipe controls and put the
+        Console buttons back to idle."""
+        self._set_solve_locked(False)
+        self.evaluate_button.setEnabled(True)
+        self.solve_button.setEnabled(True)
+        self.stop_button.setEnabled(False)
+        self.pause_button.setEnabled(False)
+        self.pause_button.setText("Pause")
+        self.next_step_button.setEnabled(False)
+        self.next_phase_button.setEnabled(False)
+
     def _set_solve_locked(self, locked: bool) -> None:
         """Disable everything that would swap or persist the session's
         recipe underneath a running worker: Load, the Advanced layer rail,
@@ -503,8 +514,8 @@ class MainWindow(QMainWindow):
         onto whatever chain is loaded when it ends, so a Load mid-solve
         would graft one recipe's answer onto another; and the display
         snapshot streams mid-solve values that must never be saved.
-        Unlocked only when a worker actually ends (_finished, _failed,
-        _batch_all_finished) -- Stop just asks the worker to wind down."""
+        Unlocked only when a worker actually ends (_end_solve_controls) --
+        Stop just asks the worker to wind down."""
         self._solve_locked = locked
         self.load_recipe_button.setEnabled(not locked)
         self.recipe_combo.setEnabled(not locked)
@@ -567,8 +578,7 @@ class MainWindow(QMainWindow):
         Silicon, then acid, then trace, then liquid, then solid with
         Ca-bearing last, base water first and supplementary/extra water
         last; dose-descending within each category) -- see
-        mixing_sheet.render_mixing_html's docstring for the shape this
-        feeds. Product and common names remain separate: the canonical name
+        plantz_post.export_payload for where this goes. Product and common names remain separate: the canonical name
         is always present and a missing common name stays blank."""
         result = self.session.snapshot.result
         formulation = self.session.formulation
@@ -584,6 +594,8 @@ class MainWindow(QMainWindow):
                 "qty": dose,
                 "unit": product.unit or "",
             }
+            if product.is_base_water:
+                row["water"] = True  # #226: a concentrate keeps its water row
             band = result.acid_dose_band.get(product.name)
             if band:
                 row["band"] = {key: band[key] for key in (
@@ -663,15 +675,13 @@ class MainWindow(QMainWindow):
                 export.setToolTip(export.property("enabled_tooltip") or "")
 
     def _export_mixing_sheet(self) -> None:
-        """EXPORT: sends the mixing sheet (checkbox + Qty per active
-        ingredient, one multiplier) and the full parameter/result snapshot
-        for the currently displayed formulation to plantz's Fertilizer tab
-        (issue #211, plantz_post.py). See mixing_sheet.py's module docstring
-        for why the sheet has this shape.
+        """EXPORT: sends the mixing sheet's rows (one per active
+        ingredient), the full parameter/result snapshot and the concentrate
+        report for the currently displayed formulation to plantz's Fertilizer
+        tab (issue #211, #226, plantz_post.py); plantz renders the sheet.
 
-        Issue #223 (the user, 2026-11-26): EXPORT no longer writes an .html or
-        .json file; plantz holds both. The file writer survives, unwired, as
-        _export_mixing_files_legacy until #223 removes it.
+        Issue #223 (the user, 2026-11-26): EXPORT writes no .html or .json
+        file; the file writer is gone (#226).
 
         The post, including the key lookup (#225: up to ~0.5 s under WSL),
         runs in a daemon thread; the result comes back through
@@ -685,17 +695,19 @@ class MainWindow(QMainWindow):
         recipe = self._export_default_name()
         title = recipe + "-mixing"
         rows = self._mixing_rows()
+        formulation = self.session.formulation
         result = self.session.snapshot.result
         notes = result_notes(result)
-        html_text = render_mixing_html(
-            rows, title=title, stages=result.acid_dose_stages,
-            ec=result.ec, notes=notes)
-        payload = plantz_post.export_payload(
-            recipe, title, html_text, render_snapshot_json(self.session),
-            rows, result.acid_dose_stages, result.ec, notes)
+        snapshot = render_snapshot_json(self.session)
         self.statusBar().showMessage(f"sending {title} to plantz...")
 
         def send() -> None:
+            # The concentrate report (#226) reruns the pH block per factor
+            # and target: seconds, so it is built here, off the GUI thread.
+            payload = plantz_post.export_payload(
+                recipe, title, snapshot, rows, result.acid_dose_stages,
+                result.ec, notes,
+                plantz_post.concentrate_block(formulation, result))
             base_url, key = plantz_post.plantz_target()
             outcome = plantz_post.post_export(payload, base_url, key)
             self._plantz_relay.done.emit((outcome, title))
@@ -722,35 +734,6 @@ class MainWindow(QMainWindow):
         QMessageBox.warning(
             self, "Not sent to plantz",
             f"{detail}\n\nNothing was saved. Fix the problem and export again.")
-
-    def _export_mixing_files_legacy(self) -> None:
-        """LEGACY, unwired (issue #223; remove with it). The pre-#223 EXPORT
-        file writer: asks for a path, writes <stem>.html (the mixing sheet)
-        and <stem>.json (the parameter/result snapshot) and does not post."""
-        if self.session.snapshot is None or self._active_worker() is not None:
-            return
-        suggested = self._export_default_name() + "-mixing.html"
-        path_str, _ = QFileDialog.getSaveFileName(
-            self, "Export mixing sheet", suggested, "HTML files (*.html)")
-        if not path_str:
-            return
-        html_path = Path(path_str)
-        if html_path.suffix.lower() != ".html":
-            html_path = html_path.with_suffix(".html")
-        json_path = html_path.with_suffix(".json")
-        result = self.session.snapshot.result
-        html_text = render_mixing_html(
-            self._mixing_rows(), title=html_path.stem,
-            stages=result.acid_dose_stages, ec=result.ec,
-            notes=result_notes(result))
-        snapshot_data = render_snapshot_json(self.session)
-        try:
-            html_path.write_text(html_text)
-            json_path.write_text(json.dumps(snapshot_data, indent=2, sort_keys=True))
-        except OSError as exc:
-            QMessageBox.critical(self, "Export failed", str(exc))
-            return
-        self.statusBar().showMessage(f"exported {html_path.name} + {json_path.name}")
 
     def _open_ingredient_editor(self, product_name: str) -> None:
         """Issue #98: the Ingredients grid's right-click "Edit
@@ -820,8 +803,8 @@ class MainWindow(QMainWindow):
             if spec.key == "doses":
                 self._doses_widget = widget
                 # The Doses panel owns the export control so it stays with
-                # the list it exports; the window retains the file-dialog
-                # and status-bar work that requires MainWindow access.
+                # the list it exports; the window retains the status-bar and
+                # message-box work that requires MainWindow access.
                 widget.export_button.clicked.connect(self._export_mixing_sheet)
                 self.export_button = widget.export_button
             if spec.where == "tab":
@@ -1353,14 +1336,7 @@ class MainWindow(QMainWindow):
     def _batch_all_finished(self) -> None:
         self._solving = False
         self.progress.setVisible(False)
-        self._set_solve_locked(False)
-        self.evaluate_button.setEnabled(True)
-        self.solve_button.setEnabled(True)
-        self.stop_button.setEnabled(False)
-        self.pause_button.setEnabled(False)
-        self.pause_button.setText("Pause")
-        self.next_step_button.setEnabled(False)
-        self.next_phase_button.setEnabled(False)
+        self._end_solve_controls()
         self.statusBar().showMessage("batch finished")
         self._update_status()
         self.session.append_log("BATCH: done\n")
@@ -1426,14 +1402,7 @@ class MainWindow(QMainWindow):
         self._poll_log()
         self.progress.setVisible(False)
         self._pre_solve_snapshot = None
-        self._set_solve_locked(False)
-        self.evaluate_button.setEnabled(True)
-        self.solve_button.setEnabled(True)
-        self.stop_button.setEnabled(False)
-        self.pause_button.setEnabled(False)
-        self.pause_button.setText("Pause")
-        self.next_step_button.setEnabled(False)
-        self.next_phase_button.setEnabled(False)
+        self._end_solve_controls()
         self.statusBar().showMessage(
             f"{formulation.parameter_set.describe()}  |  "
             f"{formulation.settings.gallons:g} gal at pH "
@@ -1466,7 +1435,7 @@ class MainWindow(QMainWindow):
         self._solving = False
         self._stop_polling()
         self.progress.setVisible(False)
-        self._set_solve_locked(False)
+        self._end_solve_controls()
         # The last streamed generation tick is still session.snapshot; a
         # failed solve has no result to adopt, so put back the evaluation
         # the run started from rather than leave a mid-solve snapshot
@@ -1474,13 +1443,6 @@ class MainWindow(QMainWindow):
         if self._pre_solve_snapshot is not None:
             self.session.set_snapshot(self._pre_solve_snapshot)
             self._pre_solve_snapshot = None
-        self.evaluate_button.setEnabled(True)
-        self.solve_button.setEnabled(True)
-        self.stop_button.setEnabled(False)
-        self.pause_button.setEnabled(False)
-        self.pause_button.setText("Pause")
-        self.next_step_button.setEnabled(False)
-        self.next_phase_button.setEnabled(False)
         # Unlike _finished, there's no session.adopt call here (a failure has
         # no result to store), so nothing else would re-render status_label
         # back to the settled line -- do it directly.

@@ -30,13 +30,13 @@ from ..columns import ColumnSpec, columns_for, register_columns
 from ..nutrient_columns import NUTRIENTS, nutrient_column, ppm_fmt
 from ..registry import panel
 from ..rows import (
-    CompositionRangeRow, ProductRow, SectionRow, has_composition_range,
+    CompositionRangeRow, ProductRow, SectionRow,
 )
 from ..session import Session
 from ..tab_refresh import bind_tab_refresh
 from ..tablemodel import SpecTableModel
 from ..views import install_flag_context_menu, install_row_expansion, make_grid
-from .ingredients import _products_in_display_order, _section_for
+from .ingredients import _product_rows, _products_in_display_order
 
 PANEL = "contributions"
 
@@ -113,36 +113,18 @@ def build_rows(session: Session, *, only_nonzero: bool = False,
     editing-specific columns that don't belong on a read-only grid.
 
     `only_nonzero`: skip any product currently at zero share of the batch
-    (the "pct" column below, Result.proportions) -- a section whose every
-    product gets filtered out this way still gets its heading row; that
-    costs nothing and keeps the reader oriented."""
+    (the "pct" column below, Result.proportions). A section whose every
+    product is skipped gets no heading row either."""
     if session.snapshot is None:
         return []
 
-    if expanded is None:
-        expanded = set()
-    rows: list = []
-    current = None
-    for product in _products_in_display_order(
-            session.snapshot.formulation.products):
-        if (only_nonzero and
-                session.snapshot.result.proportions.get(product.name, 0.0) == 0.0):
-            continue
-        section = _section_for(product)
-        if section != current:
-            rows.append(SectionRow(section))
-            current = section
-        expandable = has_composition_range(product)
-        is_expanded = expandable and product.name in expanded
-        rows.append(ProductRow(
-            session=session, product=product,
-            range_expandable=expandable, range_expanded=is_expanded))
-        if is_expanded:
-            rows.extend(CompositionRangeRow(
-                session=session, product=product, endpoint=endpoint,
-                panel=PANEL)
-                for endpoint in ("low", "high"))
-    return rows
+    products = _products_in_display_order(
+        session.snapshot.formulation.products)
+    if only_nonzero:
+        proportions = session.snapshot.result.proportions
+        products = [product for product in products
+                    if proportions.get(product.name, 0.0) != 0.0]
+    return _product_rows(session, products, PANEL, expanded, SectionRow)
 
 
 def _flag_scope(row, spec: ColumnSpec) -> tuple:

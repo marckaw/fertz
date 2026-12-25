@@ -13,7 +13,8 @@ This project was written with Claude Code as the coding assistant. Design, revie
 - A pH and acid model: activity-based speciation, Ca and Mg ion pairs, and CO2 exchange, checked against PHREEQC.
 - Recipes as layered overrides, so a recipe is only what differs from the defaults.
 - A command line and a PySide6 desktop window over the same API, plus a Windows build.
-- A mixing sheet for the batch you solved.
+- Export of a solved batch to a plantz server (a separate project, not included), which draws the mixing sheet.
+- A concentrate report in that export: acid doses, pH, a chelate check, and dilution top-ups.
 
 ## Install
 
@@ -64,7 +65,11 @@ The per-user folder is:
 
 The CLI prints the folder in use on stderr, and the GUI shows it in the status bar. If the GUI can't start (a bad data folder, for example), it shows the error in a message box.
 
-The EXPORT button in the GUI can post the mixing sheet to a plantz server (a separate project). It's off until you set both variables (on Windows, as user variables), then restart fertz:
+fertz doesn't draw a mixing sheet itself. The GUI's **Export mixing sheet** button sends the batch data to a plantz server (a separate project, not included here), and that server draws the sheet. The data is a row per active ingredient, the parameter and result snapshot, and the concentrate report.
+
+Without a server, the button stays disabled and fertz writes no file. You read the doses in the GUI's Doses tab, which lists them in mixing order, or in the command line's output. Neither shows the concentrate report. To write your own receiver, start from the request described in [fertz_gui/plantz_post.py](fertz_gui/plantz_post.py).
+
+To turn export on, set both variables (on Windows, as user variables), then restart fertz:
 
 | Variable | Meaning |
 |---|---|
@@ -72,6 +77,17 @@ The EXPORT button in the GUI can post the mixing sheet to a plantz server (a sep
 | `FERTZ_PLANTZ_KEY` | The bearer key the server expects. |
 
 Under WSL, fertz reads both from the Windows user environment when its own environment lacks them.
+
+## Concentrate report
+
+The export carries a report for mixing the recipe as a concentrate and diluting it later. For each concentrate factor (`factors` in `concentrate.json` in your data folder, where the first is 1x, the recipe itself), fertz multiplies the products and leaves the water volume alone. It then reports:
+
+- Acid doses sized for that concentrate, with their low and high bounds and staged additions. A 2x concentrate needs less than twice the 1x acid, because the water's alkalinity doesn't double.
+- The predicted pH at each stage: freshly mixed, rested, and open to air.
+- A chelate check. It flags any EDTA-held metal whose chelated share drops more than `EDTA_DROP_WARN` below its 1x share.
+- Dilution top-ups: the acid to add per quart of diluted feed, for each dilution strength listed for the recipe under `targets` in the same file.
+
+A recipe that doses supplementary water gets no report. A data folder without `concentrate.json` uses built-in defaults.
 
 ## Sample data
 
@@ -91,16 +107,17 @@ What it was checked against: PHREEQC 3.7.3 with `phreeqc.dat`, on three saved re
 
 | Condition | Validated range |
 |---|---|
-| Target pH | 5.0 to 7.0 |
+| Target pH | 5.0 to 7.0 (`ENVELOPE_PH_MIN` to `ENVELOPE_PH_MAX`) |
 | Temperature | 50 to 86 F (the dose is for 77 F, with no temperature input) |
 | Ionic strength | Up to 0.5 mol/L (checked at 0.007 to 0.013) |
 
 What isn't validated:
 
 - Nothing here is checked against a measured titration. The 2% above compares the model with PHREEQC, not with a real tank.
-- Concentrated stock solutions, and mixes above 0.5 mol/L ionic strength (the model warns).
+- Concentrates. The concentrate report runs the same model at its higher factors, but those results aren't compared with PHREEQC, and nothing checks that the salts stay dissolved. Stronger stock solutions aren't covered at all.
+- Mixes above 0.5 mol/L ionic strength (the model warns).
 - Gas-transfer kinetics, metal complexation, precipitation, and storage drift (algae, urea hydrolysis, microbial nitrate use).
-- Target pH outside 5.0 to 7.0. The ion pairs the model carries are chosen for a target near pH 6.
+- Target pH outside 5.0 to 7.0 (`ENVELOPE_PH_MIN` to `ENVELOPE_PH_MAX`). The ion pairs the model carries are chosen for a target near pH 6.
 
 [docs/ph-model-envelope.md](docs/ph-model-envelope.md) has the numbers and the rule behind each limit. [docs/design.md](docs/design.md) covers the model, the solver and the GUI in detail.
 

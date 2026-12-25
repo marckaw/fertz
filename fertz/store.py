@@ -48,6 +48,7 @@ SOURCE_WORKBOOK = "FERTZ-CUR.xlsm"
 
 COMPOSITION_PRIORS_FILE = "composition_priors.json"
 TRACE_CAPS_FILE = "trace_caps.json"
+CONCENTRATE_FILE = "concentrate.json"
 
 _SPLIT_FILES = {
     "nutrients": "nutrients.json",
@@ -130,6 +131,11 @@ def _load_split(directory: Path) -> dict:
     caps = directory / TRACE_CAPS_FILE
     if caps.exists():
         spec["trace_caps"] = json.loads(caps.read_text())
+    # Issue #226: concentrate factors and dilution targets. Read-only
+    # settings with no saver; a tree without the file gets the code defaults.
+    concentrate = directory / CONCENTRATE_FILE
+    if concentrate.exists():
+        spec["concentrate"] = json.loads(concentrate.read_text())
     # Keep malformed source records from reaching the solver as silent
     # raw-value fallbacks.  Flat legacy extracts deliberately remain loadable.
     from .contracts import validate_base_variable_contract

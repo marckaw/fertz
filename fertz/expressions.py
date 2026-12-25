@@ -191,7 +191,7 @@ def _factor_batch(factor: dict, parameters: dict, totals: dict):
 def conditional_weight_batch(rule: dict, parameters: dict, totals: dict,
                              aggregates: dict):
     """Batched sibling of conditional_weight(). Returns an (N,) array."""
-    observed = _observed_batch(rule, totals, aggregates)
+    observed = _observed(rule, totals, aggregates)
     threshold = parameters.get(rule["threshold"], 0.0)
     if isinstance(threshold, np.ndarray):
         threshold = threshold.astype(float, copy=False)
@@ -199,16 +199,6 @@ def conditional_weight_batch(rule: dict, parameters: dict, totals: dict,
         threshold = 0.0
     return np.where(np.asarray(observed) <= threshold,
                     rule["satisfied"], rule["violated"])
-
-
-def _observed_batch(rule: dict, totals: dict, aggregates: dict):
-    source = rule.get("observed_from", "total")
-    nutrient = rule["nutrient"]
-    if source == "low":
-        return aggregates.get("low", totals).get(nutrient, 0.0)
-    if source == "high":
-        return aggregates.get("high", totals).get(nutrient, 0.0)
-    return totals.get(nutrient, 0.0)
 
 
 # --------------------------------------------------------------------------

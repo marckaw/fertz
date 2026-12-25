@@ -1273,7 +1273,7 @@ class IngredientEditorPanel(QWidget):
         self.evidence_toggle.setToolTip(
             "Read-only: the composition evidence (assays, priors, spec, "
             "moisture, stock preparation, titration endpoints) is edited in "
-            "data/products/<slug>.json, never rewritten by the GUI.")
+            "products/<slug>.json in the data folder, never rewritten by the GUI.")
         self.evidence_toggle.toggled.connect(self._toggle_evidence)
         evidence_layout.addWidget(self.evidence_toggle)
         self.evidence_text = QTextBrowser()
@@ -1638,7 +1638,7 @@ class IngredientEditorPanel(QWidget):
                 "Derived from this product's composition_evidence "
                 f"({self._evidence_provenance(product)}); the range cannot "
                 "be combined with explicit Low/High values. Edit "
-                f"data/products/{store.slugify(name)}.json to change it."
+                f"products/{store.slugify(name)}.json in the data folder to change it."
                 if self._has_evidence and name is not None else None)
             self.purity_spin.setToolTip(
                 purity_tooltip(product, current) if product is not None

@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import json
 import math
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 from fertz.paths import data_dir
 from fertz import chemistry
@@ -368,14 +371,17 @@ def test_water_carbon_endpoint() -> None:
 def test_batch_log_report() -> None:
     """The committed log validates; a synthetic batch at the central dose
     predicts the target pH, and its band position is reported."""
-    import json
     try:
         import report_batch_log as tool
     except ImportError:  # a private analysis script that is not in the public repo
         print("  skipped: report_batch_log.py is not in this repository")
         return
-    committed = tool.validate(json.loads(tool.LOG.read_text()))
+    log = Path(__file__).resolve().parent / "data/batch_log.json"
+    committed = tool.validate(tool.load_log(log))
     assert "No batches logged yet" in tool.render(committed)
+    with tempfile.TemporaryDirectory() as folder, patch.object(
+            tool, "log_path", lambda: Path(folder) / "batch_log.json"):
+        assert tool.load_log() == {"batches": []}
     _, result = evaluate("SUCCZ-60")
     band = result.acid_dose_band["H2SO4 (60.3%)"]
     batch = {"date": "2026-10-12", "recipe": "SUCCZ-60", "gallons": 6.0,

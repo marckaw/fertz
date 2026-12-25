@@ -123,10 +123,10 @@ register_columns(PANEL, [
                                   "constant, never on the sheet\n"
                                   "computed: a formula output, never a "
                                   "stored input\n"
-                                  "defaults: a literal data/defaults.json "
+                                  "defaults: a literal defaults.json "
                                   "key\n"
                                   "data file: from a product's own "
-                                  "data/products/*.json record")),
+                                  "products/*.json record")),
     ColumnSpec(key="detail", title="Detail", kind="text", tone="plain",
                stretch=True, get=lambda r: r.detail),
 ])

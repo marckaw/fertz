@@ -124,9 +124,9 @@ def build(session: Session) -> QWidget:
     export_button = QPushButton("Export mixing sheet")
     export_button.setEnabled(False)
     export_button.setToolTip(
-        "Send the mixing sheet (checkbox + Qty per active ingredient, one "
-        "multiplier) and a full parameter/result snapshot for the currently "
-        "displayed formulation to plantz's Fertilizer tab.")
+        "Send the displayed batch (a row per active ingredient, the parameter "
+        "and result snapshot, and the concentrate report) to your plantz "
+        "server, which draws the mixing sheet.")
     export_button.setProperty("enabled_tooltip", export_button.toolTip())
     widget.post_available = True  # MainWindow clears it while plantz posting is off
     layout.addWidget(export_button)

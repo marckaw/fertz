@@ -32,7 +32,7 @@ from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QApplication
 import pymoo
 
-from fertz import solver
+from fertz import paths, solver
 from fertz_gui import app as gui
 from fertz_gui.widgets import configure_qt_platform
 from fertz_gui.worker import ProgressMailbox, SolveWorker
@@ -313,7 +313,7 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="fertz-slope-") as tmp:
         data = Path(tmp) / "data"
-        shutil.copytree(ROOT / "data", data)
+        shutil.copytree(paths.data_dir(), data)
         with patch.dict(os.environ, {"FERTZ_DATA_DIR": str(data)}), \
                 patch.object(gui, "SolveWorker", SeededWorker), \
                 patch.object(solver, "DE", CountedDE), \
