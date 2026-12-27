@@ -1,10 +1,8 @@
 """
-The workbook's visual language, as constants.
+The original optimizer's visual language, as constants.
 
-Every colour here is read off the old TEST sheet's own fills, so two years
-of muscle memory transfers unchanged. See CLAUDE.md's GUI plan and the
-"Colour language" table in the exploration notes for where each one appears
-on the sheet.
+Every colour here is read off the original's own fills, so two years
+of muscle memory transfers unchanged.
 
 Tones are semantic, not literal: a ColumnSpec declares what a cell *is*
 (input / toggle / output), and the model resolves that to a brush at paint
@@ -16,7 +14,7 @@ from __future__ import annotations
 
 from PySide6.QtGui import QBrush, QColor
 
-# -- the sheet's four fills -------------------------------------------------
+# -- the original's four fills ----------------------------------------------
 
 INPUT = QColor("#DDEBF7")        # light blue  -- an editable input
 TOGGLE = QColor("#9BC2E6")       # medium blue -- On? and the other switches
@@ -24,10 +22,10 @@ OUTPUT = QColor("#E2EFD9")       # light green -- computed, read off
 OVERRIDDEN = QColor("#FFC000")   # amber       -- deliberately overridden
 BENCHMARK = QColor("#A9D08E")    # strong green -- Quality_Ideal
 
-SECTION = QColor("#F2F2F2")      # the sheet's blank separator rows
+SECTION = QColor("#F2F2F2")      # the original's blank separator rows
 SECTION_TEXT = QColor("#404040")
 
-# Heat ramp for the Error/% columns, standing in for the sheet's conditional
+# Heat ramp for the Error/% columns, standing in for the original's conditional
 # formatting. White at 0 (no error) through to a saturated red at 1.
 HEAT_COLD = QColor("#FFFFFF")
 HEAT_HOT = QColor("#F8696B")
@@ -37,12 +35,12 @@ HEAT_HOT = QColor("#F8696B")
 BAD_TEXT = QColor("#9C0006")
 GOOD_TEXT = QColor("#375623")
 
-# The small corner triangle marking a cell with a flag comment (M10) --
-# Excel's own comment-indicator colour, so the convention transfers.
+# The small corner triangle marking a cell with a flag comment --
+# The familiar comment-marker colour, so the convention transfers.
 COMMENT_INDICATOR = QColor("#C00000")
 
-# The two solve-rate trend lines on the Console tab's rate chart (M13) --
-# not a sheet colour (this is a new GUI-only widget, nothing to port), just
+# The two solve-rate trend lines on the Console tab's rate chart --
+# not a ported colour (this is a new GUI-only widget, nothing to port), just
 # two lines saturated/dark enough to read clearly against the pastel tones
 # above without being mistaken for one of them.
 RATE_AVG = QColor("#2E75B6")       # slope (SlopeAvg) -- solid line
@@ -72,7 +70,7 @@ def clamp_heat(fraction: float) -> float:
 
 def heat_brush(fraction: float) -> QBrush:
     """
-    Blend HEAT_COLD -> HEAT_HOT across 0..1, mirroring the sheet's colour
+    Blend HEAT_COLD -> HEAT_HOT across 0..1, mirroring the original's colour
     scales on the `%` columns. Values outside the range are clamped rather
     than rejected: a heat callable is a display hint, and a panel that
     momentarily reports 1.4 should look maximally hot, not raise.
@@ -86,14 +84,14 @@ def heat_brush(fraction: float) -> QBrush:
 
 
 def flag_brush(hex_color: str) -> QBrush:
-    """A cell's manual flag colour (M10) -- a plain, un-blended fill from
+    """A cell's manual flag colour -- a plain, un-blended fill from
     flags.py's PALETTE, shown ahead of/instead of the tone/heat brush
-    the same way a manually-coloured cell in Excel visually replaces its
+    the same way a manually-coloured spreadsheet cell visually replaces its
     conditional formatting rather than blending with it."""
     return QBrush(QColor(hex_color))
 
 
 def mono_font():
-    """The workbook's log pane is fixed-width; so is ours."""
+    """The original's log pane is fixed-width; so is ours."""
     from PySide6.QtGui import QFontDatabase
     return QFontDatabase.systemFont(QFontDatabase.FixedFont)

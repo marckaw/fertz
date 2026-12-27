@@ -1,6 +1,6 @@
-"""Fixed-vector batch-3 contracts; no live search or recipe writes.
+"""Fixed-vector carbonate balance contracts; no live search or recipe writes.
 
-    .venv/bin/python test_batch3_carbonate.py
+    .venv/bin/python test_carbonate_balance.py
 """
 
 from copy import deepcopy
@@ -24,9 +24,9 @@ def negative_balance():
     for p in f.products:
         if p.kind == "buffer":
             f.parameter_set.pin(p.parameter, 0)
-    # Agsil off too: the #220 re-solve's 1359 mg Agsil 16H carries enough
-    # silicate alkalinity that LEAFY-100 needs acid even at pH 8 (the user,
-    # 2026-11-23: keep the case independent of the saved Agsil dose).
+    # Agsil off too: the re-solved 1359 mg of Agsil 16H carries enough
+    # silicate alkalinity that LEAFY-100 needs acid even at pH 8. Keep the
+    # case independent of the saved Agsil dose (the user, 2026-11-23).
     f.parameter_set.pin("P_Agsil_16H", 0)
     for pH in (6, 7, 8):
         f.parameter_set.pin("pH", pH)
@@ -39,12 +39,12 @@ def negative_balance():
         close(batch.score, r.score)
         assert batch.proton_balance_warning == r.proton_balance_warning
         if pH == 8:
-            # Re-derived for the final-state ionic strength (#207): was -0.0011244570373544274.
-            # Re-derived again for the LEAFY-100 layer re-solved 2026-11-20
-            # (plantz #192 step 7): was -0.00109668. Again for the user's
-            # 2026-11-22 LEAFY-100 Mo/borax/Zn edit (700e45b, -0.00226163) and
-            # the #220 RO H2O (Inferred) recalibration: was -0.00226565.
-            # Again for the #220 step 4 re-solve with Agsil pinned off:
+            # Re-derived for the final-state ionic strength: was -0.0011244570373544274.
+            # Re-derived again for the LEAFY-100 layer re-solved 2026-11-20:
+            # was -0.00109668. Again for the user's
+            # 2026-11-22 LEAFY-100 Mo/borax/Zn edit (-0.00226163) and
+            # the RO H2O (Inferred) recalibration: was -0.00226565.
+            # Again for the re-solve with Agsil pinned off:
             # was -0.00260923.
             # The final-state solve stops at 1e-5 (FINAL_STATE_TOLERANCE), so
             # the pin holds to 6 digits, not to rounding.
@@ -65,7 +65,7 @@ def negative_balance():
     assert r.parameters["HCO3_Base_Demand"] > 0
     assert r.proton_total > 0 and r.proton_balance_warning is None
     assert replace(r, proton_total=0).proton_balance_warning is None
-    print("PASS #180 negative/positive/zero/corrected balances, scalar/batch parity")
+    print("PASS negative/positive/zero/corrected balances, scalar/batch parity")
 
 
 def counterfactual_physics():
@@ -109,17 +109,17 @@ def counterfactual_physics():
             case = cases[f"HCO3={hco3:g} ppm, pH={pH:g}"]
             rebuilt = make(dict.fromkeys(("low", "avg", "high"), hco3), pH)
             # The stress state keeps the production mix's final I (documented);
-            # the independent rebuild solves its own, up to 0.7 % apart (#207).
-            # Measured demand difference <= 3.1e-4 relative; exact before #207.
+            # the independent rebuild solves its own, up to 0.7 % apart.
+            # Measured demand difference <= 3.1e-4 relative; once exact.
             np.testing.assert_allclose(case["demand"], rebuilt.demand,
                                        rtol=1e-3, atol=1e-12)
             for key in ("low", "avg", "high"):
-                # Production-I alpha1 in the case vs the rebuild's own (#207).
+                # Production-I alpha1 in the case vs the rebuild's own.
                 np.testing.assert_allclose(
                     case["hco3_residual"][key], rebuilt.hco3_residual[key],
                     rtol=1e-3, atol=1e-12)
                 # Independent inventory/exchange/speciation arithmetic.
-                # The block speciates at its own final-state I (#207), not the
+                # The block speciates at its own final-state I, not the
                 # as-added 0.02 it was built with.
                 strength = rebuilt.ionic_strength
                 alpha1 = chemistry.carbonate_fractions(6.2, strength)[1]
@@ -132,7 +132,7 @@ def counterfactual_physics():
         if exchange == 1 and cases:
             values = [c["hco3_residual"]["avg"] for c in cases.values()]
             close(values, values[0])
-    print("PASS #175 source replacement, measured basis, both switches, exchange, dilution, retained carbon")
+    print("PASS source replacement, measured basis, both switches, exchange, dilution, retained carbon")
 
 
 def stress_status():
@@ -165,7 +165,7 @@ def stress_status():
     original._carbonate_stress(original.pH_block, rr.doses, rr.ppm,
                                rr.ppm_low, rr.ppm_high, rr.proportions, rr.parameters)
     assert (rr.doses, rr.ppm, rr.score) == before
-    print("PASS #175 residual band/ceiling/toxicity, zero-weight visibility, reporting-only behavior")
+    print("PASS residual band/ceiling/toxicity, zero-weight visibility, reporting-only behavior")
 
 
 if __name__ == "__main__":

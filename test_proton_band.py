@@ -1,4 +1,4 @@
-"""Issue #198 phase 4: pH / acid-dose band and staged dosing contracts.
+"""pH / acid-dose band and staged dosing contracts.
 
 No solve: constructed PHBlocks and the five saved fixed vectors only. Run:
 `.venv/bin/python test_proton_band.py`.
@@ -61,7 +61,7 @@ def test_exchange_and_bound_protons_analytic() -> None:
     extra = block.co2_exchange_extra(1.0)
     for end in ("low", "high"):
         expected = (exchange[end] - block.co2_exchange_fraction) * extra
-        # Not exact since #207: the exchange fraction changes the final DIC and
+        # Not exact: the exchange fraction changes the final DIC and
         # so the final I (by design); measured 2e-4 / 7e-5 from the linear identity.
         assert close(exchange[f"delta_{end}"], expected, 1e-3), (end, expected)
 
@@ -84,12 +84,12 @@ def test_exchange_and_bound_protons_analytic() -> None:
         assert close(paired[f"delta_{end}"],
                      joint.proton_total - block.proton_total), end
     # the user's 2026-10-12 figures were about -0.25 / +0.010 meq. With the
-    # Ca/Mg pairs (#205) phosphate holds fewer protons at pH 6, so the
+    # Ca/Mg pairs phosphate holds fewer protons at pH 6, so the
     # high end (more phosphate, more bound protons) no longer adds demand:
-    # re-derived -0.232 / -0.027 meq. SUCCZ-60 re-solved 2026-11-20 (plantz
-    # #192 step 7) has a smaller Resinator share (0.936 -> 0.799):
-    # -0.199 / -0.0216 meq. The #220 step 4 re-solve raised it again
-    # (0.799 -> 0.997): -0.246 / -0.0316 meq.
+    # re-derived -0.232 / -0.027 meq. SUCCZ-60 re-solved 2026-11-20
+    # has a smaller Resinator share (0.936 -> 0.799):
+    # -0.199 / -0.0216 meq. A later re-solve raised it again,
+    # from a share of 0.799 to 0.997: -0.246 / -0.0316 meq.
     assert -0.259e-3 < paired["delta_low"] < -0.234e-3, paired["delta_low"]
     assert -0.0365e-3 < paired["delta_high"] < -0.027e-3, paired["delta_high"]
 
@@ -158,7 +158,7 @@ def test_worst_at_least_rss() -> None:
 
 
 def test_resinator_matches_bounds_tool() -> None:
-    """The paired Resinator dimension's bound protons are analyze_product_bounds'
+    """The paired Resinator dimension's bound protons are the bounds tool's
     MKP+KOH label-equality values at the derived composition low (low end)
     and high (high end); the reference lies between them."""
     try:
@@ -207,7 +207,7 @@ def test_staged_dosing() -> None:
             assert all(stage["add"][name] >= 0 for stage in stages)
         pHs = [stage["predicted_pH"] for stage in stages]
         assert pHs[0] >= pHs[1]
-        # #203: every stage carries fresh / rested / air pH, ordered
+        # Every stage carries fresh / rested / air pH, ordered
         # (losing CO2 raises pH), and each curve steps below one strip bin.
         block = result.proton_band_inputs.pH_block
         for stage in stages:
@@ -231,19 +231,19 @@ def test_staged_dosing() -> None:
 
 
 def test_stage_pH_states() -> None:
-    """#203: each state's pH is a root of that state's own balance -- the
+    """Each state's pH is a root of that state's own balance -- the
     block rebuilt at that pH and exchange fraction asks for exactly the
-    acid added -- and the issue's audited fresh-mix values hold."""
-    # Re-derived with the Ca/Mg ion pairs (#205) and again with the final-state
-    # ionic strength (#207: LEAFY-100 fresh 5.21 -> 5.22, SUCCZ-60 unchanged);
+    acid added -- and the audited fresh-mix values hold."""
+    # Re-derived with the Ca/Mg ion pairs and again with the final-state
+    # ionic strength (LEAFY-100 fresh 5.21 -> 5.22, SUCCZ-60 unchanged);
     # PHREEQC's fresh pH at the same doses is 5.23 and 5.13
-    # (benchmark_saved_recipes.py). The 2026-11-20 re-solves (plantz #192
-    # step 7) moved LEAFY-100 fresh 5.22 -> 5.21 and SUCCZ-60 air 6.39 ->
+    # (benchmarked over the saved recipes). The 2026-11-20 re-solves
+    # moved LEAFY-100 fresh 5.22 -> 5.21 and SUCCZ-60 air 6.39 ->
     # 6.40; PHREEQC's fresh pH at the new doses is still 5.23 and 5.13.
-    # The #220 RO H2O (Inferred) recalibration (2026-11-22, less RO alkalinity,
+    # The RO H2O (Inferred) recalibration (2026-11-22, less RO alkalinity,
     # smaller doses) moved LEAFY-100 5.21/6.27 -> 5.22/6.26 and SUCCZ-60
-    # 5.12/6.40 -> 5.13/6.39; PHREEQC's fresh pH not rerun for it. The #220
-    # step 4 re-solve (2026-11-23) moved SUCCZ-60 air 6.39 -> 6.38.
+    # 5.12/6.40 -> 5.13/6.39. PHREEQC's fresh pH was not rerun for it. The
+    # 2026-11-23 re-solve moved SUCCZ-60 air 6.39 -> 6.38.
     audited = {"LEAFY-100": (5.22, 6.00, 6.26), "SUCCZ-60": (5.13, 6.00, 6.38)}
     for recipe, expected in audited.items():
         _, result = evaluate(recipe)
@@ -300,7 +300,7 @@ def test_central_unchanged_and_lazy() -> None:
 
 
 def test_blend_ion_range() -> None:
-    """#209: a dosed blend's spectator-ion row is a band dimension running
+    """A dosed blend's spectator-ion row is a band dimension running
     from the low composition with a monovalent unlisted ion to the high
     composition with a divalent one; only ionic strength moves."""
     formulation = Formulation.load(
@@ -337,7 +337,7 @@ def test_blend_ion_range() -> None:
         assert math.isclose(
             rerun.ionic_strength_as_added - block.ionic_strength_as_added,
             expected_shift, rel_tol=1e-9)
-        # The final-state I (#207) follows it, damped by the extra ion pairing
+        # The final-state I follows it, damped by the extra ion pairing
         # the added strength causes (measured 2.1 % low, 2.1 % high).
         assert math.isclose(rerun.ionic_strength - block.ionic_strength,
                             expected_shift, rel_tol=5e-2)
@@ -408,7 +408,7 @@ def test_batch_log_report() -> None:
 
 def buffer_formulation(evidence=None, **patch):
     """SUCCZ-60 with both bicarbonate buffers on and P_Buffer_Total = 1 (the
-    saved recipes dose neither), plus its vector with both dosed (#201)."""
+    saved recipes dose neither), plus its vector with both dosed."""
     product_patch = {name: dict(patch.get(name, {})) for name in BUFFERS}
     if evidence is not None:
         for name in BUFFERS:
@@ -433,7 +433,7 @@ SPEC = {"NaHCO3": (0.99, 1.005), "KHCO3": (0.99, 1.015)}
 
 
 def test_buffer_evidence_derivation() -> None:
-    """#201: spec assay x 0-2 % uptake, central = spec midpoint x water
+    """Spec assay x 0-2 % uptake, central = spec midpoint x water
     midpoint (pure-compound cap included), labels untouched."""
     formulation, vector = buffer_formulation()
     for name in BUFFERS:
@@ -480,7 +480,7 @@ def test_buffer_evidence_derivation() -> None:
 
 
 def test_buffer_uptake_invariance_and_analytic_delta() -> None:
-    """#201: a different uptake window changes the dose (water mass) but not
+    """A different uptake window changes the dose (water mass) but not
     the active mass, DIC, alkalinity, nutrient or acid result; the band
     delta is mol x (s - 1) x (1 - final_factor (1 - exchange)) plus a
     sub-percent ionic-strength term."""
@@ -555,7 +555,7 @@ def test_buffer_uptake_invariance_and_analytic_delta() -> None:
 
 
 def test_high_target_bracket_stays_finite() -> None:
-    """Issue #221: at target pH 8 the stage search probes pH 12, where the
+    """At target pH 8 the stage search probes pH 12, where the
     CO2-exchanged curves diverge (open-air DIC grows without bound, I goes
     NaN). The search pulls that end back toward the target, so the band and
     stages compute with no numpy warning; the envelope note still flags pH 8."""
@@ -602,7 +602,7 @@ def main() -> None:
                  test_high_target_bracket_stays_finite):
         test()
         print(f"{test.__name__}: ok")
-    print("issue #198 pH/acid band: ok")
+    print("pH/acid band: ok")
 
 
 if __name__ == "__main__":

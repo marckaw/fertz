@@ -10,22 +10,22 @@
     "Cu": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA."
     },
     "Fe": {
       "agent": "DTPA",
       "ligand_per_metal": 1.0,
-      "source": "FloraNova Grow label: EDTA 0.31 %, DTPA 0.70 %; Fe effectively DTPA (issue #134 Findings)."
+      "source": "FloraNova Grow label: EDTA 0.31 %, DTPA 0.70 %; Fe effectively DTPA."
     },
     "Mn": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA."
     },
     "Zn": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "FloraNova Grow label: Cu, Mn, Zn EDTA."
     }
   },
   "chemistry": {

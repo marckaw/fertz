@@ -1,16 +1,16 @@
 """
 The error kernels.
 
-The workbook has roughly 400 error cells, but they are instances of six
+There are roughly 400 error terms, but they are instances of six
 shapes repeated across nutrients and ratio blocks. Every one is built on
 squared natural logs, so error is scale-free: being 2x over a target costs
 the same as being half of it, whatever the units. That property is why the
 same weight can sit on a boron term and a nitrogen term.
 
-The finite barrier carried over from the sheet is preserved deliberately:
+The finite barrier carried over from the original optimizer is preserved deliberately:
 
   * A zero actual against a nonzero floor returns BIG (1e6), not infinity.
-    The sheet uses it as a soft barrier -- huge but finite, so a search can
+     It is used as a soft barrier -- huge but finite, so a search can
     still climb out of a region where a nutrient has gone to zero.
 
 An absent ceiling is None and imposes no upper penalty. An explicit zero
@@ -30,7 +30,7 @@ def ln(x: float) -> float:
 
 
 def _sq_ln(a: float, b: float) -> float:
-    """(ln(a/b))^2, the sheet's basic distance measure."""
+    """(ln(a/b))^2, the basic distance measure."""
     return ln(a / b) ** 2
 
 
@@ -38,9 +38,9 @@ def target_error(actual: float, target: float, weight: float) -> float:
     """
     Distance from a single target, unnormalized.
 
-    Sheet shape: IFERROR(w * LN(target/actual)^2, 0)   -- e.g. H76 (N ppm),
-    H121 (N:P2O5). The IFERROR swallows actual=0, so this returns 0 there
-    rather than BIG. That asymmetry is intentional in the original.
+    Shape: w * LN(target/actual)^2, used for e.g. N ppm and N:P2O5. actual=0
+    gives 0 here rather than BIG. That asymmetry is intentional in the
+    original.
     """
     if not weight:
         return 0.0
@@ -55,9 +55,9 @@ def ideal_error(actual: float, ideal: float, minimum: float, maximum: float,
     """
     Distance from an ideal, normalized by the width of the acceptable band.
 
-    Sheet shape: w * (LN(ideal/actual) / LN(hi/lo))^2, with LN(ideal) as the
+    Shape: w * (LN(ideal/actual) / LN(hi/lo))^2, with LN(ideal) as the
     divisor when hi == lo (a degenerate band). Used by every "Ideal" row in
-    the ratio blocks -- T79, T87, T95, T103, T112, V127, V130, V135, V138.
+    the ratio blocks.
 
     Dividing by the band width is what lets a tight ratio (Fe:Mn, 2 to 4) and
     a loose one (K:Na, 4 to 1000) share a weight scale.
@@ -84,7 +84,7 @@ def range_error(actual: float, minimum: float, maximum: float | None,
     """
     Penalty for leaving a [lo, hi] band; zero inside it.
 
-    Sheet shape: the V-column formula repeated ~30 times. Takes the worse of
+    Used by about 30 band terms. Takes the worse of
     the two one-sided violations rather than summing them, so a value can
     only be punished for one side at a time.
     """
@@ -109,7 +109,7 @@ def range_error(actual: float, minimum: float, maximum: float | None,
 def cap_error(actual: float, cap: float | None, weight: float,
               floor: float = NOMINAL_FLOOR) -> float:
     """
-    One-sided ceiling penalty -- the toxicity row (AU97:BP97).
+    One-sided ceiling penalty -- the toxicity caps.
 
     None imposes no cap; an explicit zero uses the trace floor.
     """
@@ -126,14 +126,14 @@ def normalized_cap_error(actual: float, floor: float, ceiling: float | None,
                          weight: float, trace_floor: float = NOMINAL_FLOOR,
                          baseline_floor: float | None = None) -> float:
     """
-    Ceiling penalty normalized by band width -- the BC90:BP90 "nudge" row.
+    Ceiling penalty normalized by band width -- the "nudge" terms.
 
     Same idea as ideal_error but one-sided: only fires when actual exceeds
     the floor, and scales by ln(ceiling/floor) so nutrients with wide
     tolerances nudge more gently than tight ones. With no ceiling there is
     no band width: retain the economy pressure as an unnormalized log error.
 
-    `baseline_floor` (issue #219) is the unscaled minimum of a `clamp_scaled`
+    `baseline_floor` is the unscaled minimum of a `clamp_scaled`
     nutrient. Its live floor rises with N toward the ceiling, so ln(ceiling /
     floor) shrinks to 0 and an over-ceiling total spikes. When 0 <
     baseline_floor < ceiling, actual > ceiling and the live width is the
@@ -168,7 +168,7 @@ def band_error(low_total: float, high_total: float, minimum: float,
                maximum: float | None, weight: float,
                floor: float = NOMINAL_FLOOR) -> float:
     """
-    The two-sided nutrient band (AU86:BP86), which is the bulk of Quality.
+    The two-sided nutrient band, which is the bulk of Quality.
 
     Distinct from range_error in that it compares against two *different*
     aggregations of the same nutrient: the low-water total against the
@@ -199,7 +199,7 @@ def count_zeros(value: float) -> int:
     """
     Leading zeros after the decimal point.
 
-    Ported from CountZeros in Module1. The solver uses it to decide how many
+    Ported from the original optimizer. The solver uses it to decide how many
     significant figures a trial value is worth carrying, which is how the
     original avoids chasing noise in the low-order digits.
     """

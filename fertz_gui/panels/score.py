@@ -1,15 +1,15 @@
 """
 Score breakdown -- every term Quality/Nudges/Shapers(Internal)/
-Shapers(External) actually add, itemized (M6).
+Shapers(External) actually add, itemized.
 
-The sheet never showed this at all: B87/B89/B91/B92/B93 are SUM formulas
-over a few dozen cells apiece, and TEST has no equivalent of "which of those
-cells is actually costing score right now." `Result.breakdown` is the same
+The original never showed this at all: its score totals are sums over a few
+dozen cells apiece, with no equivalent of "which of those cells is actually
+costing score right now." `Result.breakdown` is the same
 list `_quality`/`_nudges`/`_shapers_internal`/`_shapers_external` build for
 themselves and normally discard -- this panel only reads it.
 
 Every row here is None-safe against a Result with no breakdown attached.
-Live-solve ticks do carry one now (issue #189): Driver._search evaluates each
+Live-solve ticks do carry one now: Driver._search evaluates each
 generation's best with breakdown=True, at roughly the same cost, on the
 solver thread (Formulation.evaluate is not thread-safe, so the GUI cannot do
 it). A row reads its term from the *current* snapshot's breakdown
@@ -53,8 +53,8 @@ def _score_heat(row: BreakdownRow) -> float:
     return min(abs(row.percent_of_score), 1.0)
 
 
-# No explicit widths for this whole panel except `key` below -- M9.4's
-# display-width fitting (views.apply_widths()) sizes every other column
+# No explicit widths for this whole panel except `key` below -- the
+# display-width fitting in views.apply_widths() sizes every other column
 # correctly off real content, confirmed by an offscreen smoke test
 # against three real chains (LEAFY-100, SUCCZ-60-ACID, LEAFY-100-ACID).
 register_columns(PANEL, [
@@ -79,7 +79,7 @@ register_columns(PANEL, [
     ColumnSpec(key="pct_score", title="% of score", kind="percent",
                fmt="{:.1%}", live=True, heat=_score_heat,
                get=lambda r: r.percent_of_score,
-               tooltip=lambda r: "this term's share of the total Score (B86)"),
+               tooltip=lambda r: "this term's share of the total Score"),
 ])
 
 

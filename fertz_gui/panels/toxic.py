@@ -1,5 +1,5 @@
 """
-The toxicity-check block (issue #90).
+The toxicity-check block.
 
 Each nutrient's concentrate-basis worst case ("Conc") is checked against a
 cap, weighted, and the result folded into the Nudges total. Before this
@@ -14,12 +14,12 @@ grid's hidden columns read the identical numbers, routed through
 `Formulation._toxic_actual` (the exact method `_nudges` itself calls, not
 a second implementation of it -- see that property's docstring).
 
-A "concentrate cap" (issue #183): the Cap is checked on the high-water
+A "concentrate cap": the Cap is checked on the high-water
 concentrate, before supplementary water, which protects the first
 concentrated watering. The Cap and Actual tooltips say so.
 
 HCO3's row will show weight 0 / nudge 0 here, same as everywhere else --
-its check is dormant (issue #3, unsourced 180ppm cap), not fixed by this
+its check is dormant (unsourced 180ppm cap), not fixed by this
 tab existing.
 """
 
@@ -40,7 +40,7 @@ from .nutrients import (
 
 PANEL = "toxic"
 
-# Issue #183/#182: the caps are checked on the high-water concentrate.
+# The caps are checked on the high-water concentrate.
 CONCENTRATE_CAP = (
     "Concentrate cap: checked on the high-water concentrate before "
     "supplementary water (_toxic_actual), protecting the first "
@@ -54,7 +54,7 @@ def _row_fmt(row: NutrientRow) -> str:
 def _cap_heat(row: NutrientRow) -> float:
     """Warm as the concentrate climbs past its toxicity cap. Gated on
     toxic_weight, the same way nutrients._ceiling_heat gates on the band
-    weight -- a dormant check (weight 0, every nutrient today, issue #3)
+    weight -- a dormant check (weight 0, every nutrient today)
     never highlights, which is the honest current state."""
     return _over_heat(row.toxic_weight, row.percent_of_toxic)
 
@@ -71,7 +71,7 @@ register_columns(PANEL, [
     ColumnSpec(key="actual", title="Actual", fmt=_row_fmt, live=True,
                get=lambda r: r.toxic_actual,
                tooltip=lambda r: (
-                   "row 94 (\"Conc\") -- concentrate basis, hard-water "
+                   "concentrate basis, hard-water "
                    "end, dilution undone; HCO3 is the residual (post-acid) "
                    "figure instead -- see Formulation._toxic_actual. "
                    + CONCENTRATE_CAP)),
@@ -86,7 +86,7 @@ register_columns(PANEL, [
                tooltip=lambda r: (r.session.describe_parameter(
                    (r.formulation.targets.get(r.nutrient, {})
                     .get("toxic_weight") or {}).get("name"))
-                   or "row 96 -- a zero weight means this check is dormant")),
+                   or "a zero weight means this check is dormant")),
     ColumnSpec(key="nudge", title="Nudge", fmt="{:.4f}", live=True,
                get=lambda r: r.toxic_nudge,
                tooltip=lambda r: ("this nutrient's own nudge.toxic.* "

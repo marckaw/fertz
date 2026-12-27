@@ -11,7 +11,7 @@
       "basis": "Provisional label-form reconstruction: all 7.6% Ca is treated as calcium hydroxide equivalents, 0.47% B as boric acid, and 1.0% Si as silicic acid. The user's bottle label transcribed 2026-10-08 explicitly names boric acid and calcium hydroxide; the manufacturer page names silicic acid. Chelation and finished-product neutralization are unquantified, so source-reagent identity does not establish net alkalinity. Density 1.484 g/mL is a package-weight estimate (737 g gross less 35 g assumed bottle/cap/label tare over 16 fl oz), not a vendor measurement.",
       "included": true,
       "sources": [
-        "docs/sources/ (bottle-label transcription, 2026-10-08)",
+        "Bottle-label transcription, 2026-10-08",
         "https://agromagen.com/products/si-tech-4oz",
         "https://agromagen.com/es/products/si-tech-16oz"
       ],

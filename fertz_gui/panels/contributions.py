@@ -1,7 +1,7 @@
 """
-Ingredient x nutrient ppm contribution grid (M6, closes the gap M8.0's
+Ingredient x nutrient ppm contribution grid: closes the gap the
 `ProductRow.ppm()` fix deliberately deferred -- see that method's own
-docstring). One row per product, one column per nutrient, average-water
+docstring. One row per product, one column per nutrient, average-water
 basis (the same basis `NutrientRow`'s "Avg" column and `Result.ppm` use).
 
 Reuses the ingredient grid's own section bands and display-order helper
@@ -58,14 +58,14 @@ def _product_tooltip(row: ProductRow) -> str:
 
 
 def _nutrient_column(nutrient: str) -> ColumnSpec:
-    # M9.3: "avg water" dropped from the band label -- it's the module's
+    # "avg water" dropped from the band label -- it's the module's
     # own documented default basis (docstring above) and already restated
     # per-cell in the tooltip below, so the band doesn't need to carry it
-    # too. M9.5's per-nutrient fmt (nutrient_columns.ppm_fmt(), issue #91's
+    # too. The per-nutrient fmt (nutrient_columns.ppm_fmt(), the
     # 2026-09-14 revision -- shared with Ingredients' own water-composition
     # column rather than nutrients.py's separate nutrient_fmt()) is enough
     # on its own -- the grid's initial display-width fit uses whatever that
-    # fmt actually renders, no separate width table needed (M9.4).
+    # fmt actually renders, no separate width table needed.
     #
     # tone: light green only when this product actually contributes to
     # this nutrient -- a bare "output" tone (the ColumnSpec default) used

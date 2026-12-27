@@ -1,7 +1,7 @@
-"""Issues #214 (Si ratio block ideal / band minimum, Ratios Si Min cell) and #219 (min nudge over-ceiling width).
+"""Si ratio block ideal / band minimum and the Ratios Si Min cell; min nudge over-ceiling width.
 
-.venv/bin/python test_issue214_si_block.py          # model checks
-python3 test_issue214_si_block.py                   # also the headless GUI check (needs PySide6)
+.venv/bin/python test_si_block.py          # model checks
+python3 test_si_block.py                   # also the headless GUI check (needs PySide6)
 """
 from __future__ import annotations
 
@@ -19,18 +19,19 @@ HYDRO_CHAINS = {"LEAFY-100+HYDRO": ("LEAFY", "100", "HYDRO", "LEAFY-100-SOLVED")
                 "SUCCZ-60+HYDRO": ("SUCCZ", "60", "HYDRO", "SUCCZ-60-SOLVED")}
 N_VALUES = (60, 100, 120, 133, 150, 200)
 
-# Saved-recipe scores at vector x0.5 / x1 / x2 / x3. Measured 2026-11-21 at commit
-# 20ffcee, before #214/#219 (both must leave them unchanged); re-derived after #216
-# (Zn and Mo impurity figures widen the nutrient band highs, 2026-11-21): the x0.5 and
-# x1 SUCCZ-60 scores are the old ones, every other moved value comes from the Fe:Zn,
-# Zn:Cu and Zn:Mn ratio blocks reading a higher Zn high end (the x1 values equal
-# docs/reports/216-zn-mo-deltas-2026-11-21.md "after"). SUCCZ ACID rows re-derived 2026-11-22
-# after the user narrowed the H3PO4 analog to the 85 % registrants (Zn high 3,500 -> 5 mg/kg):
-# x0.5 and x1 are the pre-#216 scores again; x2 and x3 stay above them through the other
-# products' Zn impurity highs. Every row re-derived 2026-11-22 after the user's LEAFY-100 Mo/borax/Zn
-# edit (700e45b) and the #220 RO H2O (Inferred) recalibration (x1 values equal
-# docs/reports/220-ro-recalibration-deltas-2026-11-22.md "after"). Every row re-derived
-# 2026-11-23 after the #220 step 4 re-solve of all six recipes (x1 = each saved Model score).
+# Saved-recipe scores at vector x0.5 / x1 / x2 / x3. Measured 2026-11-21 before the Si block and min-nudge changes, which must both leave them
+# unchanged. Re-derived on 2026-11-21 after the Zn and Mo impurity figures
+# widened the nutrient band highs: the x0.5 and x1 SUCCZ-60 scores are the old
+# ones, every other moved value comes from the Fe:Zn, Zn:Cu and Zn:Mn ratio blocks
+# reading a higher Zn high end (the x1 values equal the "after" figures of the Zn/Mo
+# impurity delta report). SUCCZ ACID rows re-derived 2026-11-22 after the user narrowed
+# the H3PO4 analog to the 85 % registrants (Zn high 3,500 -> 5 mg/kg): x0.5 and x1 are
+# again the scores from before the impurity figures; x2 and x3 stay above them
+# through the other products' Zn impurity highs. Every row re-derived 2026-11-22 after
+# the user's LEAFY-100 Mo/borax/Zn edit and the RO H2O (Inferred)
+# recalibration: x1 values equal the "after" figures of the recalibration delta
+# report. Every row re-derived 2026-11-23 after a re-solve of all six recipes:
+# x1 = each saved Model score.
 PINNED = {
     "SUCCZ-60": [6.646682239985125, 0.0074086427817644475, 3.718363858115681, 18.25188548473162],
     "SUCCZ-60-ACID": [8.488238465666447, 0.007068863584031073, 5.558952122725697, 24.520904460273517],
@@ -81,7 +82,7 @@ def si_block_names():
             assert p["Si_Min_Norm"] - 1e-12 <= p["Si_Ideal_Norm"] <= p["Si_Max"] + 1e-12, (si_ideal, n)
             if n <= 100:
                 assert math.isclose(p["Si_Ideal_Norm"], si_ideal * n / p["N_Min"], rel_tol=1e-12)
-    print("#214 Si block names, ideal term, scalar/batch: ok")
+    print("Si block names, ideal term, scalar/batch: ok")
 
 
 def kernel_grid():
@@ -122,7 +123,7 @@ def kernel_grid():
         s = errors.normalized_cap_error(actual[i], floor[i], 20.0, 0.5,
                                         baseline_floor=None if np.isnan(base[i]) else base[i])
         assert math.isclose(s, batch[i], rel_tol=1e-12, abs_tol=1e-15), i
-    print(f"#219 kernel grid ({count} cases + 500 random rows), continuity, closed form: ok")
+    print(f"kernel grid ({count} cases + 500 random rows), continuity, closed form: ok")
 
 
 def si_nudge():
@@ -138,7 +139,7 @@ def si_nudge():
         print(f"  N {n}: nudge.min.Si = {value:.6g} = {ratio:.3f} x weight {weight:g} (was 2.56 at N 133, 257 at N 133.3)")
         assert value < 0.01 and ratio < 3.0, value
         assert minimum < floor <= ceiling
-    print("#219 Si nudge at N 133 and 133.3: ok")
+    print("Si nudge at N 133 and 133.3: ok")
 
 
 def saved_recipes_unchanged():
@@ -183,7 +184,7 @@ def gui():
         other = next(r for r in rows if r.block.get("min_name") != "Si_Ideal_Band_Min" and r.block.get("min_name"))
         assert min_col.editable(other)
         assert min_col.get(other) == other.minimum
-    print("#214 Ratios panel Si Min cell shows Si_Min_Norm, read-only: ok")
+    print("Ratios panel Si Min cell shows Si_Min_Norm, read-only: ok")
 
 
 def main():

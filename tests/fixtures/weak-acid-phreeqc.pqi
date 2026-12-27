@@ -1,4 +1,4 @@
-# PHREEQC 3.8.6 reference cases for issue #71. Run with phreeqc.dat.
+# PHREEQC 3.8.6 reference cases for the weak-acid families. Run with phreeqc.dat.
 # Each solution fixes pH and supplies 1 mmol/kgw of the indicated family.
 # SELECTED_OUTPUT reports the two conjugate species used by fertz.
 SELECTED_OUTPUT 1

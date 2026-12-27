@@ -1,8 +1,8 @@
 """
-Edit-existing-ratio-block definition (issue #100). "Edit ratio..." on the
-Ratios tab's context menu, alongside M17.5's "New ratio..." -- the gap
-that issue flags: no way to change a block's own numerator/denominator
-(or bare-nutrient) definition short of deleting it and recreating it via
+Edit-existing-ratio-block definition. "Edit ratio..." on the
+Ratios tab's context menu, alongside "New ratio...", closes a gap:
+without it, the only way to change a block's own numerator/denominator
+(or bare-nutrient) definition is deleting it and recreating it via
 "New ratio...", which loses the block's `row` provenance and any live-
 resolved `*_name` band/weight links.
 
@@ -15,8 +15,8 @@ in-grid-editable territory of the Parameters tab for every block that
 carries a `*_name` (all 17 shipped blocks do).
 
 Never re-derives validation: every check happens inside
-fertz.ratio_blocks.edit_ratio_block, the same function edit_ratio_block.py
-(the CLI) calls -- this dialog is a thin Qt form around it, mirroring
+fertz.ratio_blocks.edit_ratio_block, the same function the command-line tool
+calls -- this dialog is a thin Qt form around it, mirroring
 new_ratio.py's relationship to add_ratio_block.
 """
 

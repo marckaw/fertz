@@ -24,7 +24,7 @@
       "https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/norfalco_sulfuric_acid_handbook.pdf"
     ],
     "strength_range": {
-      "basis": "docs/sources/h2so4-rooto-drain-opener-msds.pdf states 'Sulfuric Acid 93.2%' with no tolerance; no sourced assay range. Water pickup by an opened bottle could only lower it and is unquantified.",
+      "basis": "The Rooto Drain Opener sulfuric acid MSDS states 'Sulfuric Acid 93.2%' with no tolerance; no sourced assay range. Water pickup by an opened bottle could only lower it and is unquantified.",
       "rel_high": 0.0,
       "rel_low": 0.0
     }
@@ -125,7 +125,7 @@
       }
     },
     "note": "Analog: min-max over 3 WSDA registrant record(s) of 'Sulfuric' (brand not measured); '<' = reporting limit. No source reports Al. Per kg as dosed, unscaled for dilution (registrant strengths unknown; high side conservative).",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21"
   },
   "is_fe_chelate": false,
   "is_trace": true,

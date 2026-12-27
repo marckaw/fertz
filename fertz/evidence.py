@@ -1,4 +1,4 @@
-"""Evidence-layered ingredient composition (issue #198).
+"""Evidence-layered ingredient composition.
 
 A product's `composition` is its label / dry spec and is never rewritten.
 Assays, inspection priors, moisture and stock-preparation uncertainty live in
@@ -37,14 +37,14 @@ Product classes. A *formula* product (a resolved `chemistry.molar_mass`, no
 `blend_titration`) keeps `composition` as its central value and takes its
 evidence as an effective purity, `purity x spec_c x f_c`: the dose ruler then
 weighs more damp product while `dose x purity`, the titratable active mass,
-is unchanged (#197 rule). Its range is composition x (s x f) / (s_c x f_c)
+is unchanged. Its range is composition x (s x f) / (s_c x f_c)
 at each end; s is capped at the pure compound, purity x fraction x s <= 1
 (`chemistry.fraction`, default 1). A *blend* (every other product) gets central/low/high =
 label x r x f per nutrient, where r is the prior ratio (median / p10 / p90),
 stretched to include every assay but never moved by one. `blend_titration`
 species scale with their anchor nutrient's central r x f_c.
 
-Ratios are computed on the element and shared by its oxide (#97: P2O5 is
+Ratios are computed on the element and shared by its oxide (P2O5 is
 re-derived from P with P2O5_TO_P, K2O from K); N forms share total N's ratio,
 so NH4 + NO3 + Urea still sums to N. The uniform factor f is water x stock:
 uptake u -> 1 - u, efflorescence e -> 1 / (1 - e), stock
@@ -343,7 +343,7 @@ def _formula(name, raw: dict, content: dict | None, priors, factors, notes,
             text = (f"{row['population']} {anchor} median {s_c:g} "
                     f"(p10/p90 {s_low:g}/{s_high:g}, n {row['n']}) as purity")
         # No content factor can put more active compound in a gram than the
-        # pure compound: purity x fraction x s <= 1 (#197 basis; a commodity
+        # pure compound: purity x fraction x s <= 1 (a commodity
         # prior's ratios come from below-pure fertilizer grades).
         fraction = (raw.get("chemistry") or {}).get("fraction", 1.0)
         if not _number(fraction) or fraction <= 0:

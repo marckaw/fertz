@@ -106,8 +106,8 @@ from fertz_gui.widgets import ComboBox, _is_wslg, configure_qt_platform, wslg_fi
 
 # The five saved recipes and their real chains, derived rather than spelled
 # out -- a hand-written copy of this dict here (and in test_paths.py, and in
-# test_evaluate_batch.py) silently went stale the moment issue #47 gave
-# LEAFY-100 and SUCCZ-60-ACID-XTRAZ residual layers they hadn't had before,
+# test_evaluate_batch.py) silently went stale the moment
+# LEAFY-100 and SUCCZ-60-ACID-XTRAZ got residual layers they hadn't had before,
 # and a chain missing its residual now loads every dose at zero.
 CHAINS = recipe_chains(data_dir())
 
@@ -121,7 +121,7 @@ def run(name: str, condition: bool, detail: str = "") -> bool:
 
 
 def check_wslg_combo_popup_workaround() -> bool:
-    """Issue #64: select the XWayland workaround only for real WSLg, and
+    """Select the XWayland workaround only for real WSLg, and
     exercise its resize-before-hide path independently of the offscreen QPA.
 
     Offscreen faithfully covers the combo box's internal selection state but
@@ -129,7 +129,7 @@ def check_wslg_combo_popup_workaround() -> bool:
     resize sequence inspectable without pretending offscreen is WSLg; the
     final visual assertion remains the manual WSLg smoke test.
     """
-    print("WSLg combo popup workaround (issue #64)")
+    print("WSLg combo popup workaround")
     ok = True
 
     wslg = {
@@ -157,7 +157,7 @@ def check_wslg_combo_popup_workaround() -> bool:
         ok &= run(f"explicit {backend or 'empty'} backend is preserved",
                   selected["QT_QPA_PLATFORM"] == backend)
 
-    # Issue #224: the maximize stand-in fills the Windows work area, scaled
+    # The maximize stand-in fills the Windows work area, scaled
     # onto Qt's screen geometry, or the whole screen without one.
     screen = QRect(0, 0, 1920, 1080)
     ok &= run("WSLg fill = Windows work area",
@@ -214,8 +214,8 @@ def check_wslg_combo_popup_workaround() -> bool:
 
 
 def check_rate_chart_axes() -> bool:
-    """Issue #173: wide rate labels keep their gutter and x remains run time."""
-    print("Rate-chart axis layout (issue #173)")
+    """Wide rate labels keep their gutter and x remains run time."""
+    print("Rate-chart axis layout")
     app = QApplication.instance() or QApplication([])
     metrics = QFontMetrics(app.font())
 
@@ -303,7 +303,7 @@ def check_ppm_reconciliation() -> bool:
 def check_ratio_panel_agrees_with_scorer() -> bool:
     """Every unified RatioRow must not merely be *close* to the score --
     they must sum to it exactly. Both call the scorer's own shared
-    staticmethod (_block_value / _composite_value, as of M17.2) rather than
+    staticmethod (_block_value / _composite_value) rather than
     re-deriving the arithmetic, so any drift here would mean a genuine bug;
     this is still the check standing between the panel's hand-assembled
     parameter lookups (which band/weight goes with which check, N:P2O5's
@@ -344,7 +344,7 @@ def check_ratio_panel_agrees_with_scorer() -> bool:
     return ok
 
 
-# M6: how tight "sum equals the accumulator" can be asserted for a nested
+# How tight "sum equals the accumulator" can be asserted for a nested
 # fold vs. a flat one. _nudges/_shapers_internal/_shapers_external build
 # their `total` as a flat sequence of `total += value` statements, so
 # summing their bucket's breakdown terms reproduces that total bit-exactly
@@ -401,14 +401,14 @@ def check_breakdown_sums_agree_with_scorer() -> bool:
 
 
 def check_toxic_panel_agrees_with_scorer() -> bool:
-    """Toxic Levels tab rows (issue #90) must not merely resemble the
+    """Toxic Levels tab rows must not merely resemble the
     score's own toxicity nudges -- each row's toxic_nudge must equal its
     corresponding nudge.toxic.<nutrient> breakdown entry exactly, and the
     whole column must sum to that bucket's share of result.nudges bit-exact.
     NutrientRow.toxic_nudge and Formulation._nudges both iterate
     self.nutrients in the same order and both call errors.cap_error on the
-    identical actual/cap/weight triple via the shared _toxic_actual (issue
-    #90's extraction), so summing in row order reproduces the scorer's own
+    identical actual/cap/weight triple via the shared _toxic_actual,
+    so summing in row order reproduces the scorer's own
     accumulation bit-for-bit -- the same reasoning
     check_breakdown_sums_agree_with_scorer already relies on for the flat
     nudge bucket as a whole."""
@@ -533,8 +533,8 @@ def check_zero_composition_cells_are_blank() -> bool:
 
 
 def check_ingredient_composition_precision() -> bool:
-    """Ingredients follows TEST!B:W's per-nutrient percent/ppm precision."""
-    print("Ingredient composition uses Excel's per-nutrient precision")
+    """Ingredients follows the original's per-nutrient percent/ppm precision."""
+    print("Ingredient composition uses the original's per-nutrient precision")
     session = Session()
     session.load(list(next(iter(CHAINS.values()))))
     products = session.snapshot.formulation.products
@@ -623,11 +623,11 @@ def check_ingredient_composition_precision() -> bool:
 
 
 def check_precision_column_decisions() -> bool:
-    """Issue #91: the user's per-column sig-fig calls, both the ones that match
-    the sheet (purity, qty's floor-binary rule) and the ones that
+    """The user's per-column sig-fig calls, both the ones that match
+    the original (purity, qty's floor-binary rule) and the ones that
     deliberately don't (share, pct_min/pct_max, the weight-family flat
     {:.2f}, and nutrient_fmt's merged bulk/Si tier)."""
-    print("Issue #91's precision decisions land in every affected column")
+    print("The precision decisions land in every affected column")
     session = Session()
     session.load(list(next(iter(CHAINS.values()))))
     products = session.snapshot.formulation.products
@@ -647,7 +647,7 @@ def check_precision_column_decisions() -> bool:
     ok &= run("purity is a percent column at one decimal",
               ingredient_specs["purity"].kind == "percent"
               and ingredient_specs["purity"].fmt == "{:.1%}")
-    ok &= run("share is one decimal, matching neither the sheet nor the "
+    ok &= run("share is one decimal, matching neither the original nor the "
               "GUI's old two decimals",
               ingredient_specs["share"].fmt == "{:.1%}")
 
@@ -667,7 +667,7 @@ def check_precision_column_decisions() -> bool:
               dose_fmt(si_ml) == "{:.1f}" and dose_fmt(trace_mg) == "{:.1f}")
 
     nutrient_specs = {spec.key: spec for spec in columns_for("nutrients")}
-    ok &= run("pct_min/pct_max match the sheet's flat zero decimals",
+    ok &= run("pct_min/pct_max match the original's flat zero decimals",
               nutrient_specs["pct_min"].fmt == "{:.0%}"
               and nutrient_specs["pct_max"].fmt == "{:.0%}")
     ok &= run("nutrients.py's scoring-weight columns are all a flat {:.2f}",
@@ -683,7 +683,7 @@ def check_precision_column_decisions() -> bool:
 
 
 def check_ingredients_contributions_ppm_precision() -> bool:
-    """Issue #91's 2026-09-14 revision: Ingredients' water-composition ppm
+    """The 2026-09-14 revision: Ingredients' water-composition ppm
     column and Contributions' per-nutrient ppm column now share one table
     (nutrient_columns.PPM_DECIMALS) instead of two disagreeing ones -- Mo
     used to read four decimals on Ingredients and three on Contributions."""
@@ -737,7 +737,7 @@ def check_water_composition_unit_is_on_section_header() -> bool:
 
 def check_product_sections_follow_display_order() -> bool:
     """Product sections are unique and retain canonical order internally."""
-    print("Product grids follow section order without worksheet rows")
+    print("Product grids follow section order without row positions")
     session = Session()
     session.load(list(next(iter(CHAINS.values()))))
     canonical = [
@@ -796,9 +796,9 @@ def check_product_sections_follow_display_order() -> bool:
     return ok
 
 
-def check_new_ingredient_has_no_worksheet_row() -> bool:
+def check_new_ingredient_has_no_row_id() -> bool:
     """The GUI persists and reloads a new ingredient with no fake row ID."""
-    print("New ingredients carry no worksheet row metadata")
+    print("New ingredients carry no row-position metadata")
     app = QApplication.instance() or QApplication([])
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_data = Path(temp_dir) / "data"
@@ -1107,9 +1107,9 @@ def run_annotated(name: str, condition: bool, detail: str = "") -> bool:
     return run(name, condition, detail)
 
 
-def check_issue147_154_168_annotation_scope() -> bool:
+def check_annotation_scope() -> bool:
     """New nutrient and pH assumptions stay where a user can inspect them."""
-    print("Issues #147/#154/#168 annotation scope")
+    print("Annotation scope")
     annotations = gui_flags.load_annotations(data_dir())
     everywhere = gui_flags.FlagTarget.everywhere()
 
@@ -1132,7 +1132,7 @@ def check_issue147_154_168_annotation_scope() -> bool:
         ("Ca Prills", "high:n_Ca"),
         ("Orchid Food", "low:n_P2O5"),
         ("Orchid Food", "high:n_P2O5"),
-        # Issue #198 phase 3: judgment-based evidence layers.
+        # Judgment-based evidence layers.
         ("Mg Prills", "low:n_Mg"),
         ("Agsil 16H", "low:n_Si"),
         ("Na2B4O7.10H2O", "high:n_B"),
@@ -1141,7 +1141,7 @@ def check_issue147_154_168_annotation_scope() -> bool:
         ("(NH4)6Mo7O24.4H2O", "low:n_Mo"),
         ("FeNa-EDDHA", "high:n_Fe"),
         ("MaxiBloom", "low:n_S"),
-        # Issue #201: inferred USP grade and unverified brand, bicarbonates.
+        # Inferred USP grade and unverified brand, bicarbonates.
         ("NaHCO3", "low:n_HCO3"),
         ("NaHCO3", "high:n_Na"),
         ("KHCO3", "low:n_HCO3"),
@@ -1172,7 +1172,7 @@ def check_issue147_154_168_annotation_scope() -> bool:
         "inferred_blends:Orchid Food",
         "inferred_blends:Resinator",
         "bicarbonate:RO H2O (Inferred) source carbon",
-        # Issue #198 phase 4: judgment rows of the pH/acid band.
+        # Judgment rows of the pH/acid band.
         "acid_band:Demand: RSS low – high",
         "proton_sources:CO2 exchange",
         "proton_sources:H2SO4 (60.3%) strength",
@@ -1202,10 +1202,10 @@ def check_issue147_154_168_annotation_scope() -> bool:
     return ok
 
 
-def check_issue198_band_rows() -> bool:
-    """#198 phase 4: band sections on the pH tab, acid band columns on Doses,
+def check_band_rows() -> bool:
+    """Band sections on the pH tab, acid band columns on Doses,
     flagged judgment rows paint, and range tooltips name their source."""
-    print("Issue #198 pH/acid band rows")
+    print("pH/acid band rows")
     from fertz_gui.panels.doses import build_rows as build_dose_rows
     session = Session()
     session.load(list(CHAINS["SUCCZ-60"]))
@@ -1231,7 +1231,7 @@ def check_issue198_band_rows() -> bool:
               len(stages) == len(result.acid_dose_stages) >= 2)
     expected_stage = result.acid_dose_stages[1]
     stage_row = by_key[stages[1]]
-    ok &= run("a staging row states fresh, rested and air pH (issue #203)",
+    ok &= run("a staging row states fresh, rested and air pH",
               all(text in stage_row.detail for text in (
                   "right after adding (no CO2 lost) "
                   f"{expected_stage['predicted_pH_fresh']:.3f}",
@@ -1306,8 +1306,8 @@ def check_model_owned_flag_scopes() -> bool:
 
 
 def check_scoped_cell_flags() -> bool:
-    """Issue #93: v2 scopes resolve and mutate without cross-scope loss."""
-    print("Scoped cell flags (issue #93)")
+    """v2 scopes resolve and mutate without cross-scope loss."""
+    print("Scoped cell flags")
     cell = gui_flags.CellKey("doses", "CaNO3", "qty")
     recipe_key = "LEAFY+100"
     ok = True
@@ -1383,10 +1383,10 @@ def check_scoped_cell_flags() -> bool:
 
 
 def check_notes_bucket_scoping() -> bool:
-    """Issue #87: the Notes tab's "notes" bucket resolves and clears
+    """The Notes tab's "notes" bucket resolves and clears
     exactly like every other scoped-cell-flag bucket -- adding it to
     _BUCKETS needed no new resolution logic, so this just proves that."""
-    print("Notes bucket scoping (issue #87)")
+    print("Notes bucket scoping")
     ok = True
     cell = gui_flags.CellKey("notes", "recipe")
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -1429,8 +1429,8 @@ def check_notes_bucket_scoping() -> bool:
 
 
 def check_all_grid_flag_hooks() -> bool:
-    """Issue #93 wires the formerly uncovered Doses/pH/Score grids too."""
-    print("All data-grid flag hooks (issue #93)")
+    """The formerly uncovered Doses/pH/Score grids are wired too."""
+    print("All data-grid flag hooks")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100-ACID"]))
@@ -1461,11 +1461,11 @@ def check_all_grid_flag_hooks() -> bool:
     return ok
 
 
-def check_issue189_live_score_breakdown() -> bool:
-    """Issue #189: the Score panel's term values come from the *current*
+def check_live_score_breakdown() -> bool:
+    """The Score panel's term values come from the *current*
     snapshot's breakdown, so % of bucket / % of score never divide a frozen
     numerator by moving totals; the grid rebuilds only on a key-set change."""
-    print("Live Score breakdown (issue #189)")
+    print("Live Score breakdown")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100-ACID"]))
@@ -1521,10 +1521,10 @@ def check_issue189_live_score_breakdown() -> bool:
     return ok
 
 
-def check_issue134_edta_block() -> bool:
-    """Issue #134: the Ratios-tab EDTA chelation block is display only and
+def check_edta_block() -> bool:
+    """The Ratios-tab EDTA chelation block is display only and
     renders with and without stocks dosed."""
-    print("EDTA chelation block (issue #134)")
+    print("EDTA chelation block")
     app = QApplication.instance() or QApplication([])
     ok = run("no report shows --",
              edta_summary(None, "why") == ("EDTA chelation: --", "why"))
@@ -1558,14 +1558,14 @@ def check_issue134_edta_block() -> bool:
               and "jar's water content is unmeasured" in label.toolTip()
               and "Display only; not scored." in label.toolTip())
 
-    # Re-derived for the LEAFY-100 layer re-solved 2026-11-20 (plantz #192
-    # step 7): was Demand 4.52-4.82-5.23 | Supply 4.45-4.71-4.95 | Net to
+    # Re-derived for the LEAFY-100 layer re-solved 2026-11-20:
+    # was Demand 4.52-4.82-5.23 | Supply 4.45-4.71-4.95 | Net to
     # add 0.07-0.11-0.28, Fe-EDTA pH limit 7.23, Mn 69%. Re-derived again for
-    # #216 (2026-11-21): the high-water demand reads the Zn high end, which now
+    # 2026-11-21: the high-water demand reads the Zn high end, which now
     # includes the Zn impurity figures: was Demand 6.50-6.91-7.44, Net to add
     # 0.01-0.06-0.23. Again for the user's 2026-11-22 manual Mo/borax/Zn
-    # proportions (700e45b): was Demand 6.50-6.91-7.63 | Supply 6.48-6.85-7.22.
-    # Again for the #220 step 4 re-solve (2026-11-23): was Demand
+    # proportions: was Demand 6.50-6.91-7.63 | Supply 6.48-6.85-7.22.
+    # Again for the 2026-11-23 re-solve: was Demand
     # 6.58-7.00-7.72 | Supply 6.56-6.94-7.31 | Net 0.01-0.06-0.41, Mn 72%.
     ok &= run("LEAFY-100 numbers: demand, supply, net, Fe-EDTA pH limit",
               "Demand 5.97-6.36-7.02 | Supply 5.96-6.31-6.64 | "
@@ -1613,7 +1613,7 @@ def check_issue134_edta_block() -> bool:
     return ok
 
 
-def check_issue180_proton_balance_warning() -> bool:
+def check_proton_balance_warning() -> bool:
     """Real session edits refresh the panel's model-owned warning."""
     app = QApplication.instance() or QApplication([])
     session = Session()
@@ -1621,8 +1621,8 @@ def check_issue180_proton_balance_warning() -> bool:
     for product in session.snapshot.formulation.products:
         if product.kind == "buffer":
             session.edit_parameter(product.parameter, 0)
-    # Agsil off: the #220 re-solve's Agsil dose alone makes LEAFY-100 need
-    # acid at pH 8 (the user, 2026-11-23; the crash that exposed it is #221).
+    # Agsil off since a re-solve: its Agsil dose alone makes LEAFY-100 need
+    # acid at pH 8 (the user, 2026-11-23). That exposed a crash.
     session.edit_parameter("P_Agsil_16H", 0)
     session.edit_parameter("pH", 8)
     panel = build_ph_panel(session)
@@ -1641,10 +1641,10 @@ def check_issue180_proton_balance_warning() -> bool:
     return ok
 
 
-def check_issue86_npk_summary() -> bool:
-    """Issue #86: the Ratios-tab N-P-K label is display only and agrees with
+def check_npk_summary() -> bool:
+    """The Ratios-tab N-P-K label is display only and agrees with
     the N:P2O5 and K2O:N rows."""
-    print("N-P-K summary (issue #86)")
+    print("N-P-K summary")
     app = QApplication.instance() or QApplication([])
     unset = "N-P-K: --"
     guard = "NPK_Ratio_N must be greater than 0 (Parameters tab)."
@@ -1692,7 +1692,7 @@ def check_issue86_npk_summary() -> bool:
                   if lab.text().startswith("N-P-K")), None)
     ok &= run("panel label is set after a snapshot",
               # 3-1.00-4.44 before the 2026-11-20 LEAFY-100 re-solve; 3-1.00-4.50
-              # before the #220 step 4 re-solve (K 124.5 -> 91.6 ppm).
+              # before a later one moved K from 124.5 to 91.6 ppm.
               label is not None and label.text().endswith(": 3-1.00-3.32"),
               detail=label.text() if label else "no label")
     ok &= run("label is selectable and carries the tooltip",
@@ -1727,14 +1727,14 @@ def check_issue86_npk_summary() -> bool:
     return ok
 
 
-def check_issue160_carbonate_stress_rows() -> bool:
-    """Issue #160 renders model-owned stress consequences without redoing math."""
-    print("Carbonate stress pH-model rows (issue #160)")
+def check_carbonate_stress_rows() -> bool:
+    """Renders model-owned stress consequences without redoing math."""
+    print("Carbonate stress pH-model rows")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["SUCCZ-60"]))
-    # The stress case needs an N:S band it really crosses; issue #179
-    # widened N:S to 3-8, so the old 6-12 band is applied as an edit.
+    # The stress case needs an N:S band it really crosses. N:S was since
+    # widened to 3-8, so the old 6-12 band is applied as an edit.
     session.edit_parameter("NS_Ratio_Min", 6)
     session.edit_parameter("NS_Ratio_Max", 12)
     rows = [row for row in build_ph_rows(session) if isinstance(row, PHRow)]
@@ -1796,7 +1796,7 @@ def check_driver_run_breakdown_matches_plain() -> bool:
     opening START evaluate and, since the phase loop body never executes,
     goes straight to the closing END evaluate this test cares about. No
     `_search` call happens, so this is one of the "cheap checks that run no
-    live search" CLAUDE.md's concurrent-solves rule explicitly allows
+    live search" the one-solve-at-a-time rule explicitly allows
     alongside (or instead of) an actual solve -- not a live solve itself.
     """
     print("Driver.run(breakdown=True) matches Driver.run(breakdown=False) "
@@ -1863,8 +1863,8 @@ def check_solved_result_persistence() -> bool:
 
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
-    # The committed -SOLVED layer carries its own benchmarks since #70's
-    # backfill, so "pre-solve" is whatever the load already holds.
+    # The committed -SOLVED layer carries its own backfilled benchmarks,
+    # so "pre-solve" is whatever the load already holds.
     pre_solve = {name: session.snapshot.parameters.get(name)
                  for name in SOLVED_BENCHMARK_NAMES}
     session.apply_result_as_edits(solved, "test solved reconciliation")
@@ -1923,18 +1923,18 @@ def check_solved_result_persistence() -> bool:
     return ok
 
 
-def check_issue88_snapshot_persistence() -> bool:
+def check_snapshot_persistence() -> bool:
     """
-    The full-parameter-table snapshot (issue #88) round-trips through JSON,
+    The full-parameter-table snapshot round-trips through JSON,
     is genuinely invisible to ParameterSet's override machinery (the
     architectural risk this design was built to avoid -- storing it inside
     data/overrides/ would let a future -SOLVED load silently re-freeze
-    every one of these names as a live override, the same failure shape
-    issue #67 fixes, just worse), and Session's load-time drift diff
+    every one of these names as a live override, the failure shape of a
+    frozen derived scalar, just worse), and Session's load-time drift diff
     handles all three real states: no snapshot yet, an unchanged snapshot,
     and a genuinely stale one.
     """
-    print("Issue #88 full-snapshot persistence and drift diff")
+    print("Full-snapshot persistence and drift diff")
     ok = True
 
     formulation = Formulation.load(data_dir(), overrides=CHAINS["LEAFY-100"])
@@ -1969,8 +1969,8 @@ def check_issue88_snapshot_persistence() -> bool:
                   not any("Quality" in layer
                           for layer in parameters.available.values()))
 
-        # The committed data now carries a snapshot for every saved recipe
-        # (issue #70's backfill), so the "no snapshot yet" cases use a copy
+        # The committed data now carries a snapshot for every saved recipe,
+        # so the "no snapshot yet" cases use a copy
         # with solved_snapshots/ removed.
         bare_data = Path(temp_dir) / "bare_data"
         shutil.copytree(data_dir(), bare_data,
@@ -2001,7 +2001,7 @@ def check_issue88_snapshot_persistence() -> bool:
                   drift_names == {"Ca_Total"},
                   f"drift_names={drift_names}")
 
-    # Issue #196: the real failure mode. A solve starts from the *prior*
+    # The real failure mode. A solve starts from the *prior*
     # layer, so the Result it hands back carries the old P_* proportions;
     # a snapshot written from that result drifted the moment its recipe was
     # reloaded. The writer must derive the table from the saved layer.
@@ -2036,7 +2036,7 @@ def check_issue88_snapshot_persistence() -> bool:
         session.data_dir = str(temp_data)
         session.load(list(resolve_chain(temp_data, recipe)))
         ok &= run("a snapshot written after the layer reloads with zero "
-                  "drift (issue #196)",
+                  "drift",
                   session.snapshot_drift == [],
                   f"drift={session.snapshot_drift!r}"[:200])
 
@@ -2048,13 +2048,13 @@ def check_issue88_snapshot_persistence() -> bool:
         bare_session.data_dir = str(bare_data)
         bare_session.load(list(CHAINS["LEAFY-100"]))
         ok &= run("a real committed -SOLVED layer with no solved_snapshots/ "
-                  "counterpart (a file predating issue #88) reports no "
+                  "counterpart (a file predating snapshots) reports no "
                   "drift claim, not hundreds of spurious \"missing\" keys",
                   not (bare_data / "solved_snapshots"
                        / "LEAFY-100-SOLVED.json").exists()
                   and bare_session.snapshot_drift is None)
 
-    # Issue #70's backfill committed a snapshot beside every canonical
+    # A backfill committed a snapshot beside every canonical
     # -SOLVED layer; each must still match a fresh resolve of its chain.
     for recipe, chain in CHAINS.items():
         real_session = Session()
@@ -2069,10 +2069,10 @@ def check_issue88_snapshot_persistence() -> bool:
 
 
 def check_save_layer_selection() -> bool:
-    """M12.7: "Save as layer..." lets you pick which pending edits get
+    """"Save as layer..." lets you pick which pending edits get
     written, via SaveLayerDialog, rather than always writing every one of
-    session.edits. Runs entirely headless -- no live solve, per CLAUDE.md."""
-    print("Selective Save-as-layer dialog (M12.7)")
+    session.edits. Runs entirely headless -- no live solve needed."""
+    print("Selective Save-as-layer dialog")
     app = QApplication.instance() or QApplication([])
     window = MainWindow()
     window.session.load(list(CHAINS["LEAFY-100"]))
@@ -2194,7 +2194,7 @@ def check_save_layer_selection() -> bool:
 
 
 def check_supplementary_water_acid_checkbox() -> bool:
-    """Issue #76's sole dedicated recipe setting stays in Session state."""
+    """The acid switch's sole dedicated recipe setting stays in Session state."""
     print("Ingredients supplementary-water acid checkbox")
     app = QApplication.instance() or QApplication([])
     session = Session()
@@ -2206,7 +2206,7 @@ def check_supplementary_water_acid_checkbox() -> bool:
               and not check.isEnabled() and not check.isChecked())
     toolbar = panel.layout().itemAt(0).layout()
     ok &= run("checkbox sits in the Ingredients toolbar opposite save, "
-              "before its issue #108 buffer sibling",
+              "before its buffer sibling",
               toolbar.itemAt(toolbar.count() - 2).widget() is check)
 
     session.load(list(CHAINS["LEAFY-100-ACID"]))
@@ -2250,8 +2250,8 @@ def check_supplementary_water_acid_checkbox() -> bool:
 
 
 def check_supplementary_water_buffer_checkbox() -> bool:
-    """Issue #108's buffer-side sibling stays in Session state, mirroring
-    the acid checkbox (issue #76) above."""
+    """The buffer-side sibling stays in Session state, mirroring
+    the acid checkbox above."""
     print("Ingredients supplementary-water buffer checkbox")
     app = QApplication.instance() or QApplication([])
     session = Session()
@@ -2263,7 +2263,7 @@ def check_supplementary_water_buffer_checkbox() -> bool:
               and not check.isEnabled() and not check.isChecked())
     toolbar = panel.layout().itemAt(0).layout()
     ok &= run("checkbox sits in the Ingredients toolbar, last, after its "
-              "issue #76 acid sibling",
+              "acid sibling",
               toolbar.itemAt(toolbar.count() - 1).widget() is check)
 
     session.load(list(CHAINS["LEAFY-100-ACID"]))
@@ -2307,7 +2307,7 @@ def check_supplementary_water_buffer_checkbox() -> bool:
 
 
 def check_bool_column_checkbox_flags() -> bool:
-    """Issue #89: every editable bool column grants ItemIsUserCheckable,
+    """Every editable bool column grants ItemIsUserCheckable,
     and only where its own gating already allows an edit at all."""
     print("Bool-column checkbox flags")
     session = Session()
@@ -2325,10 +2325,10 @@ def check_bool_column_checkbox_flags() -> bool:
 
     ordinary = find_row("RO H2O")
     rain = find_row("Rain")
-    # issue #48's rescoped port (all ingredients static-capable): a salt
+    # All ingredients are static-capable: a salt
     # that never had a Static_* name before, plus one acid and one buffer
-    # -- both only made static-capable by issue #50's group-normalization
-    # fix landing first.
+    # -- both only made static-capable once the group-normalization
+    # fix landed.
     ca_prills = find_row("Ca Prills")
     h3po4 = find_row("H3PO4")
     nahco3 = find_row("NaHCO3")
@@ -2344,11 +2344,11 @@ def check_bool_column_checkbox_flags() -> bool:
     ok &= run("static is checkable on an ordinary row", checkable(ordinary, "static"))
     ok &= run("static is checkable on a previously-unwired ordinary row (Ca Prills)",
               checkable(ca_prills, "static"))
-    ok &= run("static is checkable on an acid (H3PO4, issue #50 unblocked this)",
+    ok &= run("static is checkable on an acid (H3PO4)",
               checkable(h3po4, "static"))
-    ok &= run("static is checkable on a buffer (NaHCO3, issue #50 unblocked this)",
+    ok &= run("static is checkable on a buffer (NaHCO3)",
               checkable(nahco3, "static"))
-    ok &= run("static stays inert on Rain (outside RunTheSolver's live row range)",
+    ok &= run("static stays inert on Rain (outside the original's live row range)",
               not checkable(rain, "static"))
     ok &= run("trace (no setter) is never checkable",
               not checkable(ordinary, "trace"))
@@ -2364,7 +2364,7 @@ def check_bool_column_checkbox_flags() -> bool:
 
 
 def check_bool_column_checkbox_toggle() -> bool:
-    """Issue #89: a Qt.CheckStateRole write -- what a real checkbox click
+    """A Qt.CheckStateRole write -- what a real checkbox click
     delivers -- reaches spec.set as a Python bool, through the real grid."""
     print("Bool-column checkbox toggle")
     app = QApplication.instance() or QApplication([])
@@ -2388,7 +2388,7 @@ def check_bool_column_checkbox_toggle() -> bool:
     for key, param_of in (
         ("on", lambda p: p.enable_parameter),
         ("static", lambda p: p.static_parameter),
-        # RO H2O has a named Min_RO_H2O cell (issue #132), so its "min"
+        # RO H2O has a named Min_RO_H2O cell, so its "min"
         # checkbox resolves through the parameter exactly like on/static,
         # not the raw-field path "bounce" still uses below.
         ("min", lambda p: p.minimize_parameter),
@@ -2430,7 +2430,7 @@ def check_bool_column_checkbox_toggle() -> bool:
 
 
 def check_bool_column_checkbox_raw_int_roundtrip() -> bool:
-    """Post-#89 regression: a real checkbox click delivers its new state to
+    """Regression: a real checkbox click delivers its new state to
     setData() as a bare Python int (2/0), not the Qt.CheckState enum --
     crossing PySide6's generic QVariant-typed setData(index, value, role)
     binding drops the enum type. `Qt.CheckState` is a plain Enum, not an
@@ -2441,7 +2441,7 @@ def check_bool_column_checkbox_raw_int_roundtrip() -> bool:
     The earlier check_bool_column_checkbox_toggle test above never caught
     this because it writes Qt.Checked/Qt.Unchecked (the enum) directly --
     this test reproduces the actual int-typed write a real click sends."""
-    print("Bool-column checkbox raw-int round trip (post-#89 regression)")
+    print("Bool-column checkbox raw-int round trip (regression)")
     app = QApplication.instance() or QApplication([])
     session = Session()
     panel = build_ingredients_panel(session)
@@ -2479,14 +2479,14 @@ def check_bool_column_checkbox_raw_int_roundtrip() -> bool:
 
 
 def check_grid_checkboxes_centered() -> bool:
-    """Issue #138: every checkbox cell uses the centred style rectangle.
+    """Every checkbox cell uses the centred style rectangle.
 
     Exercise both grids that currently declare real bool columns, including
     Ingredients' editable switches and Parameters' read-only Derived? cells.
     Checking every populated CheckStateRole cell also covers checked and
     unchecked indicators without coupling the assertion to column names.
     """
-    print("Grid checkbox centering (issue #138)")
+    print("Grid checkbox centering")
     app = QApplication.instance() or QApplication([])
     session = Session()
     ingredients = build_ingredients_panel(session)
@@ -2533,14 +2533,14 @@ def check_grid_checkboxes_centered() -> bool:
 
 
 def check_bool_column_checkbox_real_multiclick() -> bool:
-    """Post-#89 regression: a real mouse click, repeated several times on
+    """Regression: a real mouse click, repeated several times on
     the same checkbox, through the actual running grid -- what
     check_bool_column_checkbox_toggle's direct setData() calls can't catch,
     since Qt's own click handling is what delivers the bare-int value the
     raw-int test above targets. Confirms both directions survive more than
     one click in a row (the original bug: only the first click ever took
     effect)."""
-    print("Bool-column real multi-click round trip (post-#89 regression)")
+    print("Bool-column real multi-click round trip (regression)")
     app = QApplication.instance() or QApplication([])
     session = Session()
     panel = build_ingredients_panel(session)
@@ -2586,9 +2586,9 @@ def check_bool_column_checkbox_real_multiclick() -> bool:
 
 
 def check_percent_editor_percentage_points() -> bool:
-    """Issue #146: grid percentage editors use the same human-facing units
+    """Grid percentage editors use the same human-facing units
     as their display cells, while model/session values remain fractions."""
-    print("Percent editor percentage-point round trip (issue #146)")
+    print("Percent editor percentage-point round trip")
     app = QApplication.instance() or QApplication([])
     delegate = EditorDelegate()
     option = QStyleOptionViewItem()
@@ -2669,10 +2669,10 @@ def check_percent_editor_percentage_points() -> bool:
 
 
 def check_share_edit_multi_parameter_undo() -> bool:
-    """Issue #185: a "%" edit on a lone buffer member is reachable only
+    """A "%" edit on a lone buffer member is reachable only
     through P_Buffer_Total, so it writes two parameters -- as ONE undo step
     with the shown share equal to the typed one, and undo restores both."""
-    print("Lone-buffer share edit is one undo step (issue #185)")
+    print("Lone-buffer share edit is one undo step")
     from fertz_gui.panels.ingredients import _share_set
 
     session = Session()
@@ -2707,16 +2707,16 @@ def check_share_edit_multi_parameter_undo() -> bool:
 
 
 def check_bool_column_editor_dropped() -> bool:
-    """Issue #89: a genuine bool column no longer pops a redundant combo-box
+    """A genuine bool column no longer pops a redundant combo-box
     editor over its checkbox glyph. The Parameters "Value" column is the one
     column that shares this code path for a different reason (it mixes
     bool/float/str across rows) -- confirmed unaffected: it still gets a
     combo-box editor for a bool-valued row, just not the drop-to-None
     treatment a real bool column gets, since it is reached via the
     delegate's runtime type detection rather than a declared bool `kind`.
-    Issue #118 (that detection never actually firing, because `get=`
+    That detection never actually firing (because `get=`
     returned a pre-formatted display string rather than the raw bool) is
-    fixed now via `ColumnSpec.get_edit` -- see
+    fixed now via `ColumnSpec.get_edit`. See
     check_parameters_value_column_bool_roundtrip for the full round trip."""
     print("Bool-column combo-box editor dropped")
     session = Session()
@@ -2732,7 +2732,7 @@ def check_bool_column_editor_dropped() -> bool:
     ordinary = next(i for i, r in enumerate(ing_rows)
                      if isinstance(r, ProductRow) and r.product.name == "RO H2O")
     on_col = ing_specs.index(next(s for s in ing_specs if s.key == "on"))
-    ok = run("a real bool column's editor is dropped (issue #89)",
+    ok = run("a real bool column's editor is dropped",
               delegate.createEditor(None, option, ing_model.index(ordinary, on_col))
               is None)
 
@@ -2745,13 +2745,13 @@ def check_bool_column_editor_dropped() -> bool:
     value_editor = delegate.createEditor(
         None, option, param_model.index(bool_row, value_col))
     ok &= run("Parameters' mixed Value column now gets a combo-box editor "
-              "for a bool-valued row (issue #118, fixed)",
+              "for a bool-valued row (fixed)",
               isinstance(value_editor, QComboBox))
     return ok
 
 
 def check_parameters_value_column_bool_roundtrip() -> bool:
-    """Issue #118: the Parameters panel's mixed-type "Value" column must
+    """The Parameters panel's mixed-type "Value" column must
     round-trip a bool parameter as a real `bool`, not the literal string a
     plain QLineEdit would have committed. `ColumnSpec.get_edit` is the fix
     -- it hands the delegate's runtime type detection (and setEditorData/
@@ -2759,7 +2759,7 @@ def check_parameters_value_column_bool_roundtrip() -> bool:
     still returns the formatted `.display` string for Qt.DisplayRole. This
     checks both ends: the editor type, and that committing through
     setData() actually lands a bool in session.edits."""
-    print("Parameters Value column bool round trip (issue #118)")
+    print("Parameters Value column bool round trip")
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
     delegate = EditorDelegate()
@@ -2792,10 +2792,10 @@ def check_parameters_value_column_bool_roundtrip() -> bool:
 
 
 def check_parameters_group_by_nutrient() -> bool:
-    """Issue #109 follow-up: both views cover the exact resolved parameter
+    """Follow-up: both views cover the exact resolved parameter
     set; the opt-in/default view groups by nutrient *and* ingredient, while
     the unchecked view preserves meaningful mechanism bands."""
-    print("Parameters grouping invariant (issue #109)")
+    print("Parameters grouping invariant")
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
     ok = True
@@ -2903,10 +2903,10 @@ def check_parameters_group_by_nutrient() -> bool:
 
 
 def check_ingredient_editor_rate_term_paging() -> bool:
-    """Issue #133: rate-expression terms are pages rather than a growing
+    """Rate-expression terms are pages rather than a growing
     vertical list. Navigation is presentation-only; structural and factor
     edits still emit exactly once and feed the existing live-commit path."""
-    print("Ingredient editor rate-term paging (issue #133)")
+    print("Ingredient editor rate-term paging")
     app = QApplication.instance() or QApplication([])
     expression = {
         "aggregate": "max",
@@ -3027,13 +3027,13 @@ def check_ingredient_editor_rate_term_paging() -> bool:
 
 
 def check_ingredient_editor_live_commit() -> bool:
-    """Issue #98: the embedded Edit Ingredient tab commits each field the
+    """The embedded Edit Ingredient tab commits each field the
     instant its edit completes -- no Apply/OK step -- and a paired P/P2O5
     (or K/K2O) composition edit must land as exactly one undo step, not
     two, since CompositionEditor.valuesChanged is gated on _pairing_active
     and only connected to _update_sum *after* the oxide-pairing signal
     connections (see ingredient_editor.py's module comments)."""
-    print("Ingredient editor live-commit (issue #98)")
+    print("Ingredient editor live-commit")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
@@ -3073,9 +3073,9 @@ def check_ingredient_editor_live_commit() -> bool:
                   and abs(committed.get("P2O5", 0.0)
                           - composition_editor._raw(p2o5_spin.value())) < 1e-9)
 
-    # Issue #127: `ordinary` isn't guaranteed to have a rate_expression
+    # `ordinary` isn't guaranteed to have a rate_expression
     # built, and switching *to* Computed with nothing built is correctly a
-    # no-op (issue #121 guard) -- pick a product that genuinely has one so
+    # no-op, by the guard: pick a product that genuinely has one so
     # this generic switch check always has something committable both
     # directions.
     computed_name = next(
@@ -3105,7 +3105,7 @@ def check_ingredient_editor_live_commit() -> bool:
 
 
 def check_ingredient_editor_frozen_lists_refresh() -> bool:
-    """Issue #120: the composition table and rate-expression dropdowns used
+    """The composition table and rate-expression dropdowns used
     to be built from the nutrient/parameter lists as they existed at panel-
     construction time -- always empty, since app.py builds every panel
     before a recipe is ever loaded -- and never refreshed. Construct the
@@ -3113,7 +3113,7 @@ def check_ingredient_editor_frozen_lists_refresh() -> bool:
     then load a chain, and confirm both widgets pick up the real lists via
     _refresh_products's chain_changed handler rather than staying frozen at
     zero."""
-    print("Ingredient editor composition/rate lists refresh on load (issue #120)")
+    print("Ingredient editor composition/rate lists refresh on load")
     app = QApplication.instance() or QApplication([])
     session = Session()
     panel = build_ingredient_editor_panel(session)
@@ -3140,29 +3140,29 @@ def check_ingredient_editor_frozen_lists_refresh() -> bool:
 
 
 def check_ingredient_editor_rate_mode_round_trip() -> bool:
-    """Issue #121: switching rate mode Computed -> Fixed -> Computed used
+    """Switching rate mode Computed -> Fixed -> Computed used
     to leave the radio snapped back on Fixed -- clicking Computed always
     read the just-reseeded (empty) expression editor as None and pushed an
     invalid (None, None) pair, which _load() reads as "must be Fixed."
     Drive the full round trip on a real computed-rate product and confirm
     it actually lands back on Computed, not Fixed.
 
-    Issue #126: the radio landing back on Computed wasn't the whole story
+    The radio landing back on Computed wasn't the whole story
     -- the prior two individual field updates re-entered _load() via
     their synchronous rebuilds and reseeded
     rate_expression_editor from a spec that only had rate_value committed
     yet, silently wiping the live expression out of the widget itself even
     though the radio read correctly. Assert the actual expression data
-    (not just the radio) survives the round trip -- the gap that let #126
-    ship past this test's original #121 assertions.
+    (not just the radio) survives the round trip: the gap that let that bug
+    ship past this test's original assertions.
 
-    Issue #127: rate_mode is now the explicit, persisted decision, and the
+    rate_mode is now the explicit, persisted decision, and the
     pair is no longer forced into strict either/or -- rate_expression is
     preserved across a save made while Fixed is active (so this round trip
     still finds it intact), while rate_value is forced to None on any save
     made while Computed is active (it's a live read-only preview there, not
     a literal worth keeping)."""
-    print("Ingredient editor rate-mode round trip (issues #121/#126/#127)")
+    print("Ingredient editor rate-mode round trip")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
@@ -3213,7 +3213,7 @@ def check_ingredient_editor_rate_mode_round_trip() -> bool:
 
 
 def check_ingredient_editor_rate_widgets_always_visible() -> bool:
-    """Issue #126: on a *fresh* panel's very first _load() call, the rate
+    """On a *fresh* panel's very first _load() call, the rate
     mode radio could show "Computed" checked while the still-visible
     widget was the Fixed-value spinner -- QButtonGroup starts with neither
     button checked, and Qt only emits `toggled` for a button whose checked
@@ -3226,7 +3226,7 @@ def check_ingredient_editor_rate_widgets_always_visible() -> bool:
     -- exactly the trigger the user reported -- and confirm both rate widgets
     are visible/enabled and the radio already matches immediately, with no
     need to detour through another ingredient first."""
-    print("Ingredient editor rate widgets visible on first load (issue #126)")
+    print("Ingredient editor rate widgets visible on first load")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
@@ -3249,7 +3249,7 @@ def check_ingredient_editor_rate_widgets_always_visible() -> bool:
     ok &= run("both rate widgets visible without viewing another ingredient",
               panel.rate_value_spin.isVisible()
               and panel.rate_expression_editor.isVisible())
-    # Issue #127: Value is a read-only live preview while Computed is
+    # Value is a read-only live preview while Computed is
     # active, not an editable literal -- only rate_expression_editor stays
     # enabled in that state.
     ok &= run("Value is read-only, expression editor enabled, while Computed",
@@ -3261,13 +3261,13 @@ def check_ingredient_editor_rate_widgets_always_visible() -> bool:
 
 
 def check_ingredient_editor_save_button_present() -> bool:
-    """Issue #119: "Save ingredient changes..." used to exist only on the
+    """"Save ingredient changes..." used to exist only on the
     Ingredients grid tab, even though every field Edit Ingredient itself
     edits needs it too. Build the real MainWindow (headless) and confirm
     both tabs' save buttons exist and enable/disable together off the same
     session.product_edits state, regardless of which tab's edit triggered
     it."""
-    print("Ingredient editor save button on both tabs (issue #119)")
+    print("Ingredient editor save button on both tabs")
     app = QApplication.instance() or QApplication([])
     window = MainWindow()
     ok = run("grid save button exists", hasattr(window, "save_ingredients_button"))
@@ -3293,9 +3293,9 @@ def check_ingredient_editor_save_button_present() -> bool:
 
 
 def check_console_pause_and_next_phase_controls() -> bool:
-    """Issues #94/#95: the Console exposes separate, correctly-forwarded
+    """The Console exposes separate, correctly-forwarded
     pause and whole-phase controls without starting a real solve."""
-    print("Console Pause and NEXT PHASE controls (issues #94/#95)")
+    print("Console Pause and NEXT PHASE controls")
     app = QApplication.instance() or QApplication([])
     window = MainWindow()
     ok = run("Pause and NEXT PHASE start disabled outside a solve",
@@ -3365,14 +3365,14 @@ def check_console_pause_and_next_phase_controls() -> bool:
 
 
 def check_tab_refresh_lifecycle() -> bool:
-    """Issue #139: hidden tabs defer UI work, then catch up once.
+    """Hidden tabs defer UI work, then catch up once.
 
     The small fake-session portion pins the gate's precedence/coalescing
     contract directly.  The real-window portion verifies the contract is
     actually installed around models, non-tab controls, and the embedded
     ingredient editor rather than merely existing as an unused helper.
     """
-    print("Lifecycle-aware inactive-tab refresh (issue #139)")
+    print("Lifecycle-aware inactive-tab refresh")
     ok = True
 
     class FakeSession(QObject):
@@ -3551,7 +3551,7 @@ def check_tab_refresh_lifecycle() -> bool:
 
 
 def check_notes_panel_scoping_and_autosave() -> bool:
-    """Issue #87: the Notes tab autosaves per scope, reseeds on recipe
+    """The Notes tab autosaves per scope, reseeds on recipe
     switch, and falls back exactly the way scoped cell flags already do.
 
     Copies data/ into a temp dir first, like the SOLVED-benchmark
@@ -3560,7 +3560,7 @@ def check_notes_panel_scoping_and_autosave() -> bool:
     session.set_scoped_flag/clear_scoped_flag calls, so it must not touch
     the real data/annotations.json.
     """
-    print("Notes tab autosave and scoping (issue #87)")
+    print("Notes tab autosave and scoping")
     app = QApplication.instance() or QApplication([])
     ok = True
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -3639,9 +3639,9 @@ def check_notes_panel_scoping_and_autosave() -> bool:
 
 
 def check_grid_refresh_work_avoidance() -> bool:
-    """Issue #145: ordinary resets retain fitted widths, unchanged live
+    """Ordinary resets retain fitted widths, unchanged live
     snapshots emit no paint work, and paired ingredient edits rebuild once."""
-    print("Active-grid refresh work avoidance (issue #145)")
+    print("Active-grid refresh work avoidance")
     app = QApplication.instance() or QApplication([])
     ok = True
 
@@ -3719,11 +3719,11 @@ def check_grid_refresh_work_avoidance() -> bool:
     return ok
 
 
-def check_audit_2026_10_04_gui_fixes() -> bool:
-    """2026-10-04 audit, Phase 2: headless checks for the GUI fixes that can
+def check_gui_fixes() -> bool:
+    """Headless checks for the GUI fixes that can
     be confirmed without a live window (focus/timing behaviour needs a
-    human look -- see the plan's live-check list)."""
-    print("2026-10-04 audit: GUI fixes")
+    human look)."""
+    print("GUI fixes")
     app = QApplication.instance() or QApplication([])
     ok = True
 
@@ -3860,7 +3860,7 @@ def check_audit_2026_10_04_gui_fixes() -> bool:
               window.load_recipe_button.isEnabled()
               and window.save_layer_button.isEnabled())
 
-    # Issue #190: the finish handlers run while the worker's thread can still
+    # The finish handlers run while the worker's thread can still
     # read as running, and session.adopt emits snapshot_changed synchronously
     # inside them -- the status line must be the settled one anyway.
     class _StillRunning:
@@ -3880,7 +3880,7 @@ def check_audit_2026_10_04_gui_fixes() -> bool:
               window.status_label.text().startswith("current best"),
               window.status_label.text()[:40])
     window._finished(formulation, settled.result, None, reconcile=False, phases=())
-    ok &= run("#190 _finished settles the status line while the worker still "
+    ok &= run("_finished settles the status line while the worker still "
               "reads as running",
               window.status_label.text().startswith("quality"),
               window.status_label.text()[:40])
@@ -3891,7 +3891,7 @@ def check_audit_2026_10_04_gui_fixes() -> bool:
         Snapshot(formulation=formulation, result=settled.result, phase="LIMITS"),
         live=True)
     window._batch_all_finished()
-    ok &= run("#190 _batch_all_finished settles the status line while the "
+    ok &= run("_batch_all_finished settles the status line while the "
               "batch worker still reads as running",
               window.status_label.text().startswith("quality"),
               window.status_label.text()[:40])
@@ -3922,12 +3922,12 @@ def check_audit_2026_10_04_gui_fixes() -> bool:
     return ok
 
 
-def check_issue202_evidence_view_and_range_guard() -> bool:
-    """Issue #202: the ingredient editor's range cells are locked for every
+def check_evidence_view_and_range_guard() -> bool:
+    """The ingredient editor's range cells are locked for every
     evidence product (an edit used to raise in QUndoCommand.redo and leave a
     no-op undo step), and a read-only Evidence section shows each layer. All
     cases drive the real panel."""
-    print("Issue #202 evidence view and range-cell guard")
+    print("Evidence view and range-cell guard")
     app = QApplication.instance() or QApplication([])
     record_digest = lambda: {
         path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -4021,7 +4021,7 @@ def check_issue202_evidence_view_and_range_guard() -> bool:
     text = select("KH2PO4")
     ok &= run("spec salt: assay range and source",
               "Basis: spec" in text and "Spec assay 98.077" in text
-              and "uralchem" in text)
+              and "Uralchem" in text)
     text = select("NaHCO3")
     ok &= run("NaHCO3: spec, effective purity, INFERRED grade, uptake",
               "Spec assay 99" in text and "effective purity 0.987525" in text
@@ -4141,13 +4141,13 @@ def check_issue202_evidence_view_and_range_guard() -> bool:
 
 
 def check_ingredient_editor_range_editing() -> bool:
-    """Issue #99: Edit Ingredient's Low/High columns. Tap H2O carries a
+    """Edit Ingredient's Low/High columns. Tap H2O carries a
     real, on-disk composition_low/composition_high (checked via its own
     data/products/ file while planning this), so it's the natural fixture
     for a round trip: the loaded values show up, a live edit commits both
     fields as one undo step, per-row Clear removes an override (undoably),
     and switching Kind away from water disables the columns."""
-    print("Ingredient editor Low/High range editing (issue #99)")
+    print("Ingredient editor Low/High range editing")
     app = QApplication.instance() or QApplication([])
     session = Session()
     session.load(list(CHAINS["LEAFY-100"]))
@@ -4211,7 +4211,7 @@ def check_ingredient_editor_range_editing() -> bool:
               (session.product_field_value(tap, "composition_low") or {})
               .get("HCO3") == 440.0)
 
-    # Issue #222: Tap H2O's impurity metals Co, Mo, Zn are
+    # Tap H2O's impurity metals Co, Mo, Zn are
     # `in_composition` (waters only), so its switch is refused with a
     # message: no exception, Kind and undo stack unchanged.
     import sys
@@ -4235,7 +4235,7 @@ def check_ingredient_editor_range_editing() -> bool:
                    editor._raw(editor._high_spins["HCO3"].value())) == shown,
                   f"HCO3 {editor.values().get('HCO3')} vs {shown[0].get('HCO3')}")
         ok &= run("a water with in_composition impurities refuses the Kind "
-                  "switch without an exception (issue #222)",
+                  "switch without an exception",
                   not raised and len(warned) == 1)
         ok &= run("...leaves Kind, the spec and the undo stack unchanged",
                   panel.kind_combo.currentText() == "water"
@@ -4352,7 +4352,7 @@ def main() -> int:
     print()
     ok &= check_product_sections_follow_display_order()
     print()
-    ok &= check_new_ingredient_has_no_worksheet_row()
+    ok &= check_new_ingredient_has_no_row_id()
     print()
     ok &= check_composition_range_rows()
     print()
@@ -4360,9 +4360,9 @@ def main() -> int:
     print()
     ok &= check_water_detail_flags()
     print()
-    ok &= check_issue147_154_168_annotation_scope()
+    ok &= check_annotation_scope()
     print()
-    ok &= check_issue198_band_rows()
+    ok &= check_band_rows()
     print()
     ok &= check_model_owned_flag_scopes()
     print()
@@ -4372,16 +4372,16 @@ def main() -> int:
     print()
     ok &= check_all_grid_flag_hooks()
     print()
-    ok &= check_issue189_live_score_breakdown()
+    ok &= check_live_score_breakdown()
     print()
-    ok &= check_issue160_carbonate_stress_rows()
-    ok &= check_issue180_proton_balance_warning()
+    ok &= check_carbonate_stress_rows()
+    ok &= check_proton_balance_warning()
     print()
     ok &= check_driver_run_breakdown_matches_plain()
     print()
     ok &= check_solved_result_persistence()
     print()
-    ok &= check_issue88_snapshot_persistence()
+    ok &= check_snapshot_persistence()
     print()
     ok &= check_save_layer_selection()
     print()
@@ -4432,13 +4432,13 @@ def main() -> int:
     print()
     ok &= check_ingredient_editor_range_editing()
     print()
-    ok &= check_issue202_evidence_view_and_range_guard()
+    ok &= check_evidence_view_and_range_guard()
     print()
-    ok &= check_issue86_npk_summary()
+    ok &= check_npk_summary()
     print()
-    ok &= check_issue134_edta_block()
+    ok &= check_edta_block()
 
-    ok &= check_audit_2026_10_04_gui_fixes()
+    ok &= check_gui_fixes()
     print()
     print("ALL PASS" if ok else "SOME FAILED")
     return 0 if ok else 1

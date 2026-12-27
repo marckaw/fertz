@@ -4,7 +4,7 @@
   "bounce": true,
   "bounce_name": "Bounce_RO_H2O_Inferred",
   "carbonate": {
-    "alkalinity_basis": "inferred from one operational acid observation (September SUCCZ-60 batch, 2.2 mL 60.3 % H2SO4 to pH 6.0 at 0.90 CO2 exchange; recalibrated 2026-11-22, #220); a measured alkalinity supersedes it",
+    "alkalinity_basis": "inferred from one operational acid observation (September SUCCZ-60 batch, 2.2 mL 60.3 % H2SO4 to pH 6.0 at 0.90 CO2 exchange; recalibrated 2026-11-22); a measured alkalinity supersedes it",
     "alkalinity_mg_l_as_caco3": null,
     "central_only": true,
     "inferred_alkalinity_mg_l_as_caco3": 31.839618586759187,

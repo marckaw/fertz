@@ -1,5 +1,5 @@
 {
-  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; generated from issue73-phreeqc-borate.pqi",
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; generated from borate-phreeqc.pqi",
   "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
   "tolerance_relative": 0.001,
   "note": "fertz's borate proton_component (Ka = 10^-9.24, reference_bound_protons = 0.5) and phreeqc.dat's own H3BO3 = H2BO3- + H+ reaction (-log_k -9.24) use the same constant; this checks the activity/equilibrium mechanics around it, not a different Ka.",

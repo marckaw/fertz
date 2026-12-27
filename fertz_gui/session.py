@@ -39,7 +39,7 @@ from .undo import (ApplyResultCommand, ClearEditCommand,
 
 
 PROGRESS_HISTORY_MAXLEN = 10_000
-"""Cap on Session.progress_history (M13). At the 400ms default poll
+"""Cap on Session.progress_history. At the 400ms default poll
 interval that's ~66 minutes of a run's own history, or ~16 minutes at the
 fastest 100ms setting a user could dial live_interval_spin to -- generous
 for a realistic run. A genuinely longer run just loses its oldest samples
@@ -77,7 +77,7 @@ class Session(QObject):
     """The log was cleared -- a new run started."""
 
     progress_history_reset = Signal()
-    """progress_history was cleared -- a new run started (M13). Mirrors
+    """progress_history was cleared -- a new run started. Mirrors
     log_reset exactly, kept separate since a widget watching only the
     history buffer (progress_chart.py) has no reason to also subscribe to
     the unrelated log text."""
@@ -91,7 +91,7 @@ class Session(QObject):
     also blow away scroll position and selection on every tick."""
 
     annotations_changed = Signal()
-    """A cell flag (M10) was set or cleared -- annotations.json changed on
+    """A cell flag was set or cleared -- annotations.json changed on
     disk. Deliberately its own signal, not folded into snapshot_changed:
     a flag is metadata about a cell, not a fact about the loaded recipe, so
     it can change without any evaluation happening at all. Panels connect
@@ -117,16 +117,16 @@ class Session(QObject):
         self.formulation: Formulation | None = None
         self.snapshot: Snapshot | None = None
         self._product_specs: dict[str, dict] = {}
-        # M12.3: Gallons/pH used to live here as plain floats, set only by
+        # Gallons/pH used to live here as plain floats, set only by
         # the rail's spinboxes and stomped into formulation.settings by
         # build_formulation()/reevaluate() -- a stale, disconnected-from-
         # the-chain second source. Gone; formulation.settings.gallons/pH
         # are now always mirrored fresh from the resolved parameter table
-        # by Formulation.load()/apply() themselves (issue #63, fixed).
+        # by Formulation.load()/apply() themselves (fixed).
         self.log_text = ""
         self.progress_history: deque[ProgressSample] = deque(
             maxlen=PROGRESS_HISTORY_MAXLEN)
-        """M13's rate-history buffer -- one ProgressSample per live tick,
+        """Rate-history buffer -- one ProgressSample per live tick,
         appended in set_snapshot(..., live=True), cleared alongside the log
         in clear_progress_history(). Bounded (see PROGRESS_HISTORY_MAXLEN)
         unlike log_text, which is a plain unbounded string -- a history of
@@ -137,7 +137,7 @@ class Session(QObject):
 
         self.edits: dict[str, Any] = {}
         """Scratch parameter edits, name -> raw value. Never touches disk on
-        its own -- M4.4's Save-as-layer writes it out on request. Applied as
+        its own -- Save-as-layer writes it out on request. Applied as
         one extra "(edits)" layer through ParameterSet.apply (see
         _rebuild_with_edits), never through ParameterSet.pin(): pin()
         irreversibly drops whatever expression/weight_rule a name carried,
@@ -177,11 +177,11 @@ class Session(QObject):
         itself once a name already has a pending edit."""
 
         self.snapshot_drift: list[tuple[str, float, float]] | None = None
-        """Issue #88: (name, stored, fresh) for every full-snapshot key that
+        """(name, stored, fresh) for every full-snapshot key that
         no longer matches this chain's fresh resolve, or None -- not an
         empty list -- when there is no drift *claim* to make at all (no
-        -SOLVED residual in self.chain, or that residual predates issue #88
-        and has no solved_snapshots/ file yet). Computed once per load/
+        -SOLVED residual in self.chain, or that residual is older than the
+        snapshots and has no solved_snapshots/ file yet). Computed once per load/
         refresh_catalog, from the edit-free resolve (a pending edit is not
         drift), inside _rebuild_with_edits and before chain_changed/
         snapshot_changed emit -- Qt's default same-thread connection runs a
@@ -191,7 +191,7 @@ class Session(QObject):
         self.undo_stack = QUndoStack(self)
         """One stack for every parameter edit. push_edit/push_clear_edit are
         the entry points -- callers never touch edit_parameter/clear_edit
-        directly if the change should be undoable, which both of the M4.3
+        directly if the change should be undoable, which both of the
         UI paths (a grid cell commit, the parameters panel's right-click
         override/restore) are."""
 
@@ -263,11 +263,11 @@ class Session(QObject):
         formulation it's building needs self.edits layered on, the same way
         it already decides about product_edits via product_patch= --
         _rebuild_with_edits (below) wants it, app.py's _run() wants it too
-        (issue #59 -- a background solve silently ignoring a pending
+        (a background solve silently ignoring a pending
         parameter edit), a caller only inspecting the archived chain's own
         values might not. Call _apply_edits_layer() on the result if it
         should reflect self.edits."""
-        # issue #63, fixed: Formulation.load() now mirrors the resolved
+        # Formulation.load() now mirrors the resolved
         # chain's Gallons/pH/Min_ml/Min_mg/Min_qt into formulation.settings
         # itself, so no extra .apply() is needed here anymore.
         return Formulation.load(
@@ -276,7 +276,7 @@ class Session(QObject):
 
     def _apply_edits_layer(self, formulation: Formulation) -> None:
         """Layer self.edits onto `formulation` as a live "(edits)" override
-        -- factored out of _rebuild_with_edits (issue #59) so any freshly
+        -- factored out of _rebuild_with_edits so any freshly
         built Formulation can get the same treatment as the display one,
         not just self.formulation itself. ParameterSet has no "unapply", so
         this only ever makes sense right after a fresh build, never on a
@@ -327,7 +327,7 @@ class Session(QObject):
 
     def _compute_snapshot_drift(
             self, fresh: dict) -> list[tuple[str, float, float]] | None:
-        """Issue #88's load-time diff: has data/ drifted since this chain's
+        """Load-time diff: has data/ drifted since this chain's
         -SOLVED residual (if any) was last saved?
 
         None means "nothing to compare" (no residual in the chain, or one
@@ -388,7 +388,7 @@ class Session(QObject):
 
     def _ec_context(self, extra: dict | None = None) -> dict:
         """EC_Min / EC_Max as they stand (baseline, then pending edits, then
-        ``extra``), for the EC_Min < EC_Max check (#169)."""
+        ``extra``), for the EC_Min < EC_Max check."""
         context = {name: self.edits.get(name, self._baseline_parameters.get(name))
                    for name in ("EC_Min", "EC_Max")}
         for name in context:
@@ -417,12 +417,12 @@ class Session(QObject):
     def clear_edits(self, names: list[str] | None = None) -> None:
         """Discard pending edits and rebuild clean once -- "revert all"
         (names=None, the default) or the cleanup step after a successful
-        Save-as-layer (M4.4; M12.7 narrowed this to just the names actually
+        Save-as-layer (narrowed to just the names actually
         saved, leaving an unsaved selection pending). A single rebuild no
         matter how many names are dropped -- looping clear_edit() per name
         would run _rebuild_with_edits (a full re-resolve + rescore) once per
         name instead of once total. Not undoable on its own (a bulk action;
-        M4.4 can reconsider if that proves to matter) -- undo.py's commands
+        this can be reconsidered if that proves to matter) -- undo.py's commands
         are both single-parameter."""
         if names is None:
             if not self.edits:
@@ -439,7 +439,7 @@ class Session(QObject):
 
     def apply_result_as_edits(self, result: Result, label: str) -> None:
         """Reconcile a Console-triggered run's winning vector and solved
-        benchmarks back into self.edits -- the entire mechanism behind M7's
+        benchmarks back into self.edits -- the entire mechanism behind
         "resume from current": there is no separate resume flag or vector
         plumbing, the next Console run's build_formulation() already reflects
         this one's answer because it's sitting in self.edits like any other
@@ -459,8 +459,8 @@ class Session(QObject):
         conceptually one action and one undo step.
 
         The "which solved values, keyed by which parameter" walk itself is
-        solved_result_overrides (fertz/recipes.py, factored out in
-        M7.6 so the GUI's batch auto-save can reuse it); this method's own
+        solved_result_overrides (fertz/recipes.py, factored out so
+        the GUI's batch auto-save can reuse it); this method's own
         contribution on top is the baseline-diff filtering -- an edit that
         round-trips back to the chain's own starting value is dropped
         rather than recorded, same as edit_parameter's own baseline check.
@@ -479,7 +479,7 @@ class Session(QObject):
             return
         self.undo_stack.push(ApplyResultCommand(self, self.edits, new_edits, label))
 
-    # -- ingredient-spec edits (M5.1) ----------------------------------------
+    # -- ingredient-spec edits ----------------------------------------
     # Purity, push, bounce, minimize, composition, common_name, unit, kind,
     # is_trace -- plain fields on a product's own data/products/<slug>.json,
     # with no per-recipe parameter (unlike On_*/Static_*, which stay on the
@@ -515,8 +515,8 @@ class Session(QObject):
         moment save_product_edits' mtime guard needs. Deliberately NOT a
         fresh read at save time: re-reading the file right before checking
         its mtime against itself would make the guard a no-op, since it
-        would always match what was just read (caught by M5.1's own
-        smoke test before this comment existed)."""
+        would always match what was just read (caught by a smoke
+        test before this comment existed)."""
         self.edit_product_fields(product, {field: value})
 
     def edit_product_fields(self, product: str, values: dict[str, Any]) -> None:
@@ -636,8 +636,8 @@ class Session(QObject):
         """Set several parameters as ONE undo step with one rebuild -- the
         multi-parameter sibling of push_edit, for an edit that is
         inherently more than one dial (a "%" edit on a lone buffer member
-        moves P_Buffer_Total and the member's own weight together, issue
-        #185). Same baseline round-trip rule as edit_parameter: a value
+        moves P_Buffer_Total and the member's own weight together).
+        Same baseline round-trip rule as edit_parameter: a value
         equal to the chain's own starting value drops the edit instead of
         recording it. A single-entry dict is just push_edit."""
         values = {name: value for name, value in values.items() if name}
@@ -681,7 +681,7 @@ class Session(QObject):
                                  value: Any) -> None:
         """The undoable entry point for setting one ingredient-spec field --
         what a grid cell's delegate commit on the Ingredients panel, and
-        the ingredient editor dialog (M5.2), both call instead of
+        the ingredient editor dialog, both call instead of
         edit_product_field directly."""
         old = self.product_edits.get(product, {}).get(
             field, self._product_baseline(product, field))
@@ -723,7 +723,7 @@ class Session(QObject):
         """Re-score the display formulation in place. Nothing here changes
         which override layers are applied, so formulation.settings is
         already correctly mirrored from whenever this formulation was last
-        built (Formulation.load()/apply() -- see issue #63) -- no need to
+        built by Formulation.load()/apply() -- no need to
         re-run that mirror just to re-score."""
         if self.formulation is None:
             return
@@ -755,7 +755,7 @@ class Session(QObject):
         (`live=False`). Cheaper than adopt(): row objects stay valid, so
         this only repaints. `live=True` emits live_tick, not
         snapshot_changed -- see live_tick's docstring for why the two must
-        stay separate signals. Also appends to progress_history (M13) on a
+        stay separate signals. Also appends to progress_history on a
         live tick only -- a plain re-evaluate has no rate to plot and would
         otherwise inject a spurious, un-timed point into the trend."""
         self.snapshot = snapshot
@@ -781,8 +781,8 @@ class Session(QObject):
 
     def product_spec(self, name: str) -> dict:
         """The raw spec entry for one product -- fields `Product` itself drops
-        (common_name) lives only here until B6 carries them onto the
-        dataclass. Indexed at load: this is read per cell per repaint, so a
+        (common_name) lives only here until the dataclass carries
+        them. Indexed at load: this is read per cell per repaint, so a
         scan over the product list would be paid thousands of times a
         second once live updates land."""
         return self._product_specs.get(name, {})
@@ -800,7 +800,7 @@ class Session(QObject):
 
     def origin_of(self, name: str) -> str:
         """Which applied layer last set a parameter, or one of three other
-        tiers a resolved name can come from instead (M19.1 -- confirmed by a
+        tiers a resolved name can come from instead (confirmed by a
         no-live-solve check that "blank means untouched default" was wrong;
         104 of 387 names on a bare default load fell through all three of
         the tiers this method used to check, all real, none actually blank):
@@ -813,7 +813,7 @@ class Session(QObject):
                         overrides at all (e.g. every *_Min_Norm, *_Total,
                         *_Rate, HCO3_Capacity, Score/Quality/Model and their
                         siblings, the solved P_* ingredient proportions).
-                        Named "TEST" before issue #112's full migration of
+                        Had a provisional name before the full migration of
                         every settable scalars.json input out to
                         defaults.json -- with that migration done, nothing
                         landing in this tier is a provisional or
@@ -821,7 +821,7 @@ class Session(QObject):
                         longer needs to read that way.
             "constant"  a Python-only physical/unit constant
                         (fertz.model.UNIT_CONSTANTS or MODEL_CONSTANTS,
-                        e.g. HCO3_pKa), never on the sheet as a defined name.
+                        e.g. HCO3_pKa), never a named value in the original.
 
         A remaining "" should not be reachable -- every name in a resolved
         parameter table traces to one of these four sources -- so it would
@@ -865,7 +865,7 @@ class Session(QObject):
     def parameter_note(self, name: str) -> str:
         """The `note` field of `name`'s data/defaults.json entry (sourcing,
         judgment or placeholder flags; ParameterSet itself reads only
-        "value"), or "". Read once per session (issue #202)."""
+        "value"), or "". Read once per session."""
         if self._parameter_notes is None:
             try:
                 defaults, _ = store.load_defaults(self.data_dir)
@@ -881,7 +881,7 @@ class Session(QObject):
             return "nothing loaded"
         return self.formulation.parameter_set.describe()
 
-    # -- cell annotations (M10) ----------------------------------------
+    # -- cell annotations ----------------------------------------
 
     def chain_key(self) -> str:
         """The key a recipe-scoped flag is filed under in annotations.json's

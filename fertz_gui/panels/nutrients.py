@@ -1,10 +1,10 @@
 """
-The nutrient target block -- TEST AT75:BP103.
+The nutrient target block.
 
-The sheet lays this out with nutrients across the columns and Min / Norm'd /
+The original lays this out with nutrients across the columns and Min / Norm'd /
 Total_A / Total_L / Total_H / V_Max / % Min / % Max / Weight down the rows.
 Twenty-two columns of that does not fit a window, so it is transposed here:
-one nutrient per row, one of the sheet's rows per column. The label vocabulary
+one nutrient per row, one of the original's rows per column. The label vocabulary
 is kept verbatim so the mapping stays obvious.
 """
 
@@ -26,38 +26,38 @@ from ..tablemodel import SpecTableModel
 from ..views import install_flag_context_menu, make_grid
 
 PANEL = "nutrients"
-TRACE_PANEL = "trace_contaminants"       # #216: the grid below the nutrient grid
-# #218: Co is no longer a target; its row is the Trace section's. It stays in
+TRACE_PANEL = "trace_contaminants"       # The grid below the nutrient grid
+# Co is no longer a target; its row is the Trace section's. It stays in
 # the model's nutrient list (chelation, ions and EC read its totals).
 HIDDEN_NUTRIENTS = ("Co",)
 
-# M9.5's sig-fig audit found the sheet deliberately varies ppm precision by
+# A sig-fig audit found the original deliberately varies ppm precision by
 # nutrient scale rather than using one flat decimal count, confirmed by a
-# live read of every nutrient's _Min/_Max/_Total number format on TEST.
+# live read of every nutrient's _Min/_Max/_Total number format there.
 # This table originally also backed Contributions' per-nutrient ppm
-# columns (contributions.py, M18), but the sheet's own Contribution block
-# (AU:BN) didn't cleanly key off nutrient identity the way the target-band
+# columns (contributions.py), but the original's own Contribution block
+# didn't cleanly key off nutrient identity the way the target-band
 # columns above it do -- e.g. a chelate row showed S/Na at three decimals
-# despite both reading '0' (bulk tier) in the target columns -- so issue
-# #91's 2026-09-14 revision gave Contributions its own dedicated table
+# despite both reading '0' (bulk tier) in the target columns -- so the
+# 2026-09-14 revision gave Contributions its own dedicated table
 # (nutrient_columns.PPM_DECIMALS, shared with Ingredients' own water-
 # composition column) instead. This function's own two remaining callers
 # are this panel's target-band columns and Ingredients' `rate` column
-# (ingredients.py's `_rate_fmt`), both individually verified against real
-# TEST cell formats. Issue #91's 2026-09-13 close is the user's own call on the
-# tiers below, not a sheet-match: merge the old two-tier bulk('0')/Si('0.0')
+# (ingredients.py's `_rate_fmt`), both individually verified against
+# the original's real cell formats. The 2026-09-13 decision on the tiers below is the user's
+# own call, not a match to the original: merge the old two-tier bulk('0')/Si('0.0')
 # split into one coarser tier so every macronutrient-scale reading, bulk or
-# Si, shows one decimal; only the trace tier below is still a sheet read.
+# Si, shows one decimal; only the trace tier below still matches the original.
 #
 # NH4/NO3/Urea (N's own sub-components -- confirmed sharing N's actual
 # ceiling cell, not merely assumed similar: the Nutrients grid shows the
 # identical V_Max for all four) inherit N's tier; P2O5/P/K2O/K have no
-# defined-name cell of their own to read directly (the sheet scores them
+# named value of their own to read directly (the original scores them
 # through N/P/K-ratio machinery rather than an independent per-nutrient
 # band), so they're placed in this tier by chemical category alongside
 # every other macronutrient, not by a confirmed cell read. Every trace
 # element still reads '0.000' (three decimals): B, Co, Cu, Fe, Mn, Mo, Zn --
-# that tier is unchanged and still a live sheet read.
+# that tier is unchanged and still follows the original.
 _COARSE_NUTRIENTS = {"N", "NH4", "NO3", "Urea", "P2O5", "P", "K2O", "K",
                       "Ca", "Mg", "S", "Na", "Cl", "HCO3", "Si"}
 
@@ -68,7 +68,7 @@ def nutrient_fmt(nutrient: str) -> str:
     the identical table rather than a second hand-copied one. Bulk
     macronutrients and Si share one coarse tier (see _COARSE_NUTRIENTS'
     comment); everything else is the trace-element default. Not used by
-    Contributions (nutrient_columns.PPM_DECIMALS instead, issue #91's
+    Contributions (nutrient_columns.PPM_DECIMALS instead, since the
     2026-09-14 revision)."""
     if nutrient in _COARSE_NUTRIENTS:
         return "{:.1f}"
@@ -124,27 +124,27 @@ register_columns(PANEL, [
                get=lambda r: r.nutrient),
 
     ColumnSpec(key="min", title="Min", group="Floor", fmt=_row_fmt, tone="input", get=lambda r: r.target("min"), set=_target_set("min"), editable=_target_editable("min"), dirty=_target_dirty("min"),
-               tooltip=lambda r: "row 75 -- the absolute floor, before scaling"),
+               tooltip=lambda r: "the absolute floor, before scaling"),
     ColumnSpec(key="scaled", title="Norm'd", group="Floor", fmt=_row_fmt,
                visible=False, get=lambda r: r.scaled_floor,
-               tooltip=lambda r: ("row 76 -- floor times the shared "
+               tooltip=lambda r: ("floor times the shared "
                                   "feed-strength scale (N_Abs / N_Min)")),
     ColumnSpec(key="floor", title="<V_Max", group="Floor", fmt=_row_fmt,
                live=True, get=lambda r: r.floor,
-               tooltip=lambda r: (f"row 77 -- the normalized minimum actually "
+               tooltip=lambda r: (f"the normalized minimum actually "
                                   f"scored against (form: {r.floor_form})")),
 
     ColumnSpec(key="low", title="Low", group="Delivered ppm", fmt=_row_fmt,
                live=True, heat=_floor_heat,
                get=lambda r: r.ppm_low,
-               tooltip=lambda r: "row 80 -- soft-water end (Total_L)"),
+               tooltip=lambda r: "soft-water end (Total_L)"),
     ColumnSpec(key="avg", title="Avg", group="Delivered ppm", fmt=_row_fmt,
                live=True, get=lambda r: r.ppm,
-               tooltip=lambda r: "row 79 -- average water (Total_A)"),
+               tooltip=lambda r: "average water (Total_A)"),
     ColumnSpec(key="high", title="High", group="Delivered ppm", fmt=_row_fmt,
                live=True, heat=_ceiling_heat,
                get=lambda r: r.ppm_high,
-               tooltip=lambda r: "row 81 -- hard-water end (Total_H)"),
+               tooltip=lambda r: "hard-water end (Total_H)"),
 
     # HCO3-only: the ordinary Delivered ppm columns above now carry the
     # residual quantity used by scoring. Keep pre-adjustment delivery visible
@@ -167,7 +167,7 @@ register_columns(PANEL, [
     ColumnSpec(key="pct_min", title="% Min", group="Ceiling", kind="percent",
                fmt="{:.0%}", live=True, heat=_floor_heat,
                get=lambda r: r.percent_of_floor,
-               tooltip=lambda r: "row 83 -- under 100% misses the floor"),
+               tooltip=lambda r: "under 100% misses the floor"),
     ColumnSpec(key="pct_max", title="% Max", group="Ceiling", kind="percent",
                fmt="{:.0%}", live=True, heat=_ceiling_heat,
                get=lambda r: r.percent_of_ceiling,
@@ -179,18 +179,18 @@ register_columns(PANEL, [
                tooltip=lambda r: (r.session.describe_parameter(
                    (r.formulation.targets.get(r.nutrient, {})
                     .get("weight") or {}).get("name"))
-                   or "row 85 -- a zero weight means this nutrient is not scored")),
+                   or "a zero weight means this nutrient is not scored")),
     ColumnSpec(key="toxic", title="Toxic", group="Scoring", fmt="{:.2f}",
                visible=False, get=lambda r: r.toxic, set=_target_set("toxic"), editable=_target_editable("toxic"), dirty=_target_dirty("toxic"),
-               tooltip=lambda r: "row 93 -- the toxicity ceiling"),
+               tooltip=lambda r: "the toxicity ceiling"),
     ColumnSpec(key="toxic_w", title="Toxic W", group="Scoring", fmt="{:.2f}",
                tone="input", visible=False,
                get=lambda r: r.toxic_weight, set=_target_set("toxic_weight"), editable=_target_editable("toxic_weight"), dirty=_target_dirty("toxic_weight"),
-               tooltip=lambda r: "row 96"),
+               tooltip=lambda r: "weight of the toxicity ceiling"),
     ColumnSpec(key="form", title="Floor form", group="Scoring", kind="text",
                tone="plain", visible=False,
                get=lambda r: r.floor_form,
-               tooltip=lambda r: ("how row 77 is derived: clamp_scaled | "
+               tooltip=lambda r: ("how the normalized minimum is derived: clamp_scaled | "
                                   "drain | raw | scaled")),
 ])
 
@@ -203,7 +203,7 @@ def build_rows(session: Session) -> list:
             if nutrient not in HIDDEN_NUTRIENTS]
 
 
-# #216: delivered trace metals (#218: Co totals every source, against display
+# Delivered trace metals (Co totals every source, against display
 # caps). No target or score column. The High cell takes the app's amber
 # ("overridden") tone at trace_caps.json's amber_fraction of its cap; an
 # analog-fed High end is marked in its own column instead, so the two signals
@@ -286,5 +286,5 @@ def build(session: Session) -> QWidget:
     # Trace metals refresh on settled and rebuild only, never on a live tick.
     bind_tab_refresh(widget, session, rebuild=rebuild,
                      settled=settled, live=model.refresh_live,
-                     annotations=model.refresh_all)   # M10
+                     annotations=model.refresh_all)
     return widget

@@ -56,7 +56,7 @@
   "composition_high": null,
   "composition_low": null,
   "edta_mg_per_salt_mg": 2.675601,
-  "edta_mg_per_salt_mg_source": "docs/sources/SOLNZ.xlsx column J / 1000 = 452.23 / sheet molar mass (Na4EDTA.4H2O jar assumed): Na4EDTA mg per mg of the product's metal salt as mixed. See issue #134.",
+  "edta_mg_per_salt_mg_source": "SOLNZ stock sheet (2025-01-02) column J / 1000 = 452.23 / sheet molar mass (Na4EDTA.4H2O jar assumed): Na4EDTA mg per mg of the product's metal salt as mixed.",
   "impurities": {
     "analog": true,
     "analog_n": 11,
@@ -111,7 +111,7 @@
       }
     },
     "note": "Analog: min-max over 11 WSDA registrant record(s) of 'Manganese Sulfate' (brand not measured); '<' = reporting limit. No source reports Al. The block applies to the salt mass (the dose); the Na4EDTA share is a gap.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21"
   },
   "is_fe_chelate": false,
   "is_trace": true,

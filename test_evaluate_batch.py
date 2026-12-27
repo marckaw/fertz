@@ -1,6 +1,6 @@
 """
-Equivalence tests for Formulation.evaluate_batch() against evaluate() (issue
-#21's Phase 1 validation). Not pytest, matching test_paths.py's hand-rolled
+Equivalence tests for Formulation.evaluate_batch() against evaluate().
+Not pytest, matching test_paths.py's hand-rolled
 convention.
 
 For every recipe chain and a large, deliberately edge-case-heavy set of
@@ -21,7 +21,7 @@ import sys
 import numpy as np
 
 from fertz import Formulation
-from test_paths import CHAINS, DATA, _issue76_formulation, approx, run
+from test_paths import CHAINS, DATA, _supplementary_water_formulation, approx, run
 
 
 FIELDS = ("doses", "ppm", "ppm_low", "ppm_high", "rates", "proportions",
@@ -194,7 +194,7 @@ def anchor_case(rng: random.Random) -> tuple[Formulation, list[list[float]]] | N
 
 
 def empty_group_case(chain: tuple[str, ...]) -> tuple[Formulation, list[list[float]], dict[str, int]]:
-    """Issue #195: vectors that empty the buffer group, the acid group, both,
+    """Vectors that empty the buffer group, the acid group, both,
     and neither (initial vector), to compare scalar against batch on the
     "every raw dial is 0" state. Returns the formulation, the vectors, and
     the row index of each named case."""
@@ -267,7 +267,7 @@ def main() -> int:
                   not failures,
                   f"{len(failures)} field mismatches" if failures else ""))
 
-    # Issue #195: an empty buffer/acid group (every raw dial 0) costs no
+    # An empty buffer/acid group (every raw dial 0) costs no
     # 100%-shaper -- no errors.BIG -- on both paths, and a non-empty group's
     # term is unchanged.
     for name in ("SUCCZ-60-ACID", "LEAFY-100-ACID"):
@@ -297,7 +297,7 @@ def main() -> int:
                     "weight * ln(1/sum)^2",
                     approx(value, expected), f"{value!r} vs {expected!r}")
 
-    # Issue #186: the pH block is handed the active mass (dose * purity) on
+    # The pH block is handed the active mass (dose * purity) on
     # both paths -- a dosed 74%-pure CaCl2 and a purity-patched bicarbonate
     # (the carbonate-salt path) must agree between scalar and batch.
     for product, parameter in (("CaCl2.2H2O", "CaCl2"), ("KHCO3", "KHCO3")):
@@ -307,24 +307,24 @@ def main() -> int:
         formulation.parameter_set.pin(f"On_{parameter}", True)
         formulation.parameter_set.pin(f"P_{parameter}", 0.7)
         vectors = build_vectors(formulation, rng)[:30]
-        failures = compare(formulation, vectors, f"issue186 {product}")
+        failures = compare(formulation, vectors, f"purity {product}")
         all_failures.extend(failures)
-        (run(f"issue #186 purity-derated {product}: scalar == batch",
+        (run(f"purity-derated {product}: scalar == batch",
              not failures,
              f"{len(failures)} field mismatches" if failures else ""))
 
-    # Issue #76: both values are formulation-level parameters, not
+    # Both values are formulation-level parameters, not
     # optimizer coordinates. Exercise a live Extra RO H2O population under
     # each independently resolved setting, including the new final-volume
     # PHBlockBatch array path.
     for include in (False, True):
-        formulation = _issue76_formulation(
+        formulation = _supplementary_water_formulation(
             extra_ro=1.0, include_supplementary=include)
         vectors = build_vectors(formulation, rng)[:30]
         failures = compare(formulation, vectors,
-                           f"issue76 supplementary={include}")
+                           f"supplementary={include}")
         all_failures.extend(failures)
-        (run(f"issue #76 active supplementary water, switch={include}",
+        (run(f"active supplementary water, switch={include}",
              not failures,
              f"{len(failures)} field mismatches" if failures else ""))
 

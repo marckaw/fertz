@@ -8,10 +8,10 @@
   "bounce_name": "Bounce_Resinator",
   "chemistry": {
     "blend_titration": {
-      "basis": "Provisional 0-7-8 label charge-balance reconstruction using monopotassium phosphate and potassium hydroxide, both confirmed on the user's bottle 2026-10-08. Density 1.1884120094 g/mL is nominal net label mass (2.62 lb) / volume (1 L), excluding container mass by the label's explicit Net weight wording; it is not a lot measurement. It supersedes the estimated 1.05 midpoint for this bottle while retaining the conflicting 2015 SDS SG 1.0-1.1 as an unresolved revision/physical-validation limit. Species inventory per mL is rescaled with density; reference protons and guarantee percentages are unchanged. Issues #147/#153.",
+      "basis": "Provisional 0-7-8 label charge-balance reconstruction using monopotassium phosphate and potassium hydroxide, both confirmed on the user's bottle 2026-10-08. Density 1.1884120094 g/mL is nominal net label mass (2.62 lb) / volume (1 L), excluding container mass by the label's explicit Net weight wording; it is not a lot measurement. It supersedes the estimated 1.05 midpoint for this bottle while retaining the conflicting 2015 SDS SG 1.0-1.1 as an unresolved revision/physical-validation limit. Species inventory per mL is rescaled with density; reference protons and guarantee percentages are unchanged.",
       "included": true,
       "sources": [
-        "docs/sources/ (bottle-label transcription, 2026-10-08)",
+        "Bottle-label transcription, 2026-10-08",
         "https://www.rocknutrients.com/resinator",
         "https://s3.amazonaws.com/hydrofarmpubdocs/sdsresinator_3187.pdf"
       ],
@@ -57,7 +57,7 @@
       }
     },
     "titration": {
-      "basis": "analyze_product_bounds.bounds([MKP, KOH], {P, K}, label_equality, pH 6, I 0) at the derived composition low / central / high (KY specialty p10 / median / p90 on P2O5 and K2O): bound protons 1.267647 / 1.263198 / 1.392948 (label 1.278207; the record keeps 1.278234, computed with the tool's earlier element masses). Paired (the user, 2026-10-12): low = the bound protons at composition low, high = at composition high, moving with the phosphate content as one band dimension; the central composition's 1.263198 is not an end. P and K varied independently (low P with high K and the reverse) would span 0.874248-1.690355; not adopted because the prior gives no joint P/K distribution. #198 phases 3 and 5.",
+      "basis": "Charge balance of the MKP + KOH reconstruction with P and K held equal to their values, at pH 6 and zero ionic strength, at the derived composition low / central / high (KY specialty p10 / median / p90 on P2O5 and K2O): bound protons 1.267647 / 1.263198 / 1.392948 (label 1.278207; the record keeps 1.278234, computed with earlier element masses). Paired (the user, 2026-10-12): low = the bound protons at composition low, high = at composition high, moving with the phosphate content as one band dimension; the central composition's 1.263198 is not an end. P and K varied independently (low P with high K and the reverse) would span 0.874248-1.690355; not adopted because the prior gives no joint P/K distribution.",
       "paired": [
         "phosphate"
       ],
@@ -115,7 +115,7 @@
       }
     },
     "note": "WSDA registrant-reported Rock Resinator Heavy Yields (registration 2422-0006); '<' = reporting limit (0 low, the limit high). No source reports Al.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 2422-0006)"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21 (WSDA registration 2422-0006)"
   },
   "is_fe_chelate": false,
   "is_trace": false,

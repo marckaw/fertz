@@ -1,7 +1,7 @@
 # PHREEQC 3.7.3 carbonate-only reference cases for the 2026-09-16 interim
 # pH-model revision. Paired solutions conserve total C(4) while moving from
 # source pH to target pH 6.0. Background NaCl supplies representative ionic
-# strength without adding alkalinity. See PHREEQC_PIPELINE.md.
+# strength without adding alkalinity.
 SELECTED_OUTPUT 1
     -reset false
     -high_precision true

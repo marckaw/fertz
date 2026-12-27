@@ -1,4 +1,4 @@
-"""Issue #216: impurity metals (`fertz/impurities.py`, the Zn/Mo band fold, the Nutrients "Trace contaminants" section).
+"""Impurity metals (`fertz/impurities.py`, the Zn/Mo band fold, the Nutrients "Trace contaminants" section).
 
 .venv/bin/python test_impurities.py      # model checks (no solve)
 python3 test_impurities.py               # also the headless GUI check (needs PySide6)
@@ -101,7 +101,7 @@ def data_rules():
                 continue
             found = [a["values"][element] for a in content.get("assays", [])
                      if element in a["values"]
-                     and "registrant-metals-extract.csv" in a["source"]]
+                     and "WSDA registrant metals" in a["source"]]
             assert len(found) == 1, (name, element)
             assert math.isclose(found[0], entry.high * 1e-6, rel_tol=1e-9), (name, element)
             assert entry.low == entry.high and not entry.limit, (name, element)
@@ -158,7 +158,7 @@ def band_fold():
     _, old = evaluated("SUCCZ-60-ACID", clear=True)
     added = hand_fold(f, new)
     # rel_tol 1e-5: the hand sum uses each recorded dose, which the dispensing
-    # rounding (#115) moves by up to ~3e-7 relative from the unrounded dose the
+    # rounding moves by up to ~3e-7 relative from the unrounded dose the
     # ppm path multiplies.
     for element in ("Zn", "Mo"):
         assert math.isclose(new.ppm_high[element] - old.ppm_high[element], added[element],
@@ -169,7 +169,7 @@ def band_fold():
     # H3PO4's analog Zn share, hand-computed from dose, density and final_litres
     h3po4 = next(p for p in f.products if p.name == "H3PO4")
     dose = new.doses["H3PO4"]
-    zn_high = 5.0e-6 * 76.0 / 85.0      # 85 % analog scaled to 76 % (#217, the user, 2026-12-03)
+    zn_high = 5.0e-6 * 76.0 / 85.0      # 85 % analog scaled to 76 % (the user, 2026-12-03)
     share = dose * 1.585 * 1000.0 * zn_high / f.settings.final_litres
     assert math.isclose(new.contributions_high["H3PO4"]["Zn"], share, rel_tol=1e-9), share
     assert new.contributions["H3PO4"]["Zn"] == 0.0 and new.contributions_low["H3PO4"]["Zn"] == 0.0
@@ -192,7 +192,7 @@ def band_fold():
 
 def blends():
     # MaxiBloom (LEAFY-100): Zn high rises by dose x 33.3 mg/kg. Its share is
-    # pinned to the pre-#220 saved value: the #220 re-solve stopped dosing it.
+    # pinned to the previously saved value: a re-solve stopped dosing it.
     maxibloom = {"P_MaxiBloom": 0.09414374054079402}
     f, new = evaluated("LEAFY-100", pins=maxibloom)
     _, old = evaluated("LEAFY-100", clear=True, pins=maxibloom)
@@ -202,7 +202,7 @@ def blends():
     contribution = new.contributions_high["MaxiBloom"]["Zn"] - old.contributions_high["MaxiBloom"]["Zn"]
     assert math.isclose(contribution, share, rel_tol=1e-5), (contribution, share)
     assert new.contributions["MaxiBloom"]["Zn"] == 0.0
-    # FloraNova Bloom Mo low falls to label x 17.8/30 (#198 stretch)
+    # FloraNova Bloom Mo low falls to label x 17.8/30 by the stretch rule
     f = Formulation.load(DATA, overrides=chains(DATA)["LEAFY-100-ACID"])
     bloom = next(p for p in f.products if p.name == "FloraNova Bloom")
     assert math.isclose(bloom.composition_low["Mo"], bloom.label_composition["Mo"] * 17.8 / 30.0,
@@ -216,7 +216,7 @@ _NUMBER = r"\d+(?:\.\d+)?(?:e[+-]\d+)?"
 
 
 def report_tables():
-    """{recipe: {product: {metal: (low, high)}}} from the #213 delivered report."""
+    """{recipe: {product: {metal: (low, high)}}} from the delivered report."""
     tables, recipe = {}, None
     for line in open(REPORT):
         if line.startswith("### "):
@@ -239,8 +239,8 @@ def report_tables():
 
 
 def delivered_report():
-    """`delivered` reproduces #213's totals for all six recipes at the report's own doses (each
-    product's mg/L as the report lists it, so a re-solve cannot move the check; #220 step 4),
+    """`delivered` reproduces the report's totals for all six recipes at its own doses. Each
+    product's mg/L is as the report lists it, so a re-solve cannot move the check,
     within the report's 2-3 significant figures (tolerance 2 % + 0.006 ug/L). Differences from that file, by design:
     Co of FloraNova Bloom and Foliage Pro is skipped (labelled, in the nutrient table); borax is
     Granubor only (a negligible change); Ca Prills' low end is the Yara UK 2020 value, where the
@@ -287,7 +287,7 @@ def delivered_report():
             assert math.isclose(got.high, high, rel_tol=0.02, abs_tol=0.006), (recipe, metal, "high", got.high, high)
         assert not report.metals["Al"].has_data
         assert report.metals["Al"].gaps
-    print("delivered: reproduces #213's totals at the report's own doses, six recipes (listed differences only): ok")
+    print("delivered: reproduces the report's totals at its own doses, six recipes (listed differences only): ok")
 
 
 def impurities_yara():
@@ -300,7 +300,7 @@ def describe_text():
     p = next(p for p in f.products if p.name == "KNO3")
     text = impurities.describe(p)
     assert "ANALOG (6 registrant(s), Potassium Nitrate)" in text and "Al: no data" in text, text
-    assert "registrant-metals-extract.csv" in text
+    assert "WSDA registrant metals" in text
     zn = next(p for p in f.products if p.name == "ZnSO4.7H2O.Na4EDTA")
     assert "Gap: Na4EDTA" in impurities.describe(zn)
     print("describe: tooltip text names source, analog n and term, gaps: ok")
@@ -343,7 +343,7 @@ def caps_rules():
 
 
 def cobalt_total():
-    """Co is no longer a target and its Trace row totals every source (#218)."""
+    """Co is no longer a target and its Trace row totals every source."""
     f0 = Formulation.load(DATA)
     assert "Co" not in f0.targets and "Co" in f0.nutrients
     assert not [k for k in f0.parameter_set.resolve({}) if k.startswith("Co_")]
@@ -414,7 +414,7 @@ def gui():
     by = {r.metal: r for r in rows}
     assert by["Al"].low_text == "no data" and by["Al"].high_text == "no data"
     assert by["Pb"].analog and by["Pb"].high > 0           # analog products feed it
-    assert not any(r.amber for r in rows)                  # none at 50 % of its cap (#218)
+    assert not any(r.amber for r in rows)                  # none at 50 % of its cap
     assert by["Pb"].cap == 5000 and 0 < by["Pb"].cap_percent < 0.5
     assert by["Zn"].cap is None and by["Zn"].cap_percent is None and by["Al"].cap_percent is None
     assert "drinking-water limit, not a plant limit" in by["Hg"].cap_tooltip
@@ -429,7 +429,7 @@ def gui():
     from fertz_gui.panels import doses
     name = next(c for c in columns_for("doses") if c.key == "name")
     kno3 = next(r for r in doses.build_rows(session) if r.product.name == "KNO3")
-    assert "registrant-metals-extract.csv" in name.tooltip(kno3), name.tooltip(kno3)
+    assert "WSDA registrant metals" in name.tooltip(kno3), name.tooltip(kno3)
     # amber is the cap signal: no row today; the analog marker is its own column
     cols = {c.key: c for c in columns_for("trace_contaminants")}
     high = cols["high"]

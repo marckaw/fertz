@@ -1,5 +1,5 @@
 """
-The Console tab's solve-rate trend chart (M13).
+The Console tab's solve-rate trend chart.
 
 Reads `Session.progress_history` (a bounded `ProgressSample` deque,
 appended in `Session.set_snapshot(..., live=True)`) and repaints on

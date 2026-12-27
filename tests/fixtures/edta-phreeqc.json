@@ -1,5 +1,5 @@
 {
-  "source": "PHREEQC v3.7.3, minteq.v4.dat; phreeqc-pipeline/generate_issue134_edta_fixture.py",
+  "source": "PHREEQC v3.7.3, minteq.v4.dat",
   "metal_mg_per_l": {
     "Fe": 2.0,
     "Mn": 0.5,

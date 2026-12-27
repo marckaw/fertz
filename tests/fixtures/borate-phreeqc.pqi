@@ -1,11 +1,10 @@
-# PHREEQC 3.7.3 reference cases for issue #73's borax proton_component.
-# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
-# PHREEQC_PIPELINE.md ("Version pinning") before regenerating with a
-# different database vintage.
+# PHREEQC 3.7.3 reference cases for the borax proton_component.
+# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag; recheck the reference
+# values before regenerating with a different database vintage.
 #
 # fertz treats each of borax's 4 boron centers as an independent monoprotic
 # H3BO3 <-> H2BO3- + H+ equilibrium (Ka = 10^-9.24, no polyborate
-# polymerization -- see docs/issues/73-global-activity-demand-scaling.md).
+# polymerization).
 # phreeqc.dat's own H3BO3 = H2BO3- + H+ reaction uses the identical
 # -log_k -9.24, so this checks fertz's activity/equilibrium treatment of
 # that pair against PHREEQC's, not a different constant.

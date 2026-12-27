@@ -1,7 +1,7 @@
 """
-Structured expressions -- the replacement for stored Excel formula strings.
+Structured expressions -- the replacement for stored formula strings.
 
-The workbook kept live formulas in three places: the rate column, the
+The original optimizer kept live formulas in three places: the rate column, the
 derived minimum parameters, and the conditional weights. Earlier versions of
 this port stored those as Excel text and evaluated them with eval(), which
 meant carrying cell references and Excel function names into Python for no
@@ -16,7 +16,7 @@ They are all the same small shape once you look at them:
 So they are stored as data and evaluated by dispatch. No eval, no cell
 references, no Excel function names. A rate that reads
 
-    Excel:  =MAX(Cu_Min_Norm, Mn_Total*CuMn_Ideal_Ratio, Fe_Total/FeCu_Ideal_Ratio)
+    Formula:  =MAX(Cu_Min_Norm, Mn_Total*CuMn_Ideal_Ratio, Fe_Total/FeCu_Ideal_Ratio)
 
 becomes
 
@@ -55,8 +55,8 @@ def evaluate(expression: dict, parameters: dict, totals: dict) -> float:
 
     `parameters` supplies named scalars, `totals` the running per-nutrient
     ppm. A factor referencing something absent resolves to zero rather than
-    raising, matching Excel's treatment of an empty cell -- a missing
-    nutrient contributes nothing rather than poisoning the whole rate.
+    raising -- a missing nutrient contributes nothing rather than poisoning
+    the whole rate.
     """
     values = [_term(term, parameters, totals) for term in expression["terms"]]
     if not values:
@@ -92,7 +92,7 @@ def conditional_weight(rule: dict, parameters: dict, totals: dict,
     """
     Resolve a switching weight.
 
-    Excel shape:  =IF(<observed> <= <threshold>, <satisfied>, <violated>)
+    Shape:  =IF(<observed> <= <threshold>, <satisfied>, <violated>)
 
     The min weights (`<Nutrient>_Min_W`) switch on once the observed total
     is *above* its normalized floor (`observed <= threshold` gives the
@@ -134,8 +134,7 @@ def _observed(rule: dict, totals: dict, aggregates: dict) -> float:
 
 # --------------------------------------------------------------------------
 # Batched evaluation -- one call across a whole population instead of one
-# call per individual. See docs/issues/21-evaluate-vectorization-candidate.md
-# and CLAUDE.md's issue #21 entry. Same tree-walk, same dispatch on the same
+# call per individual. Same tree-walk, same dispatch on the same
 # node shapes as the scalar functions above -- the only change is that a
 # leaf value is now an (N,) numpy array (or, for a population-invariant
 # entry like a pinned weight, a plain float that broadcasts against it for
@@ -236,7 +235,7 @@ def parse(formula: str, totals_suffix: str = "_Total",
     """
     Excel formula text -> structured expression.
 
-    Handles the subset the workbook actually uses in these three columns.
+    Handles the subset the original actually uses in these three columns.
     Returns None for anything outside it, so the caller can flag the row
     rather than silently mistranslating it.
     """
@@ -303,7 +302,7 @@ def parse_conditional(formula: str, nutrient: str) -> dict | None:
     """
     Excel IF(observed <= threshold, satisfied, violated) -> a weight rule.
 
-    The observed operand tells us which aggregation the sheet checks: a name
+    The observed operand tells us which aggregation the original checks: a name
     ending _Min_L means the low-water total, otherwise the average.
     """
     text = formula.lstrip("=").replace("$", "").strip()

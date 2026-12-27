@@ -108,7 +108,7 @@ What it was checked against: PHREEQC 3.7.3 with `phreeqc.dat`, on three saved re
 | Condition | Validated range |
 |---|---|
 | Target pH | 5.0 to 7.0 (`ENVELOPE_PH_MIN` to `ENVELOPE_PH_MAX`) |
-| Temperature | 50 to 86 F (the dose is for 77 F, with no temperature input) |
+| Temperature | 50 to 86 F (`ENVELOPE_TEMP_F_MIN` to `ENVELOPE_TEMP_F_MAX`; the dose is for 77 F, with no temperature input) |
 | Ionic strength | Up to 0.5 mol/L (checked at 0.007 to 0.013) |
 
 What isn't validated:

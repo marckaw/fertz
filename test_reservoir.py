@@ -1,8 +1,8 @@
-"""HYDRO reservoir report and the conflict warning (issue #182, #183).
-Fixed-vector checks only: no live solve (CLAUDE.md's concurrent-solves rule
+"""HYDRO reservoir report and the conflict warning.
+Fixed-vector checks only: no live solve (the one-solve-at-a-time rule
 does not apply). Dump-point formula on hand-built numbers and on a real
 evaluation, Result.conflicts, the removed conflict nudge (old minus new
-nudges against tests/fixtures/issue182-old-conflict-nudges.json), the HYDRO
+nudges against tests/fixtures/old-conflict-nudges.json), the HYDRO
 chain's values, the concentrate-cap notes, the Ratios/mixing-sheet text.
 Run: python3 test_reservoir.py"""
 
@@ -182,7 +182,7 @@ def test_conflicts() -> None:
 
 def test_conflict_nudge_removed() -> None:
     doc = json.loads((ROOT / "tests/fixtures/"
-                      "issue182-old-conflict-nudges.json").read_text())
+                      "old-conflict-nudges.json").read_text())
     worst = 0.0
     seen_nonzero = False
     # The cases load the -SOLVED layers they were recorded against
@@ -192,15 +192,15 @@ def test_conflict_nudge_removed() -> None:
     shutil.copytree(DATA, data)
     for name, layer in doc["frozen_layers"].items():
         (data / "overrides" / f"{name}.json").write_text(json.dumps(layer))
-    # Likewise the product records they were recorded with (#220 step 2
-    # recalibrated RO H2O (Inferred), which moves the nudges).
+    # Likewise the product records they were recorded with: a later RO H2O
+    # (Inferred) recalibration moves the nudges.
     for filename, record in doc.get("frozen_products", {}).items():
         (data / "products" / filename).write_text(json.dumps(record))
-    # And the defaults (#220 step 4a changed bands there).
+    # And the defaults, whose bands changed later.
     for filename, record in doc.get("frozen_data", {}).items():
         (data / filename).write_text(json.dumps(record))
-    # #219 deliberately changes the min nudge above the ceiling; this check is
-    # about the conflict term only, so score with the pre-#219 nudge formula.
+    # The min nudge above the ceiling has since changed on purpose. This check is
+    # about the conflict term only, so score with the earlier nudge formula.
     from fertz import errors
     original = errors.normalized_cap_error
     errors.normalized_cap_error = (

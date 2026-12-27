@@ -1,7 +1,7 @@
 """
 Parameters: one set of defaults, plus overrides that chain.
 
-The workbook stored every saved recipe as a full copy of all 295 parameters,
+The original optimizer stored every saved recipe as a full copy of all 295 parameters,
 which made it impossible to see at a glance what actually distinguished one
 from another. Here a recipe is only its differences.
 
@@ -23,11 +23,11 @@ Three kinds of entry can appear in a layer:
 
     value        a plain number or boolean
     expression   a structured expression (see expressions.py), for the
-                 parameters the workbook derived from other parameters
+                 parameters the original derived from other parameters
     weight_rule  a switching weight, likewise
 
-The last two exist because the workbook stored live formulas in some of its
-saved cells. Rather than carry Excel text around, those become computed
+The last two exist because the original stored live formulas in some of its
+saved values. Rather than carry formula text around, those become computed
 parameters: the software knows how to derive them, and a layer supplies the
 numbers and flags they need.
 """
@@ -45,7 +45,7 @@ from . import chelation, expressions, paths
 from .errors import NOMINAL_FLOOR
 
 
-# Predicted-EC settings (#169): name -> (lower bound, upper bound). EC_Min and
+# Predicted-EC settings: name -> (lower bound, upper bound). EC_Min and
 # EC_Max may also be None (no floor, no ceiling).
 EC_SETTING_BOUNDS = {
     "EC_Min": (0.0, 5.0),
@@ -255,7 +255,7 @@ class ParameterSet:
         rules switch on. Without a second call after that overwrite every
         rule compared against data/scalars.json's extraction-time snapshot
         (taken at 60 ppm N), so e.g. LEAFY-100-ACID's Si_Min_W read 10 at
-        19.4 ppm Si against a live floor of 25 (issue #179).
+        19.4 ppm Si against a live floor of 25.
         """
         for name, rule in self._weight_rules.items():
             resolved[name] = expressions.conditional_weight(
@@ -265,7 +265,7 @@ class ParameterSet:
     def resolve_batch(self, totals: dict, aggregates: dict | None = None,
                       base: dict | None = None) -> dict:
         """
-        Batched sibling of resolve() (issue #21). Same fixed-point structure
+        Batched sibling of resolve(). Same fixed-point structure
         over the same `self._expressions`/`self._weight_rules` (the graph is
         identical for every individual in the population, so this walks it
         exactly once per call, not once per individual) -- `totals` and the

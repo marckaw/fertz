@@ -1,17 +1,16 @@
 """
-Shared core for adding or editing a data/ratio_blocks.json entry --
-M17.5's tooling gap (adding one short of hand-editing JSON) plus issue
-#100's follow-up (changing an existing one's own numerator/denominator/
-nutrient definition in place). add_ratio_block.py/edit_ratio_block.py
-(CLIs) and fertz_gui's "New ratio.../Edit ratio..." dialogs call
+Shared core for adding or editing a data/ratio_blocks.json entry: adding
+one without hand-editing JSON, and changing an existing one's own
+numerator/denominator/nutrient definition in place. The
+command-line tools and fertz_gui's "New ratio.../Edit ratio..." dialogs call
 add_ratio_block()/edit_ratio_block() directly rather than each
-re-deriving validation -- the same relationship save_override.py has with
-fertz.recipes.write_override_layer.
+re-deriving validation -- the same relationship the command-line override
+tool has with fertz.recipes.write_override_layer.
 
 A new block needs no data/scalars.json entry: add_ratio_block registers
 its `*_name` parameters (bounds and weights) as plain data/defaults.json
 entries, and Formulation._ratio_block_errors/_block_bound resolve them by
-name from the live parameter table (issue #68 -- the block's own numeric
+name from the live parameter table (the block's own numeric
 `range_weight`/`ideal_weight`/`min`/`max`/`ideal` literals are only the
 cached fallback for a block with no `_name`). Weights default to zero --
 inert until turned up, matching every other weighted term's "zero means
@@ -35,9 +34,9 @@ class RatioBlockError(ValueError):
 
 
 def cross_product_variants() -> list[dict]:
-    """Identical shape to extract.py's _cross_product_variants -- every
+    """The shape every extracted block has -- every
     ratio_blocks entry carries this same 9-item list, whether hand-added
-    here or extracted from the workbook. Don't invent a different one."""
+    here or extracted from the original. Don't invent a different one."""
     return [
         {
             "label": f"{numerator[0].upper()}:{denominator[0].upper()}",
@@ -120,7 +119,7 @@ def add_ratio_block(data_dir: str | Path, *, label: str,
     real source (Formulation._block_bound). HCO3 is the case this exists for
     -- its three bounds are `30/60/90 divided by HCO3_Capacity`, so they move
     with the batch pH, and a cached-only bound goes stale exactly the way
-    issue #68's weights did. A named bound with no matching parameter is
+    the weights did. A named bound with no matching parameter is
     rejected here rather than silently falling back forever.
     """
     data_dir = Path(data_dir)
@@ -183,7 +182,7 @@ def edit_ratio_block(data_dir: str | Path, *, label: str,
                      nutrient: str | None = None) -> dict:
     """
     Change an existing ratio_blocks entry's own numerator/denominator (or
-    bare-nutrient) definition in place -- issue #100. Only `kind` and
+    bare-nutrient) definition in place. Only `kind` and
     numerator/denominator/nutrient move; every other field (label, min/
     max/ideal, range_weight/ideal_weight, their *_name links, variants,
     row) is left exactly as it was -- band/weight edits already live on

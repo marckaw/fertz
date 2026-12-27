@@ -17,7 +17,7 @@
     "identity": "\"ph Down\" commercial blend (20% w/w phosphoric acid, 7.5% w/w monoammonium phosphate)",
     "preparation": {
       "kind": "commercial",
-      "provenance": "Issue #164: this stock's density is an engineering estimate, not a sourced/measured figure like H3PO4/H2SO4/HCl's own -- no product datasheet exists yet for the blended commercial concentrate itself. Derived by an additive excess-density approximation from each component's own aqueous dilution behavior at ~25C (~1.11 g/mL for 20% w/w H3PO4(aq), ~1.04 g/mL for 7.5% w/w NH4H2PO4(aq)): 1.00 + (1.11-1.00) + (1.04-1.00) ~= 1.15 g/mL. Replace with a real measured/vendor value when one is available -- see issue #164.",
+      "provenance": "This stock's density is an engineering estimate, not a sourced/measured figure like H3PO4/H2SO4/HCl's own -- no product datasheet exists yet for the blended commercial concentrate itself. Derived by an additive excess-density approximation from each component's own aqueous dilution behavior at ~25C (~1.11 g/mL for 20% w/w H3PO4(aq), ~1.04 g/mL for 7.5% w/w NH4H2PO4(aq)): 1.00 + (1.11-1.00) + (1.04-1.00) ~= 1.15 g/mL. Replace with a real measured/vendor value when one is available.",
       "sourced": false
     },
     "secondary": {
@@ -37,7 +37,7 @@
       }
     },
     "sources": [
-      "docs/issues/164-ph-down-density-estimate.md"
+      "Additive excess-density estimate from dilute aqueous H3PO4 and NH4H2PO4 densities; no product datasheet found"
     ]
   },
   "anchor": {

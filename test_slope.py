@@ -1,4 +1,4 @@
-"""Offline #105 contracts; no search. Run: python3 test_slope.py."""
+"""Offline slope-stop contracts; no search. Run: python3 test_slope.py."""
 from __future__ import annotations
 
 from dataclasses import replace
@@ -25,7 +25,7 @@ def trend(points):
     return result
 
 
-# Evaluations per second at which #103 converted the VBA second thresholds.
+# Evaluations per second at which the original's second thresholds were converted.
 LEGACY_RATE = 2000.0
 
 class SlopeTests(unittest.TestCase):
@@ -266,7 +266,7 @@ os._exit(17)  # no Python cleanup or final evidence writer
 
     def test_saved_stopping_states_and_decisions_are_unchanged(self):
         # Replay every exact old observe/reset/finished timestamp against the
-        # real monitor, retaining #115 significance and all stopping gates.
+        # real monitor, retaining the convergence significant figures and all stopping gates.
         for capture in ("slope-baseline-2026-10-07", "slope-initial-2026-10-07"):
             rows = [json.loads(line) for line in
                     (ROOT / "tests/fixtures" / f"{capture}-events.jsonl").read_text().splitlines()]
@@ -277,7 +277,7 @@ os._exit(17)  # no Python cleanup or final evidence writer
                                    solver.PHASE_PATIENCE["MINIMIZE" if "baseline" in capture else "INITIAL"],
                                    clock_source=lambda: now[0],
                                    # The captures decided on active seconds;
-                                   # thresholds are evaluations now (#103),
+                                   # thresholds are evaluations now,
                                    # so replay the clock at the conversion
                                    # rate the constants were converted at.
                                    work_source=lambda: now[0] * LEGACY_RATE)

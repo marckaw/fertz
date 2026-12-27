@@ -9,13 +9,12 @@ this file does not grow every time the workbench gains a new view.
 
 The rail itself stays hand-built rather than registry-driven: it is a form,
 not a grid, and the ColumnSpec/registry machinery exists for tabular data.
-The named-recipe dropdown + Load landed in M4.1; Save as layer landed in
-M4.4. M7 moved Evaluate/Solve/Stop out of the rail into a new Console tab
+The named-recipe dropdown + Load came first, then Save as layer.
+Evaluate/Solve/Stop later moved out of the rail into a new Console tab
 (hand-built the same way, for the same reason -- it needs the worker/
 thread machinery only this file owns, which the registry's
 `build(session)`-only panels never get) alongside the phase checklist,
-NEXT STEP and recipe batching -- the user's call, made explicit via
-AskUserQuestion during M7's planning: "this naturally groups with
+NEXT STEP and recipe batching -- the user's call: "this naturally groups with
 evaluate/solve/stop" / "a new console panel for all makes sense". The rail
 keeps configuration (recipe/ingredient/batch/live-update-interval); the
 Console tab is where you actually run something.
@@ -70,7 +69,7 @@ queue building up."""
 
 
 def _percent_of_ideal(value: float, ideal) -> str:
-    """M20.2 -- Quality_Ideal/Model_Ideal are None until the first completed
+    """Quality_Ideal/Model_Ideal are None until the first completed
     solve's INITIAL phase sets them (Driver._finish); "--" then, matching
     the "--" _update_status already shows for slope/slope_current before
     slope_ready. These are errors (lower is better), so the solver-log
@@ -88,7 +87,7 @@ def _layer_save_payload(session: Session, name: str,
     The SOLVED expansion is never filtered by `names`: a -SOLVED residual
     represents one complete solved mix, and writing a subset of its
     proportions would silently change the recipe -- see
-    solved_result_overrides's own docstring and issue #47's
+    solved_result_overrides's own docstring and
     ProportionLeakError. `names` only narrows the pending-edits half, for
     save_layer_dialog.SaveLayerDialog's checkbox selection."""
     edits = session.edits if names is None else {
@@ -118,7 +117,7 @@ class MainWindow(QMainWindow):
         # instead. A floor keeps it usable if that happens; main() also
         # opens maximized so the bug shouldn't bite in practice.
         self.setMinimumSize(960, 640)
-        # Issue #224: WSLg maximizes to ~600 x 600 px. There, every maximize
+        # WSLg maximizes to ~600 x 600 px. There, every maximize
         # (main()'s, the title-bar button, a double-click) is turned into a
         # normal window filling the Windows work area; a second maximize
         # puts back the size from before the first.
@@ -138,10 +137,10 @@ class MainWindow(QMainWindow):
         # _batch_all_finished handler runs. _update_status reads this, not
         # worker.isRunning(): the finish handlers run on the GUI thread while
         # the worker's thread can still read as running, and session.adopt
-        # emits snapshot_changed synchronously inside them (issue #190).
+        # emits snapshot_changed synchronously inside them.
         self._solving = False
         self._pre_solve_snapshot: Snapshot | None = None
-        # Issue #211: EXPORT's post to plantz runs off the GUI thread.
+        # EXPORT's post to plantz runs off the GUI thread.
         self._plantz_relay = _PlantzPostRelay(self)
         self._plantz_relay.done.connect(self._plantz_post_done)
         self._plantz_thread: threading.Thread | None = None
@@ -164,7 +163,7 @@ class MainWindow(QMainWindow):
         # is anything to save can have changed.
         self.session.chain_changed.connect(self._update_save_layer_button)
         self.session.snapshot_changed.connect(self._update_save_layer_button)
-        # product_edits (M5.1) isn't chain-scoped, but it's still only
+        # product_edits isn't chain-scoped, but it's still only
         # _rebuild_with_edits (called by every mutator of it) that can
         # change whether there's anything pending to save.
         self.session.chain_changed.connect(self._update_save_ingredients_button)
@@ -181,7 +180,7 @@ class MainWindow(QMainWindow):
     # -- menu ------------------------------------------------------------
 
     def _build_menu(self) -> None:
-        """Undo/Redo (M4.3) for the session's parameter edits.
+        """Undo/Redo for the session's parameter edits.
         createUndoAction/createRedoAction build fully-wired QActions --
         label, enabled state and the undo()/redo() connection all track the
         stack on their own, so there is nothing to keep in sync here."""
@@ -222,7 +221,7 @@ class MainWindow(QMainWindow):
 
         # The saved recipes above cover the common case; the raw
         # layer checkboxes below build any other combination. Hidden
-        # entirely by default (M12.2), not just collapsed to a title bar --
+        # entirely by default, not just collapsed to a title bar --
         # a small toggle link opens it, and _update_advanced_visibility
         # also forces it open whenever it already holds an active custom
         # selection, so a rail rebuild (_refresh_layer_lists) never
@@ -269,12 +268,12 @@ class MainWindow(QMainWindow):
         # normalizes them like buffers/acids) -- picked through the layers
         # above, or edited directly on the Ingredients tab.
 
-        # M12.4: the old rail "Ingredients" box (just
+        # The old rail "Ingredients" box (just
         # save_ingredients_button) is gone -- the button now lives on the
         # Ingredients panel itself, next to what it saves; see
         # _build_workspace for where it's wired up.
 
-        # M12.3: Gallons/pH used to have their own rail spinboxes here.
+        # Gallons/pH used to have their own rail spinboxes here.
         # They're Formulation *parameters* like any other (Gallons_Total,
         # Quarts, pH, ...), not recipe-selection state -- the Parameters
         # panel's "Batch and dispensing" band already edits them through
@@ -284,8 +283,8 @@ class MainWindow(QMainWindow):
         # BatchWorker.run() used to stomp formulation.settings.gallons/pH
         # from a stale session float instead of the chain's actually-
         # resolved value -- fixed alongside this removal, then fixed at
-        # its root (issue #63: Formulation.load() itself now mirrors
-        # resolved settings, so those two call sites no longer need to).
+        # its root: Formulation.load() itself now mirrors
+        # resolved settings, so those two call sites no longer need to.
 
         live_box = QGroupBox("Live updates")
         live_layout = QFormLayout(live_box)
@@ -310,7 +309,7 @@ class MainWindow(QMainWindow):
         """Evaluate/Solve/Stop (moved out of the rail), the phase checklist,
         recipe batching, and NEXT STEP -- see the module docstring for why
         this is hand-built here rather than a registry panel. EXPORT is a
-        further addition to this same tab (M7.5)."""
+        further addition to this same tab."""
         panel = QWidget()
         layout = QVBoxLayout(panel)
 
@@ -332,7 +331,7 @@ class MainWindow(QMainWindow):
         phase_layout.addLayout(phase_button_row)
         layout.addWidget(phase_box)
 
-        # M7.4: check one or more saved recipes here to solve them
+        # Check one or more saved recipes here to solve them
         # sequentially through the phases above ("for batching", the user's own
         # framing) instead of the single currently-loaded chain -- separate
         # from the rail's raw-layers checkbox list, which builds *one*
@@ -340,7 +339,7 @@ class MainWindow(QMainWindow):
         # to run independently. Unchecked (the default) means "just run
         # whatever's currently loaded", today's only behavior.
         #
-        # M14.1: collapsed by default -- same checkable-toggle +
+        # Collapsed by default -- same checkable-toggle +
         # separately-hidden-box pattern as the rail's Advanced section
         # (advanced_toggle/advanced_box/_update_advanced_visibility), since
         # most sessions never use batching. _update_batch_visibility keeps
@@ -376,8 +375,8 @@ class MainWindow(QMainWindow):
         batch_button_row.addWidget(batch_none_button)
         batch_layout.addLayout(batch_button_row)
 
-        # M7.6: opt-in auto-save for a batch's own clean completions --
-        # the user's call, confirmed via AskUserQuestion: off by default (a
+        # Opt-in auto-save for a batch's own clean completions --
+        # the user's call: off by default (a
         # batch run just to check timing/behavior should not silently
         # touch disk), and a Stop-interrupted recipe is never auto-saved
         # even with this checked (see BatchWorker's docstring) -- only a
@@ -481,9 +480,9 @@ class MainWindow(QMainWindow):
         return bool(self._selected_batch_recipes())
 
     def _update_batch_visibility(self) -> None:
-        """M14.1: the batch section is visible whenever its toggle is
+        """The batch section is visible whenever its toggle is
         pressed, or it already holds an active selection regardless of the
-        toggle -- mirrors _update_advanced_visibility's M12.2 pattern."""
+        toggle -- mirrors _update_advanced_visibility's pattern."""
         self.batch_box.setVisible(
             self.batch_toggle.isChecked() or self._batch_has_selection())
 
@@ -529,7 +528,7 @@ class MainWindow(QMainWindow):
 
     def _next_step(self) -> None:
         """The Console's NEXT STEP button -- see Driver.request_next_step's
-        docstring for the full VBA mapping (btnNextStep_Click / NextStep).
+        docstring for the mapping.
         During a batch, acts on whichever recipe is currently solving."""
         worker = self._active_worker()
         if worker is None:
@@ -574,7 +573,7 @@ class MainWindow(QMainWindow):
 
     def _mixing_rows(self) -> list[dict]:
         """Every active (dose > 0) product from the current snapshot, in
-        physical mixing order (M14.2's mixing_sort_key -- buffers, then
+        physical mixing order (mixing_sort_key -- buffers, then
         Silicon, then acid, then trace, then liquid, then solid with
         Ca-bearing last, base water first and supplementary/extra water
         last; dose-descending within each category) -- see
@@ -595,7 +594,7 @@ class MainWindow(QMainWindow):
                 "unit": product.unit or "",
             }
             if product.is_base_water:
-                row["water"] = True  # #226: a concentrate keeps its water row
+                row["water"] = True  # A concentrate keeps its water row
             band = result.acid_dose_band.get(product.name)
             if band:
                 row["band"] = {key: band[key] for key in (
@@ -618,7 +617,7 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(0, self._fill_instead_of_maximize)
 
     def _fill_instead_of_maximize(self) -> None:
-        """Issue #224: undo WSLg's ~600 px maximize; fill the Windows work
+        """Undo WSLg's ~600 px maximize; fill the Windows work
         area, or, when already filled, go back to the size before."""
         self._fill_pending = False
         before = self.normalGeometry()  # the client rect before this maximize
@@ -678,12 +677,12 @@ class MainWindow(QMainWindow):
         """EXPORT: sends the mixing sheet's rows (one per active
         ingredient), the full parameter/result snapshot and the concentrate
         report for the currently displayed formulation to plantz's Fertilizer
-        tab (issue #211, #226, plantz_post.py); plantz renders the sheet.
+        tab (plantz_post.py); plantz renders the sheet.
 
-        Issue #223 (the user, 2026-11-26): EXPORT writes no .html or .json
-        file; the file writer is gone (#226).
+        EXPORT writes no .html or .json
+        file; the file writer is gone (the user 2026-11-26).
 
-        The post, including the key lookup (#225: up to ~0.5 s under WSL),
+        The post, including the key lookup (up to ~0.5 s under WSL),
         runs in a daemon thread; the result comes back through
         _plantz_relay. Nothing is saved locally, so every failure, an unset
         key included, gets a message box."""
@@ -702,7 +701,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"sending {title} to plantz...")
 
         def send() -> None:
-            # The concentrate report (#226) reruns the pH block per factor
+            # The concentrate report reruns the pH block per factor
             # and target: seconds, so it is built here, off the GUI thread.
             payload = plantz_post.export_payload(
                 recipe, title, snapshot, rows, result.acid_dose_stages,
@@ -736,7 +735,7 @@ class MainWindow(QMainWindow):
             f"{detail}\n\nNothing was saved. Fix the problem and export again.")
 
     def _open_ingredient_editor(self, product_name: str) -> None:
-        """Issue #98: the Ingredients grid's right-click "Edit
+        """The Ingredients grid's right-click "Edit
         ingredient..." used to open a modal dialog; it now switches to the
         (always-present) Edit Ingredient tab instead, preselecting the
         clicked product."""
@@ -754,7 +753,7 @@ class MainWindow(QMainWindow):
         panel = QWidget()
         layout = QVBoxLayout(panel)
 
-        # M20.1: this used to be two stacked QLabels here, above the tabs --
+        # This used to be two stacked QLabels here, above the tabs --
         # workspace-pane width only (the rail sits beside this splitter
         # pane), not the full window. QMainWindow.statusBar() is already a
         # permanent, full-window-width bar pinned to the bottom; a permanent
@@ -777,7 +776,7 @@ class MainWindow(QMainWindow):
         for spec in ordered_panels():
             widget = spec.build(self.session)
             if spec.key == "ingredients":
-                # M12.4: the panel builds its own save button (next to
+                # The panel builds its own save button (next to
                 # what it saves) but has no MainWindow access for the
                 # logic that button needs (QMessageBox, statusBar) -- wire
                 # that up here, the same connection _build_rail() used to
@@ -787,12 +786,12 @@ class MainWindow(QMainWindow):
                     self._save_product_edits)
                 self.ingredients_widget = widget
             if spec.key == "ingredient_editor":
-                # Issue #98: the grid's right-click "Edit ingredient..."
+                # The grid's right-click "Edit ingredient..."
                 # needs to switch tabs, which only MainWindow (the
                 # QTabWidget's owner) can do -- wired below, once every
                 # panel in this loop has actually been built.
                 self.ingredient_editor_widget = widget
-                # Issue #119: this tab's own "Save ingredient changes..."
+                # This tab's own "Save ingredient changes..."
                 # button, wired the same way the grid's is above -- both
                 # write the same session.product_edits, so either button
                 # saves everything pending regardless of which tab it was
@@ -825,7 +824,7 @@ class MainWindow(QMainWindow):
         """Park eager data tabs until the user can actually see them.
 
         Console and Solve log have no gate: their status/log mechanisms are
-        intentionally outside issue #139's grid-refresh scope.  A gate
+        intentionally outside the grid-refresh scope.  A gate
         catches up synchronously when this loop marks its tab current.
         """
         for index in range(self.tabs.count()):
@@ -834,11 +833,11 @@ class MainWindow(QMainWindow):
                 gate.set_active(index == current)
 
     def _update_status(self) -> None:
-        """The one status-bar line (M20.1): the last *settled* full result
+        """The one status-bar line: the last *settled* full result
         when nothing is running, or the search mid-flight while it is --
         branches on `_solving` (cleared by the finish handlers before they
         adopt a result) rather than on worker.isRunning(), which can still
-        be True inside those handlers (issue #190), and rather than which
+        be True inside those handlers, and rather than which
         signal fired, since
         snapshot_changed/live_tick are mutually exclusive emits from the
         same session.snapshot (Session.set_snapshot/adopt) and this needs to
@@ -847,7 +846,7 @@ class MainWindow(QMainWindow):
         solving -- Q/M/S legitimately jump between phases as weights change,
         which otherwise reads as a bug.
 
-        M20.2: quality/model each get a "% of ideal" alongside them --
+        quality/model each get a "% of ideal" alongside them --
         Quality_Ideal/Model_Ideal (Driver._finish) are the unconstrained
         INITIAL phase's own best result, "the best this formulation could do
         if dispensing and simplicity did not matter" -- there's no
@@ -862,7 +861,7 @@ class MainWindow(QMainWindow):
         if not self._solving:
             activity_note = (f"   \u26a0 {result.activity_warning}"
                              if result.activity_warning else "")
-            # Issue #88: this chain's -SOLVED residual (if any) carries a
+            # This chain's -SOLVED residual (if any) carries a
             # full-snapshot record of its own solve; session.snapshot_drift
             # is None with nothing to compare (no residual, or one that
             # predates this feature) and only a real, nonempty mismatch list
@@ -880,8 +879,8 @@ class MainWindow(QMainWindow):
                 f"{activity_note}{drift_note}")
             return
 
-        # Same VBA-matching display scale as the solve log's MIN:/LIMITS:
-        # slope field (issue #35) -- the raw rate is unreadably small here
+        # Same display scale as the original's, and the solve log's MIN:/LIMITS:
+        # slope field -- the raw rate is unreadably small here
         # too without it.
         rate = (f"{snapshot.slope * SLOPE_DISPLAY_SCALE:.4f}"
                 if snapshot.slope_ready else "--")
@@ -902,7 +901,7 @@ class MainWindow(QMainWindow):
         saved recipes, otherwise whatever the Advanced checkbox rail
         builds.
 
-        Since issue #47 the token layers carry no proportions at all, so a
+        The token layers carry no proportions at all, so a
         bare checkbox chain (LEAFY + 100, snapshot left at "(none)") loads a
         formulation with every dose at zero rather than the real LEAFY-100.
         chain_for_layers appends the matching "<name>-SOLVED" residual when
@@ -923,7 +922,7 @@ class MainWindow(QMainWindow):
 
     def _checked_advanced_layers(self) -> list[str]:
         """The Advanced section's checked raw-layer names, in list order --
-        factored out of _selected_layers so _advanced_has_selection (M12.2)
+        factored out of _selected_layers so _advanced_has_selection
         can ask "is anything checked at all" without duplicating this loop."""
         layers = []
         for i in range(self.layer_list.count()):
@@ -936,15 +935,15 @@ class MainWindow(QMainWindow):
         """True when the Advanced section already has an active custom
         selection -- a checked raw layer, or a solved-snapshot pick -- the
         same two things _selected_layers() itself falls back to. Used by
-        M12.1 (the Load button's "nothing configured" message) and M12.2
-        (whether to force the Advanced section visible)."""
+        the Load button's "nothing configured" message and to decide
+        whether to force the Advanced section visible."""
         if self._checked_advanced_layers():
             return True
         return bool(self.solved_combo is not None
                      and self.solved_combo.currentData())
 
     def _update_advanced_visibility(self) -> None:
-        """M12.2: the Advanced section is visible whenever its toggle link
+        """The Advanced section is visible whenever its toggle link
         is pressed, or it already holds an active selection regardless of
         the toggle -- called on toggled, and again after
         _refresh_layer_lists so a rebuild can't silently hide one."""
@@ -960,7 +959,7 @@ class MainWindow(QMainWindow):
         Reads the active chain through _selected_layers(), the same helper
         _run() uses -- an Advanced-only selection (no named recipe picked)
         used to be silently ignored here, since this only ever looked at
-        recipe_combo directly (M12.1)."""
+        recipe_combo directly."""
         if self._active_worker() is not None:
             return
         name = self.recipe_combo.currentData()
@@ -981,7 +980,7 @@ class MainWindow(QMainWindow):
             f"loaded {label}: {self.session.formulation.parameter_set.describe()}")
 
     def _update_save_layer_button(self) -> None:
-        """M12.5: the button used to just say "Save as layer..." whenever
+        """The button used to just say "Save as layer..." whenever
         enabled, with no hint of *what* would be saved -- label now shows
         the pending count, tooltip lists the actual names (capped, with a
         "+N more" tail) instead of a generic one-line description."""
@@ -1005,7 +1004,7 @@ class MainWindow(QMainWindow):
             "layer:\n" + "\n".join(shown) + tail)
 
     def _update_save_ingredients_button(self) -> None:
-        # Issue #119: both tabs' save buttons enable/disable together off
+        # Both tabs' save buttons enable/disable together off
         # the same session.product_edits state.
         enabled = bool(self.session.product_edits)
         self.save_ingredients_button.setEnabled(enabled)
@@ -1068,10 +1067,10 @@ class MainWindow(QMainWindow):
     def _save_as_layer(self) -> None:
         """Persist a chosen subset of session.edits into a named
         data/overrides/<name>.json, through the same guard+merge+write
-        fertz.recipes.write_override_layer gives save_override.py's CLI
-        (M4.4) -- exactly one implementation of issue #47's proportion-leak
+        fertz.recipes.write_override_layer gives the command-line override tool
+        -- exactly one implementation of the proportion-leak
         guard, not a second copy grown here. SaveLayerDialog gathers name +
-        selection + merge-vs-replace in one dialog (M12.7); which edits get
+        selection + merge-vs-replace in one dialog; which edits get
         written and which stay pending is entirely its choice."""
         if not self.session.edits or self._active_worker() is not None:
             return
@@ -1122,7 +1121,7 @@ class MainWindow(QMainWindow):
                 self, "Solve", "Check at least one phase to run.")
             return
 
-        # M7.4: one or more saved recipes checked in "Or batch these saved
+        # One or more saved recipes checked in "Or batch these saved
         # recipes" means Solve runs all of them sequentially instead of the
         # single currently-loaded chain -- Evaluate only ignores this list
         # (a plain per-recipe score is what loading each one already shows,
@@ -1136,9 +1135,9 @@ class MainWindow(QMainWindow):
         # Same chain as already loaded (the ordinary case for a Console
         # phase-ladder: run INITIAL, look, then run LIMITS next) must NOT
         # go through session.load() below -- load() unconditionally resets
-        # session.edits, which is exactly the state M7.2's
-        # apply_result_as_edits staged from the *previous* Console run to
-        # let this one resume from it. Only a genuine chain change (a
+        # session.edits, which is exactly the state
+        # apply_result_as_edits staged from the *previous* Console run
+        # to let this one resume from it. Only a genuine chain change (a
         # different recipe/layer selection, or nothing loaded yet at all)
         # gets the full reset; load()'s own docstring already covers why a
         # newly loaded chain discards edits.
@@ -1164,10 +1163,10 @@ class MainWindow(QMainWindow):
 
         try:
             worker_formulation = self.session.build_formulation()
-            # issue #59: build_formulation() is deliberately edit-free --
+            # build_formulation() is deliberately edit-free --
             # apply session.edits here so a background solve sees the same
             # pending parameter overrides the display already does. Without
-            # this, M7.2's apply_result_as_edits (a Console run's answer,
+            # this, apply_result_as_edits (a Console run's answer,
             # staged as edits) would be silently ignored by the very next
             # Console run.
             self.session._apply_edits_layer(worker_formulation)
@@ -1223,15 +1222,15 @@ class MainWindow(QMainWindow):
         self.worker.start()
 
     def _run_batch(self, recipe_names: list[str], phases: tuple[str, ...]) -> None:
-        """M7.4: solve several saved recipes sequentially. Deliberately
+        """Solve several saved recipes sequentially. Deliberately
         does not touch session.chain/formulation/snapshot for a *clean*
         completion -- whatever is currently displayed is left alone,
         matching BatchWorker's own docstring; those just get a log line
-        (plus an auto-save when "Save results" is checked, M7.6). A
+        (plus an auto-save when "Save results" is checked). A
         Stop-interrupted recipe is the one exception -- see
         _batch_recipe_finished.
 
-        M12.3: no longer forces one uniform Gallons/pH across the whole
+        No longer forces one uniform Gallons/pH across the whole
         batch (the rail's spinboxes are gone) -- each recipe now solves at
         its own chain-resolved Gallons/pH, the same values solving it
         standalone would use."""
@@ -1276,7 +1275,7 @@ class MainWindow(QMainWindow):
 
     def _batch_recipe_finished(self, name: str, formulation, result, log,
                                 elapsed: float, interrupted: bool) -> None:
-        # issue found during M11's logging-parity audit: BatchWorker builds
+        # issue found during the logging-parity audit: BatchWorker builds
         # and ships this recipe's full SolveLog (every START/LIMITS/MIN/OFF/
         # DROP/.../END/DELTA/TIME line) across the signal, but this handler
         # used to just drop it on the floor -- only the one-line Q/M/S
@@ -1295,7 +1294,7 @@ class MainWindow(QMainWindow):
             self._display_batch_result(name, formulation, result)
 
     def _display_batch_result(self, name: str, formulation, result) -> None:
-        """M7.6: a batch recipe Stop cut short is never auto-saved (see
+        """A batch recipe Stop cut short is never auto-saved (see
         BatchWorker's docstring) -- the user wants to look at it first. Mirrors
         what a normal Console run's own _finished() does with its result:
         session.load(chain) establishes this recipe's correct
@@ -1380,8 +1379,8 @@ class MainWindow(QMainWindow):
                 timer.stop()
 
     def _stop_solve(self) -> None:
-        """The GUI's btnLetsStop equivalent -- see Driver.request_stop's
-        docstring for the full VBA-to-Python mapping. During a batch, this
+        """The GUI's Stop button -- see Driver.request_stop's
+        docstring. During a batch, this
         stops the whole batch (the in-flight recipe still finishes and
         reports its partial Result; no further recipe starts afterward) --
         see BatchWorker.request_stop's docstring."""
@@ -1410,7 +1409,7 @@ class MainWindow(QMainWindow):
 
         self.session.adopt(formulation, Snapshot(formulation=formulation, result=result))
         if reconcile:
-            # issue #59 / M7.2: fold this run's answer back into
+            # Fold this run's answer back into
             # session.edits so the *next* Console run (a different phase
             # selection, or the same one again) continues from here rather
             # than silently re-deriving the chain's original starting
@@ -1428,7 +1427,7 @@ class MainWindow(QMainWindow):
             self.session.append_log(str(log))
         # adopt() already rendered the settled line (it emits synchronously
         # and _solving is False); this keeps the status explicit rather than
-        # dependent on that emit (issue #190).
+        # dependent on that emit.
         self._update_status()
 
     def _failed(self, message: str) -> None:

@@ -48,12 +48,12 @@
           "high": 1.005,
           "low": 0.99
         },
-        "source": "docs/sources/nahco3-church-dwight-usp-no1-powdered-specification.pdf: Arm & Hammer Sodium Bicarbonate USP No. 1 Powdered (reviewed 2026-01-20), assay 99.0-100.5 % NaHCO3 dry basis. INFERRED grade: the user's Arm & Hammer baking-soda box shows a Drug Facts panel but does not print \"USP\"."
+        "source": "Church & Dwight specification, Arm & Hammer Sodium Bicarbonate USP No. 1 Powdered (reviewed 2026-01-20), assay 99.0-100.5 % NaHCO3 dry basis. INFERRED grade: the user's Arm & Hammer baking-soda box shows a Drug Facts panel but does not print \"USP\"."
       }
     },
-    "note": "#201 (the user, 2026-10-12): Arm & Hammer baking soda; the USP No. 1 Powdered spec is inferred from the Drug Facts panel, not printed on the box. Central = spec midpoint 99.75 % x water midpoint (1 % uptake) = 0.987525, replacing the unsourced 0.99. Normal carbonate (USP: meets test; MC grade <= 0.23 %) and decomposition to Na2CO3 (needs > 140 F or > 85 % RH) are not modelled: the one-sided bound is on issue #201.",
+    "note": "The user, 2026-10-12: Arm & Hammer baking soda; the USP No. 1 Powdered spec is inferred from the Drug Facts panel, not printed on the box. Central = spec midpoint 99.75 % x water midpoint (1 % uptake) = 0.987525, replacing the unsourced 0.99. Normal carbonate (USP: meets test; MC grade <= 0.23 %) and decomposition to Na2CO3 (needs > 140 F or > 85 % RH) are not modelled; each could only raise alkalinity.",
     "water": {
-      "observed": "The user (2026-10-12): open box with some lumps; lumps mean caking more than water mass. Uptake 0-2 % is a judgment: below about 80 % RH moisture is under 1 % w/w and below 76 % RH the solid is stable (docs/sources/nahco3-usda-ams-2025-tr-sodium-bicarbonate-handling.pdf).",
+      "observed": "The user (2026-10-12): open box with some lumps; lumps mean caking more than water mass. Uptake 0-2 % is a judgment: below about 80 % RH moisture is under 1 % w/w and below 76 % RH the solid is stable (USDA AMS / OMRI technical report on sodium bicarbonate handling, 2025-06-17).",
       "uptake": {
         "high": 0.02,
         "low": 0.0

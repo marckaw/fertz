@@ -1,4 +1,4 @@
-"""Bounded real solver regressions for #195, #53 and #163.
+"""Bounded real solver regressions.
 
 Run serially: python3 test_solver_state.py. Temporary data and short DE
 loops exercise state/persistence contracts, not convergence or timings.

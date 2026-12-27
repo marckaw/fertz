@@ -23,7 +23,7 @@
       "https://assets.unilogcorp.com/187/ITEM/DOC/Sunnyside_101894418_SDS.pdf"
     ],
     "strength_range": {
-      "basis": "Sunnyside Muriatic Acid label 31.45 % (20 deg Baume). docs/sources/hcl-sunnyside-muriatic-acid-sds.pdf (rev. 2013-11-08) gives hydrogen chloride '15 - 40' weight-% with the exact value withheld as a trade secret: a hazard-classification band, not a strength tolerance. No sourced tolerance, so zero width, matching the 93.2 % H2SO4 point-value rule (the user, 2026-10-12, #198). Water pickup or HCl loss from an opened bottle could only lower it and is unquantified.",
+      "basis": "Sunnyside Muriatic Acid label 31.45 % (20 deg Baume). The Sunnyside Muriatic Acid SDS (rev. 2013-11-08) gives hydrogen chloride '15 - 40' weight-% with the exact value withheld as a trade secret: a hazard-classification band, not a strength tolerance. No sourced tolerance, so zero width, matching the 93.2 % H2SO4 point-value rule (the user, 2026-10-12). Water pickup or HCl loss from an opened bottle could only lower it and is unquantified.",
       "rel_high": 0.0,
       "rel_low": 0.0
     }

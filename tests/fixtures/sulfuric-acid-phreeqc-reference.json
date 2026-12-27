@@ -1,5 +1,5 @@
 {
-  "generator": "PHREEQC 3.7.3 via phreeqpy 0.6.0; generated from issue74-phreeqc.pqi",
+  "generator": "PHREEQC 3.7.3 via phreeqpy 0.6.0; generated from sulfuric-acid-phreeqc.pqi",
   "database": "phreeqc.dat from the official USGS phreeqc3 v3.7.3 distribution",
   "tolerance_relative": 0.02,
   "note": "The 2% tolerance covers PHREEQC's database and activity treatment versus fertz's simplified extended-Debye-Huckel-shaped coefficient. Fractions include the listed alkali complexes in their matching proton-release state.",

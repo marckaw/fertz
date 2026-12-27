@@ -10,12 +10,12 @@
     "Fe": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA; issue #134 Findings)."
+      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA)."
     },
     "Mn": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA; issue #134 Findings)."
+      "source": "Expert Plant Food label: Fe, Mn \"chelated\" (assumed EDTA)."
     }
   },
   "chemistry": {

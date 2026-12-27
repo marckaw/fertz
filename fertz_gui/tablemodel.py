@@ -49,9 +49,9 @@ class SpecTableModel(QAbstractTableModel):
         self._rows: list = []
         self._columns: list[ColumnSpec] = []
         self._flag_scope = flag_scope
-        """M10: row, spec -> (bucket, key1, key2) telling flag_at() which
+        """row, spec -> (bucket, key1, key2) telling flag_at() which
         annotations.json entry a cell maps to. None on a panel that doesn't
-        support flags (none, as of M10 -- every registered panel sets one)."""
+        support flags (none today -- every registered panel sets one)."""
         self._live_fingerprints: dict[tuple[int, int], tuple] = {}
         self.rebuild()
 
@@ -94,7 +94,7 @@ class SpecTableModel(QAbstractTableModel):
         self._seed_live_fingerprints()
 
     def sort(self, column: int, order=Qt.AscendingOrder) -> None:
-        """Column-header-click sorting (M16.1) -- opt-in per grid via
+        """Column-header-click sorting -- opt-in per grid via
         `views.make_grid(..., sortable=True)`. Deliberately a no-op rather
         than a partial reorder whenever this row set has any `SectionRow`
         heading mixed in: those grids use row order to express grouping
@@ -125,7 +125,7 @@ class SpecTableModel(QAbstractTableModel):
 
     def refresh_live(self) -> None:
         """Repaint the columns marked `live` -- the throttled tick during a
-        running solve (M3). Deliberately narrower than refresh_all: a live
+        running solve. Deliberately narrower than refresh_all: a live
         column is computed and never mid-edit, so repainting it can never
         clobber something the user is typing."""
         if not self._rows or not self._columns:
@@ -224,7 +224,7 @@ class SpecTableModel(QAbstractTableModel):
         return self._columns[column] if 0 <= column < len(self._columns) else None
 
     def flag_at(self, row: int, column: int) -> dict | None:
-        """The M10 annotation entry ({"color": ..., "comment": ...}, either
+        """The annotation entry: {"color": ..., "comment": ...}, either
         key optional) for this cell, or None if unflagged or this panel has
         no flag_scope. Row/column are model indices, matching row_at/
         column_at, not a QModelIndex -- the same convention _background/
@@ -270,7 +270,7 @@ class SpecTableModel(QAbstractTableModel):
         if role == Qt.DisplayRole:
             # Just the column's own title -- the group band is a real
             # merged row painted by views.GroupHeaderView now, not text
-            # folded into this cell (M9.2; see that class for why).
+            # folded into this cell (see that class for why).
             return spec.title
         if role == Qt.TextAlignmentRole:
             return _CENTRE
@@ -302,7 +302,7 @@ class SpecTableModel(QAbstractTableModel):
             return f"• {text}" if text and self._is_dirty(spec, row) else text
         if role == Qt.EditRole:
             # Usually the same value DisplayRole formats -- but a column
-            # whose `get` returns a pre-formatted string (issue #118: the
+            # whose `get` returns a pre-formatted string (the
             # parameters panel's mixed-type Value column) needs the raw
             # typed value here instead, so the editor delegate's runtime
             # bool/number detection actually sees it.
@@ -315,7 +315,7 @@ class SpecTableModel(QAbstractTableModel):
         if role == Qt.CheckStateRole and spec.kind == "bool":
             # Rendered by the standard delegate. Without ItemIsUserCheckable
             # in flags() it draws but does not respond, which is exactly the
-            # read-only checkbox the sheet's On?/Static?/Min? columns look
+            # read-only checkbox the original's On?/Static?/Min? columns look
             # like.
             return Qt.Checked if value else Qt.Unchecked
         if role == Qt.TextAlignmentRole:
@@ -421,8 +421,8 @@ class SpecTableModel(QAbstractTableModel):
         return str(value)
 
     def _background(self, spec: ColumnSpec, row, row_idx: int, col_idx: int):
-        # M10: a manual flag colour wins outright, the same way a
-        # manually-coloured Excel cell visually replaces its conditional
+        # A manual flag colour wins outright, the same way a
+        # manually-coloured spreadsheet cell visually replaces its conditional
         # formatting rather than blending with it -- checked ahead of
         # heat/tone, not merged with either.
         flag = self.flag_at(row_idx, col_idx)
@@ -499,7 +499,7 @@ class SpecTableModel(QAbstractTableModel):
             return base
         spec = self._columns[index.column()]
         if spec.set is None:
-            return base                                # M2 is read-only throughout
+            return base                                # read-only: no setter
         if spec.editable is not None:
             try:
                 if not spec.editable(row):
@@ -508,7 +508,7 @@ class SpecTableModel(QAbstractTableModel):
                 return base
         result = base | Qt.ItemIsEditable
         if spec.kind == "bool":
-            # Issue #89: grants single-click checkbox toggling. Qt's own
+            # Grants single-click checkbox toggling. Qt's own
             # QAbstractItemDelegate.editorEvent handles a checkable cell's
             # mouse click directly off this flag, independent of edit
             # triggers/createEditor -- ItemIsEditable stays alongside it
@@ -525,7 +525,7 @@ class SpecTableModel(QAbstractTableModel):
             return False
         if role == Qt.CheckStateRole:
             # Delivered by Qt's own checkbox-click handling (see flags()
-            # above) -- issue #89. Crossing PySide6's generic QVariant-typed
+            # above). Crossing PySide6's generic QVariant-typed
             # setData(index, value, role) binding, the Qt::CheckState a real
             # click sends arrives here as a plain int (2/0), not the
             # Qt.CheckState enum -- and Qt.CheckState is a plain Enum, not
@@ -533,7 +533,7 @@ class SpecTableModel(QAbstractTableModel):
             # bare int even when it's 2. That happened to still read as
             # "uncheck" (0 == Qt.Checked is also False), which is why a
             # single uncheck always worked while every attempt to recheck
-            # silently wrote False again -- found live, post-#89.
+            # silently wrote False again -- found live after the first fix.
             # Qt.CheckState(value) normalizes either shape before comparing.
             if spec.kind != "bool":
                 return False

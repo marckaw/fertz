@@ -1,5 +1,5 @@
 """
-The pH model tab -- issue #101.
+The pH model tab.
 
 Every evaluation runs a full acid/base proton balance (`chemistry.PHBlock`)
 and an ionic-strength/activity-coefficient calculation, then throws almost
@@ -51,8 +51,9 @@ PANEL = "ph_model"
 
 # A standing, always-visible caveat -- distinct from the warning label below
 # (which appears for range, balance and stress diagnostics). A short summary
-# of docs/ph-model-envelope.md (issue #78, T46); the ranges come from
-# `chemistry.ENVELOPE_*`.
+# of docs/ph-model-envelope.md; the ranges come from
+# `chemistry.ENVELOPE_*`. The band is the sourced-range one; the
+# pending measurements are the two titrations.
 MODEL_NOTES = (
     "Notes: the acid dose is checked against PHREEQC for a target pH of "
     f"{chemistry.ENVELOPE_PH_MIN:g}-{chemistry.ENVELOPE_PH_MAX:g} at "
@@ -67,8 +68,8 @@ MODEL_NOTES = (
     "pH is a target input: the dose is the acid that reaches it, and the "
     "staged pH values come from the central model's own buffer curve. A "
     "negative proton balance requires base and is flagged. The acid band reruns the balance at each end of every "
-    "sourced range (issue #198). The check against PHREEQC is model against "
-    "model; measured titrations are pending (#149, #151). Full statement: "
+    "sourced range. The check against PHREEQC is model against "
+    "model; measured titrations are pending. Full statement: "
     "docs/ph-model-envelope.md."
 )
 
@@ -120,7 +121,7 @@ register_columns(PANEL, [
     ColumnSpec(key="basis", title="Basis", kind="text", tone="plain",
                get=lambda r: r.basis,
                tooltip=lambda r: ("constant: a Python-only physical/unit "
-                                  "constant, never on the sheet\n"
+                                  "constant\n"
                                   "computed: a formula output, never a "
                                   "stored input\n"
                                   "defaults: a literal defaults.json "
@@ -146,7 +147,7 @@ def _batch_condition_rows(session: Session) -> list:
         _row("Final volume", _num(settings.final_litres, 5), unit="L",
              basis="computed",
              detail="total_gallons x GALLONS_TO_LITRES -- includes "
-                    "supplementary water (AN86)"),
+                    "supplementary water"),
         _row("Temperature", "25", unit="°C", basis="constant",
              tone="benchmark",
              detail="the Davies activity model is fixed at 25°C; "
@@ -193,7 +194,7 @@ def _meq_range(low: float, high: float) -> str:
 
 
 def _band_rows(session: Session) -> list:
-    """Issue #198: acid demand and dose bands from the proton-source reruns."""
+    """Acid demand and dose bands from the proton-source reruns."""
     result = session.snapshot.result
     band = result.demand_band
     if not band:
@@ -272,7 +273,7 @@ def _source_band_rows(session: Session) -> list:
 
 def _stage_rows(session: Session) -> list:
     """Staged acid additions with the central buffer curve's predicted pH
-    at three CO2-exchange states (#203)."""
+    at three CO2-exchange states."""
     rows = []
     for stage in session.snapshot.result.acid_dose_stages:
         add = ", ".join(f"{name} {value:.4g}"
@@ -308,8 +309,9 @@ def _activity_model_rows(session: Session) -> list:
              tone="benchmark"),
         _row("Ionic strength (I)", _num(result.ionic_strength), unit="mol/L",
              basis="computed",
-             detail="analytical estimate with blend and acid ions "
-                    "(#204), not the coupled final state -- issue #78"),
+             # The acid ions' two passes; the coupled state.
+             detail="analytical estimate with blend and acid ions, "
+                    "not the coupled final state"),
         _row("Activity coefficient (γ)", _num(result.gamma),
              basis="computed"),
         _row("Nominal I ceiling", _num(chemistry.ACTIVITY_MODEL_MAX_IONIC_STRENGTH),
@@ -323,8 +325,9 @@ def _bicarbonate_rows(session: Session) -> list:
     parameters = session.snapshot.parameters
     rows = [
         _row("HCO3 pKa", _num(HCO3_PKA, 3), basis="constant", tone="benchmark",
-             detail="25°C thermodynamic pKa (ex-CA3); deliberately not "
-                    "a defaults.json-editable parameter -- issue #112"),
+             # A physical constant, not a parameter.
+             detail="25°C thermodynamic pKa; deliberately not "
+                    "a defaults.json-editable parameter"),
         _row("Legacy HCO3 dose reference fraction",
              _num(parameters.get(HCO3_CAPACITY)),
              basis=session.origin_of(HCO3_CAPACITY),
@@ -362,9 +365,10 @@ def _bicarbonate_rows(session: Session) -> list:
     for name, note in (
             (ACID_INCLUDE_SUPPLEMENTARY_WATER,
              "gates supplementary water into the acid-side proton balance"),
+            # The buffer side's own switch.
             (BUFFER_INCLUDE_SUPPLEMENTARY_WATER,
              "gates supplementary water into the HCO3 band/toxicity side "
-             "-- independent of the switch above (issue #108)")):
+             "-- independent of the switch above")):
         rows.append(_row(name, _bool(parameters.get(name)),
                          basis=session.origin_of(name), detail=note))
     return rows
@@ -482,17 +486,17 @@ def _acid_stock_rows(session: Session) -> list:
         strong = (product.chemistry.get("acid_speciation") or {}).get(
             "strong_protons")
         assay = product.acid_stock["assay"]["fraction"]
-        # Issue #164: an acid_stock's own density is normally a cited lab
+        # An acid_stock's own density is normally a cited lab
         # figure (HCl/H2SO4/H3PO4's `preparation.provenance` each link a
         # source) -- `preparation.sourced: false` is the explicit,
-        # structural opt-out flagging one that isn't, mirroring issue
-        # #153's "estimated, flagged as such in the GUI" convention for the
+        # structural opt-out flagging one that isn't, mirroring the
+        # "estimated, flagged as such in the GUI" convention for the
         # unrelated top-level Product.density_g_ml rather than silently
         # reading the same as a real citation.
         sourced = product.acid_stock["preparation"].get("sourced", True)
         density_note = ("" if sourced else
                         f", density {product.acid_stock['density']['g_ml']:g} "
-                        "g/mL is an ESTIMATE, not sourced (issue #164)")
+                        "g/mL is an ESTIMATE, not sourced")
         rows.append(_row(
             product.name, _num(stock.molarity, 4), unit="M",
             basis="data file",
@@ -552,25 +556,26 @@ _SECTIONS = [
 ]
 
 
-# Issue #202: what each band section means, shown on hover.
+# What each band section means, shown on hover. The dose is
+# raw, and amber rows are the judgment calls.
 _SECTION_TIPS = {
     "acid_band": (
         "The acid demand and dose as a range. Worst case moves every "
         "proton-source dimension to its adverse end at once; RSS combines "
         "the dimensions as independent (root-sum-square), so it is the "
         "narrower, more likely band. Raw doses, before the dispensing "
-        "minimum (#198)."),
+        "minimum."),
     "proton_sources": (
         "One row per uncertainty that reaches this block: a product's "
         "content (and bound protons where paired), a source water's "
         "analysis, CO2-exchange progress or an acid's strength. Each shows "
         "the change in proton balance when that dimension alone moves to "
         "its low / high end (a rerun of the whole block, never a scaling). "
-        "Amber rows are judgments, not measurements (#198, #149, #201)."),
+        "Amber rows are judgments, not measurements."),
     "acid_stages": (
         "Start at the worst-case-low dose, then the central dose, then "
         "step to the RSS-high dose in increments that each move the "
-        "predicted pH by less than one strip bin (#198)."),
+        "predicted pH by less than one strip bin."),
 }
 
 

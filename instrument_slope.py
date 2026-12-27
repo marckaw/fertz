@@ -1,4 +1,4 @@
-"""Bounded, serial LIVE GUI evidence for #105/#103; no policy changes.
+"""Bounded, serial LIVE GUI evidence; no policy changes.
 
 python3 instrument_slope.py --out /tmp/slope-baseline
 Requires the real desktop display (refuses offscreen/minimal). Uses a

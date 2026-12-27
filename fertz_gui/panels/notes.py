@@ -1,5 +1,5 @@
 """
-The Notes tab -- issue #87.
+The Notes tab.
 
 A recipe has no single file to attach a note to (it's a chain of
 override-layer names, and the override-layer JSON is parameter data that

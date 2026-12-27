@@ -10,7 +10,7 @@
     "Fe": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Cal-Mag label: \"0.1 % chelated iron\" (assumed EDTA; issue #134 Findings)."
+      "source": "Cal-Mag label: \"0.1 % chelated iron\" (assumed EDTA)."
     }
   },
   "chemistry": {

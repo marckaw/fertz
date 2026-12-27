@@ -54,7 +54,7 @@ def format_parameter_value(value: Any) -> str:
 @dataclass
 class SectionRow:
     """
-    A group heading. The TEST sheet separates ingredient bands with blank
+    A group heading. The original separates ingredient bands with blank
     rows (Buffers, Silicon, Micronutrients, ...); reproducing that as a row
     in the flat model -- rather than as a tree -- lets one SpecTableModel
     serve every panel with no special-casing.
@@ -66,7 +66,7 @@ class SectionRow:
     values, while the heading at the left still names the water section."""
     is_section: bool = True
     tooltip: str = ""
-    """Optional explanation shown when hovering the heading (issue #202)."""
+    """Optional explanation shown when hovering the heading."""
 
 
 @dataclass
@@ -124,7 +124,7 @@ class ProductRow(_Row):
     @property
     def purity(self) -> float | None:
         """Water rows carry the literal string "Total" here rather than a
-        number -- the sheet uses that cell as a label, not an assay fraction.
+        number -- the original uses that cell as a label, not an assay fraction.
         None renders as a blank cell rather than a misleading 0.000."""
         value = self.product.purity
         return float(value) if isinstance(value, (int, float)) else None
@@ -132,8 +132,8 @@ class ProductRow(_Row):
     @property
     def density(self) -> float | None:
         """None for any liquid without a sourced density (or any non-liquid)
-        -- renders as a blank cell rather than a misleading 0.000. Issue
-        #153."""
+        -- renders as a blank cell rather than a misleading 0.000.
+        """
         value = self.product.density_g_ml
         return float(value) if isinstance(value, (int, float)) else None
 
@@ -145,9 +145,9 @@ class ProductRow(_Row):
 
     @property
     def proportion(self) -> float:
-        """The post-normalization share (column AD). For buffers, acids and
+        """The post-normalization share. For buffers, acids and
         base water this is the group-normalized value, not the raw weight
-        the user typed -- raw arrives with Result.raw_proportions in M6."""
+        the user typed -- raw arrives with Result.raw_proportions."""
         return self.snapshot.result.proportions.get(self.product.name, 0.0)
 
     @property
@@ -160,17 +160,17 @@ class ProductRow(_Row):
 
     @property
     def static(self) -> bool:
-        """The resolved Static_* toggle for this recipe (issue #48) -- not
+        """The resolved Static_* toggle for this recipe -- not
         Product.static, which is a frozen extraction-time snapshot from
-        whichever recipe happened to be live on TEST when spec.json was
+        whichever recipe happened to be live in the original when spec.json was
         last built. Mirrors enabled's own resolved-vs-frozen distinction."""
         return self.formulation.is_static(self.product, self.parameters)
 
     @property
     def minimized(self) -> bool:
-        """The resolved Min_* toggle for this recipe (issue #132) -- not
+        """The resolved Min_* toggle for this recipe -- not
         Product.minimize, which is a frozen extraction-time snapshot from
-        whichever recipe happened to be live on TEST when spec.json was
+        whichever recipe happened to be live in the original when spec.json was
         last built. Mirrors static's own resolved-vs-frozen distinction."""
         return self.formulation.is_minimized(self.product, self.parameters)
 
@@ -181,7 +181,7 @@ class ProductRow(_Row):
 
     @property
     def floor(self) -> float:
-        """The dispensing minimum for this product's unit (AQ85:AQ89)."""
+        """The dispensing minimum for this product's unit."""
         return self.formulation.minimum_floor(self.product)
 
     @property
@@ -196,7 +196,7 @@ class ProductRow(_Row):
     def ppm_for_composition(self, nutrient: str, composition: dict[str, float]) -> float:
         """This product's own contribution to a nutrient, in ppm --
         reconstructed, not read. Superseded by `contribution()` below
-        wherever a real per-product breakdown is available (M6); kept as
+        wherever a real per-product breakdown is available; kept as
         that method's fallback for a Result with none (every live-solve
         tick still evaluates with breakdown=False -- see
         fertz_gui/worker.py/snapshot.py). Water rows carry their
@@ -265,7 +265,7 @@ class ProductRow(_Row):
     def contribution(self, nutrient: str) -> float:
         """This product's real per-nutrient ppm contribution (average water),
         read from Result.contributions when the current snapshot has one
-        (M6 -- populated whenever the snapshot came from an
+        (populated whenever the snapshot came from an
         evaluate(breakdown=True) call, which is every plain evaluate; see
         Snapshot.evaluate's docstring). Falls back to ppm()'s reconstruction
         -- documented residuals and all -- for a Result with none, which
@@ -295,7 +295,7 @@ def has_composition_range(product: Product) -> bool:
 
     Empty endpoint maps intentionally do not expand a row: the calculation
     still falls back to nominal, but there is no measured endpoint to show.
-    A Zn / Mo impurity figure (#216) widens the high end, so its product
+    A Zn / Mo impurity figure widens the high end, so its product
     discloses a High row too: without it the Contributions tab's high
     endpoint would not sum to the Nutrients table's.
     """
@@ -304,15 +304,15 @@ def has_composition_range(product: Product) -> bool:
 
 
 def _is_furniture(product) -> bool:
-    """A sheet row that's presentation-only -- a label/heading like "Water
-    weight sum" (TEST row 54, the water block's own heading), not a real
+    """A row that's presentation-only -- a label/heading like "Water
+    weight sum" (the water block's own heading), not a real
     dispensable ingredient. Keyed off the structural tell (no P_*/On_*
     parameter pair at all -- confirmed unique to this one row today by
     loading the real formulation) rather than its display name, so a
     rename or a future similar row doesn't silently slip through. The
-    sheet reads it as part of the furniture; so do we.
+    original reads it as part of the furniture; so do we.
 
-    `kind == "buffer_total"` (issue #140) is the other case: the searched
+    `kind == "buffer_total"` is the other case: the searched
     P_Buffer_Total pseudo-product genuinely does carry a P_*/On_* pair (it
     needs both to ride free_products()'s existing filter), so the check
     above alone wouldn't catch it -- checked here too rather than teaching
@@ -350,7 +350,7 @@ class CompositionRangeRow(_Row):
             value = (endpoint or {}).get("K")
             return None if value is None else value / K2O_TO_K
         if self.endpoint == "high" and nutrient in self.product.impurity_band_high:
-            # #216: the unlabelled Zn / Mo impurity figure, as dosed. The
+            # The unlabelled Zn / Mo impurity figure, as dosed. The
             # dosed-product fold divides it by purity; the acid fold uses
             # stock mass and does not, so an acid shows the bare figure.
             product = self.product
@@ -407,12 +407,12 @@ class CompositionRangeRow(_Row):
             unit = "raw ppm" if self.product.is_water else "percentage"
             text = (f"{self.product.name}'s {self.endpoint} {nutrient} "
                     f"analysis, {unit}")
-        # Issue #198: where an evidence-derived range came from. Oxides
+        # Where an evidence-derived range came from. Oxides
         # share their element's ratio, so P2O5/K2O fall back to P/K.
         if (self.endpoint == "high"
                 and nutrient in self.product.impurity_band_high):
             text += ("\nIncludes the product's impurity figure "
-                     "(WSDA registrant or analog, #216)")
+                     "(WSDA registrant or analog)")  # the panel metals
         provenance = self.product.range_provenance
         source = provenance.get(nutrient) or provenance.get(
             {"P2O5": "P", "K2O": "K"}.get(nutrient, ""))
@@ -427,7 +427,7 @@ class CompositionRangeRow(_Row):
 
 @dataclass
 class NutrientRow(_Row):
-    """One column of the nutrient target block, AT75:BP103, shown as a row."""
+    """One column of the nutrient target block, shown as a row."""
 
     nutrient: str = ""
 
@@ -496,7 +496,7 @@ class NutrientRow(_Row):
     @property
     def toxic_actual(self) -> float:
         """The concentrate-basis value the toxicity cap is checked
-        against -- issue #90. Routed through Formulation._toxic_actual,
+        against. Routed through Formulation._toxic_actual,
         the exact method _nudges itself calls, so this can't disagree with
         the score (same guarantee RatioRow's docstring claims for
         _block_value)."""
@@ -510,7 +510,7 @@ class NutrientRow(_Row):
 
     @property
     def toxic_nudge(self) -> float:
-        """This nutrient's own nudge.toxic.* contribution (issue #90).
+        """This nutrient's own nudge.toxic.* contribution.
         Recomputed via errors.cap_error directly -- the same function
         _nudges calls -- rather than looked up from Result.breakdown,
         the same choice RatioRow's worst_error/ideal_error already make:
@@ -543,7 +543,7 @@ class NutrientRow(_Row):
     @property
     def band_heat(self) -> float:
         """How far outside its band this nutrient sits, 0..1, for the
-        conditional colouring the sheet puts on its `%` rows."""
+        conditional colouring the original puts on its `%` rows."""
         if self.in_band is not False:
             return 0.0
         under = (1.0 - self.percent_of_floor) if self.floor else 0.0
@@ -597,7 +597,7 @@ _TRACE_CACHE: list = [None, None]      # [snapshot, TraceReport]: one entry
 
 
 def trace_report(snapshot: Snapshot) -> impurities.TraceReport:
-    """Delivered trace metals for this snapshot (#216), cached by snapshot
+    """Delivered trace metals for this snapshot, cached by snapshot
     identity: the ten TraceRows of one refresh share one pass."""
     if _TRACE_CACHE[0] is not snapshot:
         formulation = snapshot.formulation
@@ -611,8 +611,8 @@ def trace_report(snapshot: Snapshot) -> impurities.TraceReport:
 
 @dataclass
 class TraceRow(_Row):
-    """One panel metal of the Nutrients tab's "Trace contaminants" section
-    (#216): delivered ug/L from the dosed products (Co: every source, #218),
+    """One panel metal of the Nutrients tab's "Trace contaminants" section:
+    delivered ug/L from the dosed products (Co: every source),
     against a display cap; no target or score."""
 
     metal: str = ""
@@ -661,7 +661,7 @@ class TraceRow(_Row):
 
     @property
     def amber(self) -> bool:
-        """High end at or above the amber fraction of the cap (#218)."""
+        """High end at or above the amber fraction of the cap."""
         return self.report.amber
 
     @property
@@ -751,15 +751,15 @@ class RatioRow(_Row):
         return self._bound("max")
 
     def _bound(self, key: str):
-        """Live-resolved, not the block's own cached value -- the same issue
-        #68 reasoning as `range_weight` below, extended to the bounds
+        """Live-resolved, not the block's own cached value -- the same
+        reasoning as `range_weight` below, extended to the bounds
         (HCO3's min/ideal/max are direct residual 30/60/90 ppm targets).
         Routed through the model's own
         `_block_bound` so this row stays a second *caller* of the rule rather
         than a second implementation of it -- see this class's docstring."""
         return Formulation._block_bound(self.block, key, self.parameters)
 
-    # Issue #214: this block's scoring band minimum stops scaling above N 100
+    # This block's scoring band minimum stops scaling above N 100
     # (so its ideal term does not spike), which would read 15 at N 133. Its
     # Min cell shows the live nutrient floor instead; scoring still reads
     # `minimum` (the raw bound). Keyed on the parameter name, not the label.
@@ -802,8 +802,8 @@ class RatioRow(_Row):
 
     @property
     def range_weight(self) -> float:
-        """Live-resolved, not the block's own cached value -- issue #68:
-        the cache freezes at whatever moment extract.py last ran, and goes
+        """Live-resolved, not the block's own cached value:
+        the cache freezes at whatever moment the data was last extracted, and goes
         stale the moment a later data/defaults.json/override edit changes
         the same-named weight. Matches Formulation._ratio_block_errors'
         own resolution exactly, which is what keeps this row's total
@@ -820,7 +820,7 @@ class RatioRow(_Row):
 
     @property
     def scored(self) -> bool:
-        """False for the one block (NO3:N) with no min/max in the sheet --
+        """False for the one block (NO3:N) with no min/max in the original --
         _ratio_block_errors skips it outright rather than scoring against a
         missing band, and this row does the same."""
         return (isinstance(self.minimum, (int, float))
@@ -837,11 +837,11 @@ class RatioRow(_Row):
 
     @property
     def values(self) -> dict[str, float | None]:
-        """All 9 variants, keyed by their sheet label (L:L, L:A, ..., H:H).
+        """All 9 variants, keyed by their original label (L:L, L:A, ..., H:H).
         A `kind="nutrient"` block ignores the denominator half of the
         variant (Formulation._block_value's own doing), so its 9 keys
         collapse to 3 distinct values -- an honest reflection of what the
-        sheet actually varies for a bare concentration."""
+        original actually varies for a bare concentration."""
         aggregations = self._aggregations
         return {variant["label"]: self.formulation._block_value(
             self.block, variant, aggregations)
@@ -873,7 +873,7 @@ class RatioRow(_Row):
     @property
     def worst_error(self) -> float:
         """The one variant (of nine) that actually costs score -- what
-        `_ratio_block_errors` adds for this block. The sheet never surfaced
+        `_ratio_block_errors` adds for this block. The original never surfaced
         which combination was worst; this is the reason the row exists."""
         return self._worst()[0]
 
@@ -884,7 +884,7 @@ class RatioRow(_Row):
     @property
     def worst_value(self) -> float | None:
         """The actual worst-of-nine value -- paired with worst_variant
-        (which combination) and worst_error (what it costs). issue #110."""
+        (which combination) and worst_error (what it costs)."""
         return self._worst()[2]
 
     @property
@@ -924,7 +924,7 @@ class RatioRow(_Row):
 
     @property
     def ideal_heat(self) -> float:
-        """band_heat's sibling for the Ideal err column -- issue #111.
+        """band_heat's sibling for the Ideal err column.
         Same min(error/weight, 1.0) shape, but scaled by ideal_weight
         rather than range_weight, since worst_error/ideal_error live on
         different scales (the reason this isn't just band_heat reused)."""
@@ -979,7 +979,7 @@ class ParameterRow(_Row):
 
 @dataclass
 class PHRow(_Row):
-    """One line of the pH model panel (issue #101).
+    """One line of the pH model panel.
 
     Unlike every other row type here, there is no single live object a
     getter could re-read on each repaint: a "proton balance" row's subject
@@ -1028,7 +1028,7 @@ def _breakdown_terms(breakdown) -> dict[str, float] | None:
 
 @dataclass
 class BreakdownRow(_Row):
-    """One entry of Result.breakdown (M6) -- a single scoring term, or (for
+    """One entry of Result.breakdown -- a single scoring term, or (for
     the panel's own "Totals" section) one of the four bucket totals
     themselves, shown the same way so the panel needs only one row type.
     `key` is one of Result.breakdown's own dot-separated, bucket-prefixed
@@ -1040,7 +1040,7 @@ class BreakdownRow(_Row):
     `value` is the figure stored when the row was built -- the fallback only.
     Every read goes through `live_value`, which takes the term from the
     current snapshot's own breakdown, so the numerator always comes from the
-    same result as the bucket/score totals it is divided by (issue #189)."""
+    same result as the bucket/score totals it is divided by."""
 
     key: str = ""
     value: float = 0.0

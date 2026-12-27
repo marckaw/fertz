@@ -1,6 +1,6 @@
 """
 Shared per-nutrient column plumbing for the Contributions and Ingredients
-grids (M18/task-3) -- both panels want one `ColumnSpec` per nutrient, in the
+grids -- both panels want one `ColumnSpec` per nutrient, in the
 same 22-column set, differing only in what each cell reads and how it's
 formatted/tinted. Lives at the package root rather than in either panel
 module: `contributions.py` already imports `_is_furniture`/`_section_for`
@@ -17,10 +17,10 @@ from fertz import paths, store
 from .columns import ColumnSpec
 
 # The 22-nutrient list, like ratios.py's own VARIANT_LABELS, is treated as
-# sheet-fixed rather than session-scoped: ColumnSpec registration is global
+# fixed rather than session-scoped: ColumnSpec registration is global
 # (one registry for the whole process, not per-Session), and every recipe
 # this project loads shares the one data/nutrients.json -- a new ingredient
-# (M5.3) adds a product, never a nutrient. Read once at import time rather
+# adds a product, never a nutrient. Read once at import time rather
 # than the real Formulation.nutrients so this module doesn't need a
 # Formulation just to know its own column set.
 NUTRIENTS = store.load_spec(paths.data_dir())["nutrients"]
@@ -28,8 +28,8 @@ NUTRIENTS = store.load_spec(paths.data_dir())["nutrients"]
 # Shared "ppm in solution" precision, one tier per nutrient -- used by both
 # Ingredients' water-composition column (a source's raw analysis) and
 # Contributions' per-nutrient column (a product's dosed contribution to the
-# final mix). The two used to diverge (issue #91's close, 2026-09-13,
-# accepted it as a deliberate non-unification; reversed here at the user's
+# final mix). The two used to diverge (accepted on 2026-09-13 as a
+# deliberate non-unification; reversed here at the user's
 # request, 2026-09-14): unified so a given nutrient reads the same decimal
 # count as raw ppm everywhere it's shown as raw ppm. Not used by
 # nutrient_fmt() (panels/nutrients.py), which stays a separate,

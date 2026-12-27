@@ -1,4 +1,4 @@
-"""Concentrate factor and dilution top-up (issue #226). Display only: nothing
+"""Concentrate factor and dilution top-up. Display only: nothing
 here is scored, and nothing reads it inside `evaluate_batch` or a solver loop.
 
 A concentrate at factor k is the recipe's products at k times their dose in
@@ -21,12 +21,12 @@ strength as it stands:
   unlabelled call, waters and products summed. The replay drops that call and
   adds one call per source, computed from the breakdown evaluation's
   contributions, so the products' share scales and the waters' stays.
-* The acids' ions are production's pass-1 ions (the #204 two passes). A state
-  gets its own: pass 1 sizes each acid on the state with the acid ions at
-  factor 0, then pass 2 scales the recorded acid-ion calls by that dose over
-  production's pass-1 dose.
+* The acids' ions are production's pass-1 ions (production sizes the acids in
+  two passes). A state gets its own: pass 1 sizes each acid on the state
+  with the acid ions at factor 0, then pass 2 scales the recorded acid-ion calls
+  by that dose over production's pass-1 dose.
 
-Doses here are raw (before any dispensing minimum), as the #198 band.
+Doses here are raw (before any dispensing minimum), as in the pH band.
 """
 from __future__ import annotations
 
@@ -43,7 +43,8 @@ from .proton_band import STAGE_PH_STATES, BandInputs
 SCHEMA = 1
 DEFAULT_FACTORS = (1, 2, 3)
 # Built-in fallback for a data tree without concentrate.json (an install
-# seeded before #226; the seed never overwrites an existing file).
+# seeded before that file was added; the seed never overwrites an
+# existing file).
 DEFAULT_TARGETS = {
     "100": [{"label": "100", "strength": 1.0},
             {"label": "33", "strength": 1.0 / 3.0}],
@@ -200,7 +201,7 @@ def _raw_doses(replay: Replay, block: PHBlock) -> dict[str, float]:
 
 def pass1_doses(replay: Replay, x: float) -> dict[str, float]:
     """Raw dose (mL) of each acid sized on the state at strength `x` with no
-    acid ions in it (#204 pass 1)."""
+    acid ions in it."""
     return _raw_doses(replay, strength_block(replay, x, {}))
 
 

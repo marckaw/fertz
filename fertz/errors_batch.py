@@ -7,7 +7,7 @@ zero actual against a nonzero floor and trace-floor substitution for an
 explicit zero ceiling. Missing ceilings are None (or NaN in numeric arrays).
 It takes and returns numpy arrays (one entry per individual in a population)
 instead of scalars. See errors.py for the
-derivation of each shape and the sheet-cell citations; this module exists
+derivation of each shape; this module exists
 purely to make that math correct under array broadcasting, which the scalar
 control flow does not survive unchanged:
 
@@ -177,7 +177,7 @@ def normalized_cap_error(actual, floor, ceiling, weight, trace_floor=NOMINAL_FLO
     synthetic/degenerate combination degrades here to the same BIG soft
     barrier rather than crashing or leaking inf/nan.
 
-    `baseline_floor` (issue #219) is None or an array (NaN or <= 0 means no
+    `baseline_floor` is None or an array (NaN or <= 0 means no
     baseline); the rule is errors.normalized_cap_error's over-ceiling branch.
     """
     actual = np.asarray(actual, dtype=float)

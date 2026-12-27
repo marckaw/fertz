@@ -9,7 +9,7 @@ to replay in each direction; they hold no edit logic of their own.
 spec fields -- purity, push, bounce, minimize, composition, ...) are what
 callers (a cell's delegate commit, a panel's right-click menu, the
 ingredient editor dialog) actually call; this module is not imported
-directly outside `session.py`. `ApplyResultCommand` (M7.2) is pushed
+directly outside `session.py`. `ApplyResultCommand` is pushed
 straight by `Session.apply_result_as_edits`, not via a `push_*` wrapper --
 see that method's docstring for why it swaps the whole edits dict in one
 command rather than looping the others.
@@ -136,7 +136,7 @@ class ClearProductFieldEditCommand(QUndoCommand):
 
 class ApplyResultCommand(QUndoCommand):
     """Reconcile a Console-triggered solve's winning vector into
-    session.edits in one step (M7.2) -- redo/undo swap the *whole* edits
+    session.edits in one step -- redo/undo swap the *whole* edits
     dict rather than looping EditParameterCommand per changed product, so a
     run touching dozens of free products costs one
     Session._rebuild_with_edits() in each direction instead of one per

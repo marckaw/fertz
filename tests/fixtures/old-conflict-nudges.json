@@ -1,5 +1,5 @@
 {
- "about": "Issue #182 item 8: nudges and nudge.conflict.* terms before the conflict term was removed from the score (parent commit 85fc25c), fixed vector = initial_vector(), pins restore the pre-#182 targets. new nudges + old_conflict_sum must equal old_nudges. frozen_layers: the -SOLVED layers these vectors were recorded against, as of fertz d794409; the test loads the cases with them, so a re-solve of a saved recipe cannot move the vectors. frozen_products: product records (data/products/<file>) these vectors were recorded against, as of fertz 700e45b (before the #220 RO H2O (Inferred) recalibration); the test writes them into its copy of data. #220 step 4 (2026-11-23) re-solved every recipe and changed bands in defaults.json, SUCCZ and HYDRO, so frozen_layers also holds the other four -SOLVED layers and SUCCZ/HYDRO, and frozen_data holds data/defaults.json, all as of fertz 68d6032 (before #220 step 4a).",
+ "about": "Nudges and nudge.conflict.* terms recorded before the conflict term was removed from the score, fixed vector = initial_vector(), pins restore the targets of that time. new nudges + old_conflict_sum must equal old_nudges. frozen_layers: the -SOLVED layers these vectors were recorded against; the test loads the cases with them, so a re-solve of a saved recipe cannot move the vectors. frozen_products: product records (data/products/<file>) these vectors were recorded against (before the RO H2O (Inferred) recalibration); the test writes them into its copy of data. A later re-solve of every recipe changed bands in defaults.json, SUCCZ and HYDRO, so frozen_layers also holds the other four -SOLVED layers and SUCCZ/HYDRO, and frozen_data holds data/defaults.json, all as they were before that change.",
  "cases": [
   {
    "label": "SUCCZ-60",
@@ -1316,36 +1316,28 @@
     "value": 5.8
    },
    "Cu_Toxic": {
-    "value": 0.25,
-    "note": "HortScience 58(4):459 (Cu-EDTA, deep-flow culture): toxicity above 0.25 ppm (lettuce) and 0.5 ppm (tomato); 0.25 is the low end of that hydro range. Substrate recipes keep Cu_Toxic 1 (issue #182, T45)."
+    "value": 0.25
    },
    "EC_W": {
-    "value": 50,
-    "note": "EC guard only: base EC_Max 2.5 mS/cm, no EC_Min. Weight 50 so EC outranks N_Abs in hydro (the user, T45; issue #182)."
+    "value": 50
    },
    "CO2_Exchange_Fraction": {
-    "value": 1.0,
-    "note": "Aerated kit at full air exchange (a pumped reservoir runs near open-air equilibrium). Set with #149's sealed-vs-open titration (issue #182, T45)."
+    "value": 1.0
    },
    "NH4_Urea_Ideal_Ratio_Min": {
-    "value": 0,
-    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0 (no reliable microbial conversion in a reservoir). Same values as SUCCZ. The user, T45 (issue #182)."
+    "value": 0
    },
    "NH4_Urea_Ideal_Ratio_Max": {
-    "value": 0.1,
-    "note": "N form: ammonium plus urea ideally 0-10 % of N, max 15 %, urea about 0. Same values as SUCCZ. The user, T45 (issue #182)."
+    "value": 0.1
    },
    "NH4_Urea_Ratio_Max": {
-    "value": 0.15,
-    "note": "N form: ammonium plus urea max 15 % of N. Same value as SUCCZ. The user, T45 (issue #182)."
+    "value": 0.15
    },
    "Urea_Ratio_Max": {
-    "value": 0,
-    "note": "Urea about 0 in a recirculating reservoir. The user, T45 (issue #182)."
+    "value": 0
    },
    "Reservoir_Report": {
-    "value": 1,
-    "note": "1 shows the reservoir dump point and top-off rule (Ratios tab, mixing sheet; issue #182)."
+    "value": 1
    }
   }
  },
@@ -1533,8 +1525,7 @@
     "value": 0
    },
    "BCa_Ideal_Ratio": {
-    "value": 0.0015,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+    "value": 0.0015
    },
    "BCa_Ideal_Ratio_Min": {
     "expression": {
@@ -1547,26 +1538,22 @@
        ]
       }
      ]
-    },
-    "note": "Derived: always equal to BCa_Ideal_Ratio (feeds B_Min and the borax dose ruler)."
+    }
    },
    "BCa_Ideal_Ratio_W": {
     "value": 0.01
    },
    "BCa_Ratio_Max": {
-    "value": 0.0062,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+    "value": 0.0062
    },
    "BCa_Ratio_Min": {
-    "value": 0.00067,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Ca 0.00067-0.0062, median 0.0015 (min-max, ideal = median)"
+    "value": 0.00067
    },
    "BCa_Ratio_W": {
     "value": 1
    },
    "BMn_Ratio_Min": {
-    "value": 0.2,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Mn 0.197-1.18; informational (BMn_Ratio_W 0), the band min still feeds B_Min"
+    "value": 0.2
    },
    "BMn_Ratio_W": {
     "value": 0
@@ -1615,12 +1602,10 @@
     "value": 0.0
    },
    "B_Mn_Ratio_Max": {
-    "value": 1.2,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: B:Mn 0.197-1.18; informational (BMn_Ratio_W 0), the band min still feeds B_Min"
+    "value": 1.2
    },
    "B_Toxic": {
-    "value": 1,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 1
    },
    "B_Toxic_W": {
     "value": 10
@@ -1794,11 +1779,9 @@
     "value": 0.9
    },
    "CO2_Exchange_Fraction_High": {
-    "note": "Upper end of the CO2-exchange-progress band in the #198 pH/acid band (reporting only; the solver and production dose use CO2_Exchange_Fraction). 1.0 is open-air equilibrium, the physical limit. Judgment, not measured: #149's sealed-vs-open titration sets it.",
     "value": 1.0
    },
    "CO2_Exchange_Fraction_Low": {
-    "note": "Lower end of the CO2-exchange-progress band in the #198 pH/acid band (reporting only). Judgment, not measured: 0.8 mirrors the 0.1 headroom above the 0.9 setting; #149's sealed-vs-open titration sets it. SUCCZ-60 spans 1.157 mL at 0 % to 1.907 mL at 100 % (#149).",
     "value": 0.8
    },
    "CaMg_Ideal_Ratio": {
@@ -1816,37 +1799,31 @@
        ]
       }
      ]
-    },
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the Ca:N and Mg:N ideals (4.667), not chosen"
+    }
    },
    "CaMg_Ideal_Ratio_W": {
     "value": 0.01
    },
    "CaMg_Ratio_Max": {
-    "value": 7,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): only one Begonia peat feed (8.79) above 6.6"
+    "value": 7
    },
    "CaMg_Ratio_Min": {
-    "value": 2,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): above the 1.65 harm point (Key 1962)"
+    "value": 2
    },
    "CaMg_Ratio_W": {
     "value": 0.5
    },
    "CaN_Ideal_Ratio": {
-    "value": 0.7,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): median 0.74"
+    "value": 0.7
    },
    "CaN_Ideal_Ratio_W": {
     "value": 0.01
    },
    "CaN_Ratio_Max": {
-    "value": 1.1,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.53-1.07"
+    "value": 1.1
    },
    "CaN_Ratio_Min": {
-    "value": 0.5,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.53-1.07"
+    "value": 0.5
    },
    "CaN_Ratio_W": {
     "value": 1
@@ -1881,8 +1858,7 @@
     }
    },
    "Ca_Toxic": {
-    "value": 400,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 400
    },
    "Ca_Toxic_W": {
     "value": 10
@@ -1907,8 +1883,7 @@
     }
    },
    "Cl_Toxic": {
-    "value": 142,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 142
    },
    "Cl_Toxic_W": {
     "value": 0
@@ -1917,19 +1892,16 @@
     "value": 2
    },
    "CuMn_Ideal_Ratio": {
-    "value": 0.12,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+    "value": 0.12
    },
    "CuMn_Ideal_Ratio_W": {
     "value": 0.01
    },
    "CuMn_Ratio_Max": {
-    "value": 0.18,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+    "value": 0.18
    },
    "CuMn_Ratio_Min": {
-    "value": 0.087,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Cu:Mn 0.087-0.182, median 0.116 (min-max, ideal = median)"
+    "value": 0.087
    },
    "CuMn_Ratio_W": {
     "value": 1
@@ -1974,8 +1946,7 @@
        ]
       }
      ]
-    },
-    "note": "Lowest Cu each ratio band allows at the derived Mn/Fe/Zn floors. Zn term was Zn_Min x ZnCu_Ratio_Min before #179 (dimensionally wrong)."
+    }
    },
    "Cu_Min_W": {
     "weight_rule": {
@@ -1988,8 +1959,7 @@
     }
    },
    "Cu_Toxic": {
-    "value": 1,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 1
    },
    "Cu_Toxic_W": {
     "value": 10
@@ -2008,7 +1978,6 @@
      0,
      5
     ],
-    "note": "Predicted-EC ceiling, mS/cm at 77 F (#169), checked against the high-water mix; null = no ceiling. A guard against strength or data mistakes, not an optimum: the highest feed EC the Dutch v5 guide (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/) gives for foliage plants in organic material is 2.5 (p. 93; water-culture lettuce 2.2, p. 67; herbs 2.4, p. 65). Bounds 0-5; EC_Min must stay below it.",
     "value": 2.5
    },
    "EC_Min": {
@@ -2016,11 +1985,9 @@
      0,
      5
     ],
-    "note": "Predicted-EC floor, mS/cm at 77 F (#169), checked against the low-water mix; null = off. No base floor: the sources give point targets 1.4-2x above the saved recipes, so a floor would rescale them against their N_Abs design. Bounds 0-5; must stay below EC_Max when both are set.",
     "value": null
    },
    "EC_W": {
-    "note": "Weight of the predicted-EC band term (#169), equal to N_Abs_W. HYDRO raises it to 50 when T45 (#182) gives it a sourced band. Bounds 0-100.",
     "value": 5
    },
    "EDTA_Chelated_Target": {
@@ -2028,41 +1995,34 @@
      0.5,
      0.99
     ],
-    "note": "Display only (#134): the share of Fe bound to EDTA that sets the Fe-EDTA pH limit on the Ratios tab. Not scored. Bounds 0.50-0.99.",
     "value": 0.9
    },
    "FeCu_Ideal_Ratio": {
-    "value": 28,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+    "value": 28
    },
    "FeCu_Ideal_Ratio_W": {
     "value": 0.01
    },
    "FeCu_Ratio_Max": {
-    "value": 44,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+    "value": 44
    },
    "FeCu_Ratio_Min": {
-    "value": 13,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Cu 13.2-43.9, median 28 (min-max, ideal = median)"
+    "value": 13
    },
    "FeCu_Ratio_W": {
     "value": 1
    },
    "FeMn_Ideal_Ratio": {
-    "value": 3.0,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+    "value": 3.0
    },
    "FeMn_Ideal_Ratio_W": {
     "value": 0.1
    },
    "FeMn_Ratio_Max": {
-    "value": 7.3,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+    "value": 7.3
    },
    "FeMn_Ratio_Min": {
-    "value": 1.5,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Mn 1.52-7.26, median 3.05 (min-max, ideal = median)"
+    "value": 1.5
    },
    "FeMn_Ratio_W": {
     "value": 1
@@ -2071,19 +2031,16 @@
     "value": 1
    },
    "FeZn_Ideal_Ratio": {
-    "value": 4.3,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+    "value": 4.3
    },
    "FeZn_Ideal_Ratio_W": {
     "value": 0.01
    },
    "FeZn_Ratio_Max": {
-    "value": 14,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+    "value": 14
    },
    "FeZn_Ratio_Min": {
-    "value": 2.6,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Fe:Zn 2.56-14.2, median 4.27 (min-max, ideal = median)"
+    "value": 2.6
    },
    "FeZn_Ratio_W": {
     "value": 1
@@ -2092,8 +2049,7 @@
     "value": 5
    },
    "Fe_Min": {
-    "value": 1,
-    "note": "Issue #179 decision 10: DEFAULT 1 (LEAFY 2, SUCCZ 1). Cascades to the derived Mn/Zn/Cu/B floors."
+    "value": 1
    },
    "Fe_Min_W": {
     "weight_rule": {
@@ -2106,8 +2062,7 @@
     }
    },
    "Fe_Toxic": {
-    "value": 5,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 5
    },
    "Fe_Toxic_W": {
     "value": 10
@@ -2137,24 +2092,19 @@
        ]
       }
      ]
-    },
-    "note": "Bicarbonate buffers' dose ruler (raw delivered ppm HCO3, no HCO3_Capacity): the larger of the substrate NH4 acidity and the tank's H+ deficit excluding buffers (HCO3_Base_Demand, model-derived). Issue #179 decision 18."
+    }
    },
    "HCO3_Ideal": {
-    "value": 37,
-    "note": "Informational only since issue #179 (ideal weight 0, no dosing role). Old residual ideal (~30 ppm CaCO3), superseding #172's 15/37/60 band."
+    "value": 37
    },
    "HCO3_Max": {
-    "value": 60,
-    "note": "Dormant residual ceiling kept by issue #179 decision 17 (scored with HCO3_W); only an unacidified hard-water recipe could reach it."
+    "value": 60
    },
    "HCO3_Min": {
-    "value": 0,
-    "note": "Issue #179 decision 2: no post-acid residual floor; an open held tank cannot keep one (0.44 ppm at pH 6, full air equilibrium)."
+    "value": 0
    },
    "HCO3_Min_W": {
-    "value": 0,
-    "note": "Issue #179 decision 17: off. With HCO3_Min 0 its rule (0.01 once raw low HCO3 > HCO3_Max) took normalized_cap_error's zero-floor branch and penalised any residual HCO3 (+0.75 in SUCCZ-60-ACID)."
+    "value": 0
    },
    "HCO3_NH4_Acidity": {
     "expression": {
@@ -2187,20 +2137,16 @@
        ]
       }
      ]
-    },
-    "note": "ppm HCO3 matching the H+ that nitrifying the recipe's NH4+urea N releases: N_Abs x the ideal-share midpoint x 2 H+/N x 61.02/14.007 (4.3564 = half of 8.7128). Issue #179 decision 18."
+    }
    },
    "HCO3_Ratio_Ideal_W": {
-    "value": 0,
-    "note": "Issue #179 decision 17: no pull toward HCO3_Ideal."
+    "value": 0
    },
    "HCO3_Ratio_W": {
-    "value": 0,
-    "note": "Issue #179 decision 17: residual HCO3 range term off."
+    "value": 0
    },
    "HCO3_Toxic": {
-    "value": 180,
-    "note": "Moderate/severe bicarbonate-severity boundary per irrigation-water guidance; check stays disabled (HCO3_Toxic_W=0). Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 180
    },
    "HCO3_Toxic_W": {
     "value": 0
@@ -2209,19 +2155,16 @@
     "value": 0.1
    },
    "K2O_N_Ideal_Ratio": {
-    "value": 1.2,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): foliage tissue median / Conover / MSU RO"
+    "value": 1.2
    },
    "K2O_N_Ideal_Ratio_W": {
     "value": 0.01
    },
    "K2O_N_Ratio_Max": {
-    "value": 2.2,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete solutions 0.63-2.24"
+    "value": 2.2
    },
    "K2O_N_Ratio_Min": {
-    "value": 0.6,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete solutions 0.63-2.24"
+    "value": 0.6
    },
    "K2O_N_Ratio_W": {
     "value": 5
@@ -2236,12 +2179,10 @@
     "value": 0.01
    },
    "KMg_Ratio_Max": {
-    "value": 10,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): tomato yield optimum, ~30% below the 13.7 harm point"
+    "value": 10
    },
    "KMg_Ratio_Min": {
-    "value": 4,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): practice edge 4.29"
+    "value": 4
    },
    "KMg_Ratio_W": {
     "value": 2
@@ -2276,16 +2217,13 @@
        ]
       }
      ]
-    },
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the K2O:N and Ca:N ideals (1.423 DEFAULT/LEAFY, 1.779 SUCCZ), not chosen"
+    }
    },
    "K_Ca_Ratio_Max": {
-    "value": 3.0,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.85-2.82; Ca deficiency only near 7.4"
+    "value": 3.0
    },
    "K_Ca_Ratio_Min": {
-    "value": 0.8,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.85-2.82; Ca deficiency only near 7.4"
+    "value": 0.8
    },
    "K_Max": {
     "value": 250
@@ -2308,8 +2246,7 @@
        ]
       }
      ]
-    },
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): computed from the K2O:N and Mg:N ideals (6.641 DEFAULT/LEAFY, 8.301 SUCCZ), not chosen"
+    }
    },
    "K_Min": {
     "expression": {
@@ -2328,8 +2265,7 @@
        ]
       }
      ]
-    },
-    "note": "Unscored (P_W/K_W 0 since the workbook import; *_Toxic is the live cap, the ratios govern P and K). Derived so a future toggle is not a trap (issue #179 decision 16)."
+    }
    },
    "K_Min_W": {
     "value": 0.0
@@ -2338,8 +2274,7 @@
     "value": 1000
    },
    "K_Toxic": {
-    "value": 500,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 500
    },
    "K_Toxic_W": {
     "value": 10
@@ -2366,19 +2301,16 @@
     "value": 2
    },
    "MgN_Ideal_Ratio": {
-    "value": 0.15,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): median 0.14"
+    "value": 0.15
    },
    "MgN_Ideal_Ratio_W": {
     "value": 0.01
    },
    "MgN_Ratio_Max": {
-    "value": 0.3,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.10-0.29"
+    "value": 0.3
    },
    "MgN_Ratio_Min": {
-    "value": 0.1,
-    "note": "Issue #181 (docs/reports/ca-mg-k-n-ratio-research.md): complete 0.10-0.29"
+    "value": 0.1
    },
    "MgN_Ratio_W": {
     "value": 2
@@ -2413,8 +2345,7 @@
     }
    },
    "Mg_Toxic": {
-    "value": 100,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 100
    },
    "Mg_Toxic_W": {
     "value": 10
@@ -2621,8 +2552,7 @@
     }
    },
    "Mn_Toxic": {
-    "value": 5,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 5
    },
    "Mn_Toxic_W": {
     "value": 10
@@ -2647,8 +2577,7 @@
     }
    },
    "Mo_Toxic": {
-    "value": 0.5,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 0.5
    },
    "Mo_Toxic_W": {
     "value": 10
@@ -2663,19 +2592,16 @@
     "value": 0.0
    },
    "NH4_Urea_Ideal_Ratio_Max": {
-    "value": 0.15,
-    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+    "value": 0.15
    },
    "NH4_Urea_Ideal_Ratio_Min": {
-    "value": 0.05,
-    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+    "value": 0.05
    },
    "NH4_Urea_Ideal_Ratio_W": {
     "value": 0.1
    },
    "NH4_Urea_Ratio_Max": {
-    "value": 0.25,
-    "note": "Issue #179 decision 5: substrate pH drift on near-zero-alkalinity RO water (Fisher & Argo), not root growth."
+    "value": 0.25
    },
    "NH4_Urea_Ratio_Min": {
     "value": 0
@@ -2690,23 +2616,19 @@
     "value": 0.0
    },
    "NPK_Ratio_N": {
-    "value": 3,
-    "note": "Display only: N value of the Ratios-tab N-P-K summary (#86). Not scored. Must be > 0."
+    "value": 3
    },
    "NS_Ideal_Ratio": {
-    "value": 5,
-    "note": "Issue #179 decision 6."
+    "value": 5
    },
    "NS_Ideal_Ratio_W": {
     "value": 0.01
    },
    "NS_Ratio_Max": {
-    "value": 8,
-    "note": "Issue #179 decision 6: derived S_Min = 12.5 ppm at 100 N."
+    "value": 8
    },
    "NS_Ratio_Min": {
-    "value": 3,
-    "note": "Issue #179 decision 6."
+    "value": 3
    },
    "NS_Ratio_W": {
     "value": 1
@@ -2730,23 +2652,19 @@
     "value": 3
    },
    "N_P2O5_Ratio_Max": {
-    "value": 5,
-    "note": "Issue #179 decision 11: P need is roughly absolute, 5-15 ppm for constant feed (Henry 2017; Fisher & Shreckhise 2019); UF foliage 3:1:2. Band inert while N_P2O5_Ratio_Range_W is 0; the point target (N_P2O5_Ideal_Ratio) stays the active term."
+    "value": 5
    },
    "N_P2O5_Ratio_Min": {
-    "value": 2,
-    "note": "Issue #179 decision 11: P need is roughly absolute, 5-15 ppm for constant feed (Henry 2017; Fisher & Shreckhise 2019); UF foliage 3:1:2. Band inert while N_P2O5_Ratio_Range_W is 0; the point target (N_P2O5_Ideal_Ratio) stays the active term."
+    "value": 2
    },
    "N_P2O5_Ratio_Range_W": {
-    "value": 0,
-    "note": "Issue #179 decision 11: no range weight chosen yet; LEAFY/SUCCZ must stay at the point target."
+    "value": 0
    },
    "N_P2O5_Ratio_W": {
     "value": 5
    },
    "N_Toxic": {
-    "value": 300,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 300
    },
    "N_Toxic_W": {
     "value": 10
@@ -2759,12 +2677,10 @@
      380.17,
      470
     ],
-    "note": "Display only (#134), g/mol: molar mass of the Na4EDTA jar. 452.23 (tetrahydrate) is SOLNZ.xlsx's assumption; the jar's real water content is unmeasured (Sitting E drying test). Anhydrous 380.17. Scales the vials' EDTA supply and every ppm Na4EDTA figure. Bounds 380.17-470.",
     "value": 452.23
    },
    "Na_Max": {
-    "value": 69,
-    "note": "Root-zone limit: de Kreij et al. 2003, PPO-Glas Brochure 191, Anthurium Na < 3 mmol/L x 22.99 = 69 ppm (docs/sources/ppo-brochure-191-nutrient-solutions-water-quality-soilless.pdf). The old 50 was an irrigation-water limit (Arkansas FSA6061). Feed ceiling = Drain x 69 = 13.8 ppm at Drain 0.2 (issue #182, T45)."
+    "value": 69
    },
    "Na_Min": {
     "value": 1
@@ -2780,8 +2696,7 @@
     }
    },
    "Na_Toxic": {
-    "value": 92,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 92
    },
    "Na_Toxic_W": {
     "value": 0
@@ -3083,8 +2998,7 @@
        ]
       }
      ]
-    },
-    "note": "Unscored (P_W/K_W 0 since the workbook import; *_Toxic is the live cap, the ratios govern P and K). Derived so a future toggle is not a trap (issue #179 decision 16)."
+    }
    },
    "P_Min_W": {
     "value": 0.0
@@ -3132,8 +3046,7 @@
     "value": 0
    },
    "P_Toxic": {
-    "value": 100,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 100
    },
    "P_Toxic_W": {
     "value": 10
@@ -3339,15 +3252,13 @@
     "value": 0
    },
    "Reservoir_Report": {
-    "value": 0,
-    "note": "1 shows the reservoir dump point and top-off rule (Ratios tab, mixing sheet; issue #182); set by HYDRO. A layer property, no Settings-page entry."
+    "value": 0
    },
    "Root_Zone_pH": {
     "bounds": [
      5,
      7.5
     ],
-    "note": "Display only (#134): pH the EDTA chelation block evaluates for the root zone. Placeholder until the user's pour-through reading (Sitting E). Not scored. Bounds 5.0-7.5.",
     "value": 6.5
    },
    "S_Max": {
@@ -3381,8 +3292,7 @@
     }
    },
    "S_Toxic": {
-    "value": 200,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 200
    },
    "S_Toxic_W": {
     "value": 10
@@ -3412,12 +3322,10 @@
        ]
       }
      ]
-    },
-    "note": "Si_Max - Si_Min, the width of the Si band at 100 ppm N. Helper for Si_Ideal_Band_Pos (#214)."
+    }
    },
    "Si_Ideal": {
-    "value": 17.5,
-    "note": "Issue #179 decision 4: midpoint of AgSil 16H's 15-20 ppm Si fertigation rate, at 100 ppm N."
+    "value": 17.5
    },
    "Si_Ideal_Band_Min": {
     "expression": {
@@ -3445,8 +3353,7 @@
        ]
       }
      ]
-    },
-    "note": "Si nutrient block's lower bound: Si_Min x N_Abs / N_Min up to N 100, then held at Si_Min, so the block's width stays ln(Si_Max / Si_Min) above N 100 and the ideal term does not spike as the live floor reaches Si_Max (#214). Differs from Si_Min_Norm above N 100; the Ratios panel shows Si_Min_Norm. A defaults-backed name, as the #136 contract requires; only normalizes the Si ideal term."
+    }
    },
    "Si_Ideal_Band_Pos": {
     "expression": {
@@ -3463,8 +3370,7 @@
        ]
       }
      ]
-    },
-    "note": "Si_Ideal's relative position in the band [Si_Min, Si_Max] at 100 ppm N: (Si_Ideal - Si_Min) / (Si_Max - Si_Min), 0.5 at the defaults. Helper for Si_Ideal_Hold (#214)."
+    }
    },
    "Si_Ideal_Hold": {
     "expression": {
@@ -3515,8 +3421,7 @@
        ]
       }
      ]
-    },
-    "note": "Si_Ideal x s + q x Si_Max x (1 - s), with s = N_Abs / N_Min and q = Si_Ideal_Band_Pos: the ideal at the same relative position in the live band [floor, Si_Max] as Si_Ideal holds in [Si_Min, Si_Max] (floor = Si_Min x s). Second term of Si_Ideal_Norm (#214)."
+    }
    },
    "Si_Ideal_Norm": {
     "expression": {
@@ -3551,8 +3456,7 @@
        ]
       }
      ]
-    },
-    "note": "Si nutrient block's ideal: Si_Ideal scaled with feed strength (N_Abs / N_Min) up to N 100; above that it holds Si_Ideal's relative position in the live band [Si_Min_Norm, Si_Max] (Si_Ideal_Hold) and is capped at Si_Max (#214)."
+    }
    },
    "Si_Ideal_Rise": {
     "expression": {
@@ -3576,16 +3480,13 @@
        ]
       }
      ]
-    },
-    "note": "Si_Ideal - Si_Min, how far the ideal sits above the unscaled floor. Helper for Si_Ideal_Band_Pos (#214)."
+    }
    },
    "Si_Max": {
-    "value": 20,
-    "note": "Issue #179 decision 4: clamp_scaled, defined at 100 ppm N. Drought benefit at 15 ppm in ornamentals is unproven (lowest effective dicot rate found ~21 ppm, tomato); 15-20 is AgSil 16H's fertigation rate. 20 is AgSil 16H's fertigation top and held-tank stability guidance (the user, T45; issue #182, was 25). ~1.07 ppm K per ppm Si (AgSil)."
+    "value": 20
    },
    "Si_Min": {
-    "value": 15,
-    "note": "Issue #179 decision 4: clamp_scaled, defined at 100 ppm N. Drought benefit at 15 ppm in ornamentals is unproven (lowest effective dicot rate found ~21 ppm, tomato); 15-20 is AgSil 16H's fertigation rate; <=20 is held-tank stability guidance; Si_Max 20 (25 until #182, T45) is well under the ~56 ppm silicic-acid limit. ~1.07 ppm K per ppm Si (AgSil)."
+    "value": 15
    },
    "Si_Min_W": {
     "weight_rule": {
@@ -3595,20 +3496,16 @@
      "satisfied": 0.0,
      "threshold": "Si_Min_Norm",
      "violated": 0.001
-    },
-    "note": "Economy pressure above the floor, like the other macros (0.001). Was 10, which would pin Si to its floor against the Si ideal (issue #179)."
+    }
    },
    "Si_Ratio_Ideal_W": {
-    "value": 0.01,
-    "note": "Low ideal weight like the other ideals (issue #179 decision 4)."
+    "value": 0.01
    },
    "Si_Ratio_W": {
-    "value": 0,
-    "note": "Si nutrient block: no range term (the Si band is scored as a nutrient band)."
+    "value": 0
    },
    "Si_Toxic": {
-    "value": 200,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 200
    },
    "Si_Toxic_W": {
     "value": 10
@@ -3767,12 +3664,10 @@
     "value": false
    },
    "Stock_FeNa_EDDHA": {
-    "note": "Issue #198: true when the recipe's FeNa-EDDHA is made up as a stock solution (its composition_evidence stock layer applies); false (default) when weighed as powder. Changing it re-derives the FeNa-EDDHA composition, range and effective purity.",
     "value": false
    },
    "TRACE_FLOOR": {
-    "value": 0.001,
-    "note": "Positive finite ppm surrogate for explicit zero nutrient maxima/caps and zero-floor nudges; missing maxima remain unconstrained (issue #4)."
+    "value": 0.001
    },
    "U_N_Ratio_Ideal_W": {
     "value": 0.0
@@ -3790,37 +3685,31 @@
     "value": 0.1
    },
    "ZnCu_Ideal_Ratio": {
-    "value": 6.2,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+    "value": 6.2
    },
    "ZnCu_Ideal_Ratio_W": {
     "value": 0.01
    },
    "ZnCu_Ratio_Max": {
-    "value": 9.6,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+    "value": 9.6
    },
    "ZnCu_Ratio_Min": {
-    "value": 3.1,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Cu 3.09-9.6, median 6.17 (min-max, ideal = median)"
+    "value": 3.1
    },
    "ZnCu_Ratio_W": {
     "value": 1
    },
    "ZnMn_Ideal_Ratio": {
-    "value": 0.6,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+    "value": 0.6
    },
    "ZnMn_Ideal_Ratio_W": {
     "value": 0.01
    },
    "ZnMn_Ratio_Max": {
-    "value": 1.2,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+    "value": 1.2
    },
    "ZnMn_Ratio_Min": {
-    "value": 0.48,
-    "note": "Dutch v5 complete feeds (Van der Lugt et al. 2026, Nutrient Solutions for Greenhouse Crops; docs/sources/), issue #179 decision 14: Zn:Mn 0.476-1.19, median 0.595 (min-max, ideal = median)"
+    "value": 0.48
    },
    "ZnMn_Ratio_W": {
     "value": 1
@@ -3867,8 +3756,7 @@
     }
    },
    "Zn_Toxic": {
-    "value": 5,
-    "note": "Concentrate cap: checked on the high-water concentrate before supplementary water (`_toxic_actual`), protecting the first concentrated watering."
+    "value": 5
    },
    "Zn_Toxic_W": {
     "value": 10

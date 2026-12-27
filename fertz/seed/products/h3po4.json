@@ -17,14 +17,14 @@
     "identity": "Phosphoric acid",
     "preparation": {
       "kind": "commercial",
-      "provenance": "Advanced Nutrients pH-Down: label 55 % available P2O5 (minimum; the user, 2026-12-03) = 76 % w/w H3PO4 (55 % x 2 x 97.994 / 141.944); SDS 60-90 % w/w, SG < 1.58 (#217)"
+      "provenance": "Advanced Nutrients pH-Down: label 55 % available P2O5 (minimum; the user, 2026-12-03) = 76 % w/w H3PO4 (55 % x 2 x 97.994 / 141.944); SDS 60-90 % w/w, SG < 1.58"
     },
     "sources": [
-      "docs/sources/h3po4-advanced-nutrients-ph-down-sds-2017-11-03.pdf",
-      "docs/sources/h3po4-pcs-phosphoric-acid-technical-manual.pdf"
+      "Advanced Nutrients pH-Down SDS, version 2, revised 2017-11-03",
+      "PCS (PotashCorp) Phosphoric Acid technical manual, Table 2"
     ],
     "strength_range": {
-      "basis": "The user, 2026-12-03 (#217): band 76-80 % w/w; label 55 % P2O5 is a minimum (76 %), SDS gives 60-90 % and SG < 1.58. Factor on molarity (fraction x density): (0.80 x 1.629) / (0.76 x 1.585) - 1, SG 25/15.5 C at 76.00 % and 80.00 % from PCS Phosphoric Acid manual Table 2 (ASTM E 358; h3po4-pcs-phosphoric-acid-technical-manual.pdf).",
+      "basis": "The user, 2026-12-03: band 76-80 % w/w; label 55 % P2O5 is a minimum (76 %), SDS gives 60-90 % and SG < 1.58. Factor on molarity (fraction x density): (0.80 x 1.629) / (0.76 x 1.585) - 1, SG 25/15.5 C at 76.00 % and 80.00 % from PCS Phosphoric Acid manual Table 2 (ASTM E 358).",
       "rel_high": 0.0818528972272956,
       "rel_low": 0.0
     }
@@ -142,8 +142,8 @@
         "low": 0.08941176471
       }
     },
-    "note": "Analog: min-max over the 4 WSDA 85 % Phosphoric registrants (Two Rivers, Northstar, Haifa, Ecofusion; the user, 2026-11-22; the other Phosphoric registrants are wet-process agricultural acids), scaled by 76/85 to pH-Down's label strength (metal per unit of acid unchanged; #217, the user, 2026-12-03); unsourced for pH-Down (its SDS gives no metals). '<' = reporting limit. No source reports Al.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+    "note": "Analog: min-max over the 4 WSDA 85 % Phosphoric registrants (Two Rivers, Northstar, Haifa, Ecofusion; the user, 2026-11-22; the other Phosphoric registrants are wet-process agricultural acids), scaled by 76/85 to pH-Down's label strength (metal per unit of acid unchanged; the user, 2026-12-03); unsourced for pH-Down (its SDS gives no metals). '<' = reporting limit. No source reports Al.",
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21"
   },
   "is_fe_chelate": false,
   "is_trace": true,

@@ -2,8 +2,8 @@
 The formulation model: product proportions in, a score out.
 
 This is a from-scratch Python reimplementation of the logic that used to
-live on the workbook's TEST sheet (now a frozen legacy artifact, no longer
-cross-checked against this module).
+live in the original optimizer's spreadsheet (no longer cross-checked
+against this module).
 
 PIPELINE
 
@@ -91,12 +91,12 @@ UNIT_CONSTANTS = {
 
 # Supplementary water dosed on top of the fixed base batch, rather than
 # making it up. Classification is Product.is_base_water/is_supplemental_water
-# now (data-driven fields, issue #85) -- no name-set lives here any more.
+# now (data-driven fields) -- no name-set lives here any more.
 # A water eligible for both roles (RO H2O today) expands into two Product
 # instances at Formulation build time, see _build_water_variants below.
 ACID_INCLUDE_SUPPLEMENTARY_WATER = "Acid_Include_Supplementary_Water"
 
-# Sibling to the acid switch above (issue #108), independent of it: gates
+# Sibling to the acid switch above, independent of it: gates
 # supplementary water's HCO3 out of the buffer/nutrient-band side of the
 # math instead -- the HCO3 min/ideal/max band, the toxicity cap, and what
 # the NaHCO3/KHCO3 buffer products are implicitly solved against, all of
@@ -108,7 +108,7 @@ BUFFER_INCLUDE_SUPPLEMENTARY_WATER = "Buffer_Include_Supplementary_Water"
 # Python-only operational assumption: fraction of the carbonate inventory's
 # approach from fresh-mix DIC to the finite atmospheric-CO2 endpoint.
 CO2_EXCHANGE_FRACTION = "CO2_Exchange_Fraction"
-# The #198 pH/acid band's CO2-exchange-progress range (reporting only).
+# The pH/acid band's CO2-exchange-progress range, reporting only.
 CO2_EXCHANGE_FRACTION_LOW = "CO2_Exchange_Fraction_Low"
 CO2_EXCHANGE_FRACTION_HIGH = "CO2_Exchange_Fraction_High"
 
@@ -134,8 +134,8 @@ FE_CHELATE_MAX_PROPORTION = 10.0
 # HCO3-'s own acid/base chemistry, used for the base water's proton demand
 # and for the post-acid toxicity check below.  HCO3_PKA is the one shared
 # 25 C thermodynamic/infinite-dilution constant (6.35); its product records
-# all reference that same source (no longer tracked in data/scalars.json --
-# issue #112: a physical chemistry constant, not a recipe-tunable input, so
+# all reference that same source (no longer tracked in data/scalars.json:
+# a physical chemistry constant, not a recipe-tunable input, so
 # it lives here rather than in data/defaults.json alongside settable knobs,
 # the same way HCO3_MOLAR_MASS below never had a JSON representation).
 # Molar mass is HCO3- itself (H 1.008 + C 12.011 + O3 47.997 = 61.02 g/mol),
@@ -156,8 +156,8 @@ MODEL_CONSTANTS = {
 }
 
 # Stock metadata is authoritative for formula-defined titrated acids.  Keep
-# these deliberately fixed: issue #75's derivations must not silently change
-# with a periodic-table package or a workbook display rounding edit. Frozen
+# these deliberately fixed: what derives from them must not silently change
+# with a periodic-table package or a display rounding edit. Frozen
 # apart from chemistry.ELEMENT_MASS on purpose: Cl is 35.45 here, 35.453 there.
 ACID_STOCK_ATOMIC_WEIGHTS = {"H": 1.008, "O": 15.999, "Cl": 35.45,
                              "S": 32.06, "P": 30.974, "N": 14.007}
@@ -170,7 +170,7 @@ class AcidStockProperties:
     ``element_mass_per_mole`` is grams of each element delivered per mole
     of the *primary* formula (the same quantity ``formula_mass *
     pure_element_fractions[element]`` always worked out to) -- for a blend
-    (issue #161's "ph Down": H3PO4 plus a secondary species riding along at
+    (the "ph Down" case: H3PO4 plus a secondary species riding along at
     a fixed molar ratio, ``secondary_molar_ratio``), it also folds in the
     secondary's own elements, scaled by that ratio. Unset for every pure
     single-compound stock (``secondary_molar_ratio`` stays 0), so this is
@@ -187,7 +187,7 @@ class AcidStockProperties:
 
 
 def _validated_chelates(name, chelates) -> dict:
-    """The record's `chelates` (issue #134), checked at load: a typo in an
+    """The record's `chelates`, checked at load: a typo in an
     agent would otherwise silently drop the metal from the diagnostic."""
     if not chelates:
         return {}
@@ -222,7 +222,7 @@ def derive_acid_stock(stock: dict) -> AcidStockProperties:
     ``purity``/``composition`` are compatibility mirrors elsewhere in a
     product record, never alternate input sources for these values.
 
-    An optional ``stock["secondary"]`` (issue #161) describes a second,
+    An optional ``stock["secondary"]`` describes a second,
     independent species riding along in the same physical liquid at its own
     w/w assay -- ``ph Down``'s monoammonium phosphate alongside its
     phosphoric acid. It shares the primary's density (one physical stock)
@@ -298,13 +298,13 @@ def derive_acid_stock(stock: dict) -> AcidStockProperties:
 # Henderson-Hasselbalch fraction of bicarbonate that *survives* acidification
 # to the working pH, i.e. the complement of the bicarbonate proton
 # component's "fraction protonated" used for proton demand. Since the
-# `4544e12` carbonate-balance rework it is no longer what HCO3 scoring
+# carbonate-balance rework it is no longer what HCO3 scoring
 # compares against -- that's chemistry.PHBlock.hco3_residual
 # (fertz/chemistry.py), a full two-pKa carbonate-speciation calculation with
 # a CO2-exchange correction, which Formulation substitutes directly into
 # scored_totals/low/high against HCO3_Min/HCO3_Ideal/HCO3_Max/HCO3_Toxic
 # (plain residual-ppm values, not raw-divided-by-capacity thresholds).
-# Since issue #179 only HCO3_Max's dormant ceiling is scored; the floor is 0
+# Only HCO3_Max's dormant ceiling is scored now; the floor is 0
 # and the ideal is informational. `HCO3_Capacity` today only feeds:
 #
 #   - Result.hco3_raw (this module): the raw delivered HCO3 before final-pH
@@ -322,11 +322,11 @@ HCO3_CAPACITY = "HCO3_Capacity"
 # pH, counting everything except the bicarbonate buffers and the acids
 # (chemistry.PHBlock.salt_free_base_deficit). Live, like HCO3_Capacity:
 # injected through _live_baseline from the previous fixed-point pass, and
-# read only by the buffers' dose ruler (HCO3_Dose_Reference, issue #179).
+# read only by the buffers' dose ruler (HCO3_Dose_Reference).
 HCO3_BASE_DEMAND = "HCO3_Base_Demand"
 # The post-acid toxicity cap (180 ppm residual HCO3) lives in
 # data/nutrient_targets.json's HCO3.toxic, read the normal way via _target
-# -- no separate constant here. Sourced 2026-09-21 (issue #3) to the
+# -- no separate constant here. Sourced 2026-09-21 to the
 # moderate/severe boundary on general irrigation-water bicarbonate-severity
 # guidance. The check is currently disabled the plain way: HCO3_Toxic_W is
 # 0 in data/defaults.json, so cap_error's weight is 0 regardless of what
@@ -336,7 +336,7 @@ HCO3_BASE_DEMAND = "HCO3_Base_Demand"
 # enough" to the best seen with limits on: within PASS_FAIL_THRESHOLD_PERCENT
 # of that reference, with an absolute floor so a near-zero reference doesn't
 # demand a near-zero result. Lives here (not fertz/solver.py, its only
-# consumer until issue #67) because Formulation.evaluate()'s own live refresh
+# consumer at first) because Formulation.evaluate()'s own live refresh
 # of Quality_PassFail/Model_PassFail/Quality_Threshold/Model_Threshold needs
 # it too -- solver.py imports it back from here.
 PASS_FAIL_THRESHOLD_PERCENT = 0.8
@@ -392,7 +392,7 @@ class Product:
 
     name: str
     kind: str                        # product | buffer | acid | water |
-                                      # buffer_total (issue #140 -- a
+                                      # buffer_total (a
                                       # solver-only pseudo-ingredient, never
                                       # dosed; see Formulation.__init__)
     unit: str                        # mg | mL | qts
@@ -413,7 +413,7 @@ class Product:
     rate_mode: str = "fixed"          # fixed | computed -- which of the two
                                        # above is actually active; the other
                                        # may still carry a real, preserved
-                                       # value (issue #127)
+                                       # value
     anchor: dict | None = None
     chemistry: dict = field(default_factory=dict)
     carbonate: dict | None = None
@@ -424,7 +424,7 @@ class Product:
     """
     Whether this product's dose is checked against the trace
     dispensable-minimum (0.01) rather than the ordinary one (0.4 mL / 50 mg)
-    -- set directly per product by extract.py, not inferred. A product's
+    -- set directly per product at data extraction, not inferred. A product's
     nutrient count is not a reliable proxy: the four Na4EDTA chelates and
     the ammonium molybdate salt are genuinely trace despite carrying 3
     composition entries each (metal + S/N + Na), while some multi-nutrient
@@ -443,12 +443,12 @@ class Product:
     (EDDHA chelation holds up at this feed's pH; EDTA doesn't), not an
     oversight to "fix" by setting this true for it.
 
-    Read from a curated name lookup by extract.py (FE_CHELATE_NAMES), not
+    Came from a curated name list at data extraction, not
     a per-product formula signal the way is_trace's classification is --
     chelate status was always one curated list, not something each
     product's own formula encoded, so there's no formula text to regex
-    against here. A future Python-only chelate product (no workbook row at
-    all, per CLAUDE.md's 2026-09-06 data-authority note) sets this directly
+    against here. A future Python-only chelate product (with no row in the
+    original; data/ has been the authority since 2026-09-06) sets this directly
     in its own data/products/<slug>.json -- no fertz/model.py change needed.
     """
 
@@ -460,12 +460,12 @@ class Product:
     `blend_titration.moles_per_ml` species inventory (precomputed at that
     same 1 g/mL default). None for every liquid without a sourced figure
     (the math then falls back to the historical 1.0 g/mL treatment,
-    unchanged) and for every non-liquid. Issue #153.
+    unchanged) and for every non-liquid.
     """
 
     chelates: dict[str, dict] = field(default_factory=dict)
     """
-    Metals this product carries chelated (issue #134):
+    Metals this product carries chelated:
     {metal: {"agent": "EDTA"|"DTPA"|"EDDHA", "ligand_per_metal": float,
     "source": str}}. Absent = every metal is a salt. Display diagnostic only
     (`fertz.chelation`); nothing in evaluation or scoring reads it.
@@ -473,15 +473,15 @@ class Product:
 
     edta_mg_per_salt_mg: float | None = None
     """
-    A Na4EDTA stock vial's EDTA per mg of its metal salt as mixed (SOLNZ.xlsx
-    column J / 1000, issue #134). None for every other product.
+    A Na4EDTA stock vial's EDTA per mg of its metal salt as mixed (from the
+    SOLNZ stock sheet). None for every other product.
     """
 
     label_composition: dict[str, float] = field(default_factory=dict)
     """
     The record's own `composition` -- label / dry spec -- exactly as stored.
     `composition`, `composition_low/high`, `purity` and the blend titration
-    inventory are the evidence-derived values (issue #198, fertz/evidence.py);
+    inventory are the evidence-derived values (fertz/evidence.py);
     for a product without `composition_evidence` they equal the record's.
     """
 
@@ -491,18 +491,18 @@ class Product:
 
     proton_band: dict = field(default_factory=dict)
     """
-    Proton-band factors relative to the central inventory (issue #198):
+    Proton-band factors relative to the central inventory:
     `titratable` {low, high} for formula products, `species` {name: {low,
     high, anchor, reference_bound_protons?}} for blends, `strength` {low,
     high} for an acid stock with `strength_range`. Empty when unsourced.
-    Consumed by the phase-4 pH band; evaluation never reads it.
+    Consumed by the pH band; evaluation never reads it.
     """
 
     blend_ionic_per_unit: float = 0.0
     """
     A blend's ionic-strength term per dose unit (mol * z^2 per mL or mg),
     derived at load from its composition and blend-titration record
-    (`chemistry.blend_ionic_per_gram`, issues #204 and #209). Zero for every
+    (`chemistry.blend_ionic_per_gram`). Zero for every
     product without a `blend_titration` record: formula products state their
     own `chemistry.ions`. Never stored in `data/products`.
     """
@@ -511,12 +511,12 @@ class Product:
     """
     The species behind `blend_ionic_per_unit` (mol per dose unit, by
     `ions.SPECIES` name, including the unlisted counter-ion pool): sum of
-    c * z^2 over it equals `blend_ionic_per_unit` (issue #169).
+    c * z^2 over it equals `blend_ionic_per_unit`.
     """
 
     blend_ionic_range: tuple[float, float] = (1.0, 1.0)
     """
-    (low, high) factors on `blend_ionic_per_unit` for the #198 band (#209):
+    (low, high) factors on `blend_ionic_per_unit` for the pH band:
     low = the low composition with its unlisted counter-ion all monovalent,
     high = the high composition with it all divalent.
     """
@@ -531,11 +531,11 @@ class Product:
     """Whether the stock layer is currently derived onto this Product."""
 
     impurities: impurities.ImpurityRecord | None = None
-    """The record's `impurities` block (#216): trace-contaminant mg/kg for
+    """The record's `impurities` block: trace-contaminant mg/kg for
     the display. Only `impurity_band_high` reaches evaluation."""
 
     impurity_band_high: dict[str, float] = field(default_factory=dict)
-    """Zn / Mo mass fractions of an unlabelled impurity figure (#216): they
+    """Zn / Mo mass fractions of an unlabelled impurity figure: they
     enter the nutrient band's high end only; central, low, the ionic band and
     EC never see them (`impurities.band_high`)."""
 
@@ -544,7 +544,7 @@ class Product:
     """
     Which role *this* Product instance plays -- mutually exclusive per
     instance, even though a single water's JSON entry can declare itself
-    eligible for both (issue #85). `Formulation._build_water_variants`
+    eligible for both. `Formulation._build_water_variants`
     reads the JSON's own `base_water`/`supplemental_water` capability
     flags and expands one water spec into one Product per role it's
     eligible for (both sharing the same composition/chemistry), tagging
@@ -573,7 +573,7 @@ class Product:
     def blend_titration(self) -> dict:
         """This product's provisional titration record, if any.
 
-        Not liquid-only: issue #154's estimates cover mg-dosed solids
+        Not liquid-only: the provisional estimates cover mg-dosed solids
         (Orchid Food) as well as mL-dosed liquids -- the record itself
         names the inventory basis (`moles_per_ml`/`moles_per_g`), so callers
         key off this dict's presence, not `is_liquid`.
@@ -700,11 +700,11 @@ class Result:
     # Raw delivered HCO3 before final-pH speciation. The public ppm tables
     # carry residual HCO3 so reporting and scoring share one physical basis.
     hco3_raw: dict[str, float] = field(default_factory=dict)
-    # Issue #182: nutrients whose scaled floor a ceiling clipped, one dict
+    # Nutrients whose scaled floor a ceiling clipped, one dict
     # per nutrient (nutrient, scaled_min, ceiling); a warning, not a score
     # term. Scalar path only (the batched path leaves it empty).
     conflicts: list[dict] = field(default_factory=list)
-    # Issue #182: reservoir top-off dump point (`reporting.dump_point`),
+    # Reservoir top-off dump point (`reporting.dump_point`),
     # {basis: {liquid: {"T", "ion"}}}; None unless the layer sets
     # `Reservoir_Report` 1. Scalar path only.
     dump_point: dict | None = None
@@ -730,14 +730,14 @@ class Result:
     # model, but their absence remains visible to the presentation layer.
     contributions_low: dict[str, dict[str, float]] | None = None
     contributions_high: dict[str, dict[str, float]] | None = None
-    # Ionic strength of the final mix at the target pH (#207): the fixed
+    # Ionic strength of the final mix at the target pH: the fixed
     # point of the pH block's final-state ion inventory (carbonate, phosphate,
     # ammonium, borate, silicate and excess-EDTA re-split at the target pH,
     # Ca/Mg pairs and the acids' anions included). The as-added strength
     # (every ion in its label state) is `PHBlock.ionic_strength_as_added`.
-    # Temperature and exchange-endpoint effects stay with #78.
+    # Temperature and exchange-endpoint effects are not covered here.
     ionic_strength: float = 0.0
-    # Specific conductance (mS/cm at 77 F, #169) of the final mix for the
+    # Specific conductance (mS/cm at 77 F) of the final mix for the
     # low-water, nominal ("avg") and high-water analyses; keys "low", "avg",
     # "high". Per-ion conductance with PHREEQC's ionic-strength correction
     # over the same final-state inventory as `ionic_strength`; the ends add
@@ -746,8 +746,8 @@ class Result:
     ec: dict[str, float] | None = None
     activity_model_in_range: bool = True
     # Signed proton balance (mol) and its non-negative floor --
-    # chemistry.PHBlock.proton_total/.demand. Reporting only (issue
-    # #101): nothing scores on these, they exist so the GUI's pH model tab
+    # chemistry.PHBlock.proton_total/.demand. Reporting only:
+    # nothing scores on these, they exist so the GUI's pH model tab
     # can show what actually sizes the acid dose instead of discarding it.
     proton_total: float = 0.0
     demand: float = 0.0
@@ -769,13 +769,13 @@ class Result:
     co2_open_air_equilibrium_extra: float = 0.0
     co2_loss_limit_extra: float = 0.0
     co2_exchange_sensitivity: dict[str, float] = field(default_factory=dict)
-    # Issue #154: not liquid-only -- an included/excluded blend titration
+    # Not liquid-only -- an included/excluded blend titration
     # record can belong to a mg-dosed solid (Orchid Food) as well as an
     # mL-dosed liquid, so each entry below carries its own dose unit rather
     # than assuming "mL".
     inferred_titration: dict[str, dict] = field(default_factory=dict)
     uncharacterized_titration: dict[str, dict] = field(default_factory=dict)
-    # Issue #198: what the pH/acid band reruns -- the scalar evaluation's own
+    # What the pH/acid band reruns -- the scalar evaluation's own
     # PHBlock plus its acids and exchange range. Scalar path only (None on
     # BatchResult-derived and hand-built Results). The band itself is
     # computed on first read of `proton_band_report` (dozens of PHBlock
@@ -784,7 +784,7 @@ class Result:
 
     @cached_property
     def proton_band_report(self):
-        """The #198 pH/acid band (`fertz.proton_band.BandReport`), or None."""
+        """The pH/acid band (`fertz.proton_band.BandReport`), or None."""
         if self.proton_band_inputs is None:
             return None
         from . import proton_band
@@ -792,25 +792,25 @@ class Result:
 
     @property
     def demand_band(self) -> dict[str, float]:
-        """Acid demand (mol): central, worst_low/high, rss_low/high (#198)."""
+        """Acid demand (mol): central, worst_low/high, rss_low/high."""
         report = self.proton_band_report
         return report.demand_band if report else {}
 
     @property
     def acid_dose_band(self) -> dict[str, dict]:
-        """Per active acid: dose band (mL) and per-dimension shares (#198)."""
+        """Per active acid: dose band (mL) and per-dimension shares."""
         report = self.proton_band_report
         return report.acid_dose_band if report else {}
 
     @property
     def proton_source_bands(self) -> dict[str, dict]:
-        """Per band dimension: ends, demand/dose deltas and shares (#198)."""
+        """Per band dimension: ends, demand/dose deltas and shares."""
         report = self.proton_band_report
         return report.proton_source_bands if report else {}
 
     @property
     def acid_dose_stages(self) -> list[dict]:
-        """Staged acid additions with predicted pH (#198)."""
+        """Staged acid additions with predicted pH."""
         report = self.proton_band_report
         return report.acid_dose_stages if report else []
 
@@ -825,7 +825,7 @@ class Result:
     @property
     def target_pH_warning(self) -> str | None:
         """A non-fatal note when the target pH is outside the range the acid
-        dose was checked against PHREEQC over (#78, docs/ph-model-envelope.md)."""
+        dose was checked against PHREEQC over (docs/ph-model-envelope.md)."""
         return chemistry.target_pH_warning(self.parameters.get("pH"))
 
     @property
@@ -855,7 +855,7 @@ class Result:
         What the optimizer minimizes.
 
         Offset by 100 so the objective stays strictly positive, which
-        Excel's Solver handled better back when this ran there. The offset
+        the original solver handled better. The offset
         cancels out of every comparison.
         """
         return 100.0 + self.score
@@ -864,7 +864,7 @@ class Result:
 @dataclass
 class BatchResult:
     """
-    Batched sibling of Result (issue #21) -- one Formulation.evaluate_batch()
+    Batched sibling of Result -- one Formulation.evaluate_batch()
     call scoring a whole population at once.
 
     Every field is an (N,) array (or a dict of them), not a single float --
@@ -895,7 +895,7 @@ class BatchResult:
     @property
     def target_pH_in_range(self) -> np.ndarray:
         """(N,) bool: each row's target pH is inside the checked envelope.
-        ``row(i).target_pH_warning`` carries the text (#78)."""
+        ``row(i).target_pH_warning`` carries the text."""
         n = len(self.quality)
         return np.broadcast_to(
             chemistry.target_pH_in_range(self.parameters["pH"]), (n,))
@@ -992,14 +992,14 @@ class Formulation:
             }],
         }, MODEL_CONSTANTS)
 
-        # Issue #198: the `priors` block of data/composition_priors.json,
+        # The `priors` block of data/composition_priors.json,
         # consumed by evidence.derive for records that cite a prior. None for
         # a flat legacy spec or a tree without the generated file.
         self.composition_priors: dict | None = spec.get("composition_priors")
-        # Issue #218: display caps for the Trace contaminants rows
+        # Display caps for the Trace contaminants rows
         # (impurities.parse_caps); empty for a spec without the file.
         self.trace_caps = impurities.parse_caps(spec.get("trace_caps"))
-        # Issue #226: raw data/concentrate.json (concentrate.settings parses).
+        # Raw data/concentrate.json (concentrate.settings parses).
         self.concentrate_settings: dict | None = spec.get("concentrate")
         # Records whose stock layer follows a per-recipe Stock_* switch, kept
         # raw so _apply_settings_from_parameters can re-derive them.
@@ -1012,7 +1012,7 @@ class Formulation:
                 self.products.extend(self._build_water_variants(raw))
             else:
                 self.products.append(self._build_product(raw))
-        # Issue #140: P_Buffer_Total ("Total (HCO3)") is a free variable the
+        # P_Buffer_Total ("Total (HCO3)") is a free variable the
         # solver adjusts like any product -- bounded [0,2], separate from
         # each buffer's own raw split, gated by its own enable_parameter
         # (On_Buffers) the same way a product's On_* parameter gates it.
@@ -1072,7 +1072,7 @@ class Formulation:
         its second (supplemental) instance, sharing composition/chemistry
         with the first but dosed through a different name/parameter set.
         Every ordinary (non-water, or single-role water) product just calls
-        this with `raw` alone, unchanged from before issue #85.
+        this with `raw` alone, unaffected by the two water roles.
         """
         # `static` is extract_products' cached-value read of the recipe's
         # Static? setting -- a snapshot of whichever recipe happened to be
@@ -1082,11 +1082,11 @@ class Formulation:
         # per-recipe Static_* name -- enforced below, not just trusted from
         # `raw`/the override kwargs, so a future re-extraction or hand-edit
         # can't silently turn one into a live decision variable with
-        # nothing on the other side to match it (issue #48's 2026-09-14
-        # hardening follow-up; deliberately keyed on is_supplemental_water
-        # rather than a row-range check). Every other row's actual
+        # nothing on the other side to match it (a 2026-09-14 hardening;
+        # deliberately keyed on is_supplemental_water rather than a
+        # row-range check). Every other row's actual
         # static-ness is resolved per recipe through static_parameter --
-        # see Formulation.is_static(). Issue #48.
+        # see Formulation.is_static().
         resolved_static = (bool(raw.get("static")) if static_override is _UNSET
                            else static_override)
         resolved_static_parameter = (raw.get("static_name")
@@ -1097,7 +1097,7 @@ class Formulation:
                 raise ValueError(
                     f"{raw.get('name')!r}: a supplemental-water instance may "
                     "not carry a Static_* name -- it's always pinned, never "
-                    "a per-recipe decision (issue #48)")
+                    "a per-recipe decision")  # pinned by design
             resolved_static = True
         raw_purity = raw.get("purity")
         if isinstance(raw_purity, (int, float)) and not isinstance(raw_purity, bool):
@@ -1106,7 +1106,7 @@ class Formulation:
                 raise ValueError(
                     f"{raw.get('name')!r}: numeric purity must be finite "
                     "and in (0, 1]")
-        # Issue #198: label composition stays as stored; evidence (assay,
+        # Label composition stays as stored; evidence (assay,
         # prior, moisture, stock) is derived onto the Product here. Without
         # `composition_evidence` every derived field equals the record's.
         # A switched stock layer starts at its default (powder) and is
@@ -1134,7 +1134,7 @@ class Formulation:
             # statement -- the titratable-species share of that active mass
             # (a hydrate's, an SiO2 equivalent's), consumed only inside
             # chemistry.moles. A record states an assay in one of them, never
-            # both (issues #186/#188).
+            # both.
             # A formula product's evidence enters here as effective purity
             # (_record_purity times its spec/prior and moisture factors).
             purity=derived.purity,
@@ -1160,9 +1160,9 @@ class Formulation:
             rate_value=(raw.get("rate_value")
                         if isinstance(raw.get("rate_value"), (int, float))
                         else None),
-            # Falls back to the pre-#127 truthiness inference only when the
+            # Falls back to the old truthiness inference only when the
             # field is genuinely absent -- every data/products/*.json file
-            # carries it explicitly after the #127 backfill.
+            # has carried it explicitly since the backfill.
             rate_mode=(raw.get("rate_mode")
                        or ("computed" if raw.get("rate_expression")
                            else "fixed")),
@@ -1223,7 +1223,7 @@ class Formulation:
                 raise ValueError(f"{product.name}: purity must mirror "
                                  "acid_stock's own (primary-species) assay")
             if product.acid_stock.get("secondary"):
-                # Blended stock (issue #161): "composition" is meaningful
+                # Blended stock: "composition" is meaningful
                 # here as the whole as-sold stock's own fraction (both
                 # species combined), not one pure titrated compound's --
                 # there is no single pure substance a blend's composition
@@ -1251,8 +1251,8 @@ class Formulation:
 
     @staticmethod
     def _derive_blend_ions(product: Product) -> None:
-        """Set `Product.blend_ionic_per_unit` from the derived composition
-        (issue #204). The mL basis uses the same density `_add_dosed` does."""
+        """Set `Product.blend_ionic_per_unit` from the derived composition.
+        The mL basis uses the same density `_add_dosed` does."""
         product.blend_ionic_per_unit = 0.0
         product.blend_ion_species = {}
         product.blend_ionic_range = (1.0, 1.0)
@@ -1281,8 +1281,8 @@ class Formulation:
                                          max(high, central) / central)
 
     def _build_water_variants(self, raw: dict) -> list[Product]:
-        """Expand one water spec into the 1-2 Products it's eligible to be
-        (issue #85): `raw`'s own `base_water`/`supplemental_water` booleans
+        """Expand one water spec into the 1-2 Products it's eligible to be:
+        `raw`'s own `base_water`/`supplemental_water` booleans
         say which role(s) it plays, replacing the old hardcoded
         BASE_WATER_PRODUCTS/EXTRA_WATER_PRODUCTS name-set membership. A
         water eligible for only one role builds exactly one Product, using
@@ -1295,7 +1295,7 @@ class Formulation:
         if not base_water and not supplemental_water:
             raise ValueError(
                 f"{raw['name']}: a water product must set base_water and/or "
-                "supplemental_water true (issue #85)")
+                "supplemental_water true")  # the two water roles
         variants = [self._build_product(
             raw, is_base_water=base_water,
             is_supplemental_water=supplemental_water and not base_water)]
@@ -1307,11 +1307,10 @@ class Formulation:
         """The supplemental-water slot for a water also eligible as base
         water -- one more Product sharing `raw`'s own composition/
         chemistry, dosed through its own extra_on_name/extra_p_name pair.
-        Located by name, deliberately: worksheet coordinates never entered
-        Product or its source data.
+        Located by name, deliberately: row positions never entered Product or
+        its source data.
         Always static with no Static_* name of its own, like Rain; neither
-        is a candidate RunTheSolver's own free-variable loop ever sees,
-        issue #48."""
+        is ever a candidate for the free-variable loop."""
         extra_p_name = raw.get("extra_p_name")
         extra_on_name = raw.get("extra_on_name")
         if not extra_p_name or not extra_on_name:
@@ -1347,7 +1346,7 @@ class Formulation:
     def is_stock(self, product: Product, parameters: dict) -> bool:
         """Whether a product's stock layer applies under this recipe: its
         Stock_* switch when it has one (FeNa-EDDHA, default powder), else
-        whether its evidence carries a stock layer at all. Issue #198."""
+        whether its evidence carries a stock layer at all."""
         if product.stock_parameter:
             return bool(parameters.get(product.stock_parameter, False))
         return product.is_stock
@@ -1414,7 +1413,7 @@ class Formulation:
         if overrides:
             parameters.apply(*overrides)
         formulation = cls(spec, parameters, settings)
-        # issue #63: settings must mirror the resolved Gallons/pH/Min_ml/
+        # Settings must mirror the resolved Gallons/pH/Min_ml/
         # Min_mg/Min_qt, or the dosing math (which reads settings.gallons
         # directly, not the resolved parameter table) runs at MixSettings()'s
         # bare dataclass defaults (6.0/6.0/...) regardless of what `overrides`
@@ -1456,15 +1455,15 @@ class Formulation:
         scoring and dosing math (at the time): `HCO3_Min`/`HCO3_Ideal`/
         `HCO3_Max` were all `<residual intent>/HCO3_Capacity` expressions in
         data/defaults.json, and HCO3_Ideal was both bicarbonate buffers'
-        rate_expression (since issue #179 the buffers' ruler is raw ppm,
+        rate_expression (the buffers' ruler has since become raw ppm,
         HCO3_Dose_Reference = max(HCO3_NH4_Acidity, HCO3_Base_Demand)). Editing
         `pH` therefore moved _nudges' own inline copy of this same fraction
         while leaving every threshold pinned at its pH-6.0 value.
-        (docs/issues/67's "confirmed display-only" finding does not cover
+        (An earlier "confirmed display-only" finding does not cover
         this name -- its grep looked in *.py only and missed the
         `"parameter": "HCO3_Capacity"` references in the data tree.)
 
-        `HCO3_Base_Demand` (issue #179) rides the same route: it comes from
+        `HCO3_Base_Demand` rides the same route: it comes from
         the previous fixed-point pass's PHBlock (`salt_free_base_deficit`),
         which no data expression can see, so evaluate()/evaluate_batch()
         pass it in and it lands in `base` before any derivation runs.
@@ -1476,7 +1475,7 @@ class Formulation:
         each also carries a same-named `"expression"` entry in
         data/defaults.json, so ParameterSet.resolve()'s own fixed-point loop
         (see that method) refreshes them every pass with no Python
-        involved at all. `Quarts` (issue #116) turned out to belong there,
+        involved at all. `Quarts` turned out to belong there,
         not here: `Quarts = Gallons * 4` is an ordinary product of a
         parameter and a constant, exactly the shape data/defaults.json's
         expression DSL (fertz/expressions.py) already handles, so it now has
@@ -1520,21 +1519,20 @@ class Formulation:
         # several products' own rate expressions -- Ca Prills, Mg Prills,
         # Na2B4O7.10H2O and others all anchor off it, translated verbatim
         # from the original formulas. Nothing stores a per-recipe value for
-        # these names (they are not a per-recipe input; see extract.py's
-        # comment above extract_nutrient_targets' `rows`), so whatever
-        # extract_scalars saw at extraction time became one frozen number
+        # these names (they are not a per-recipe input), so whatever
+        # the data extraction saw at the time became one frozen number
         # every recipe shared regardless of its own N_Abs. Overwrite
         # with the live value (_normalized_minimum, driven by this
         # resolved dict's own N_Abs/N_Min) so a rate expression sees what
         # this recipe's own Min_Norm would actually be, not whichever
-        # recipe happened to be loaded when extract.py last ran.
+        # recipe happened to be loaded when the data was last extracted.
         for nutrient, target in self.targets.items():
             name = target.get("min_norm", {}).get("name")
             if name:
                 resolved[name] = self._normalized_minimum(nutrient, resolved)
         # The min-weight switches threshold on exactly these live floors, so
         # they are re-resolved now rather than left on resolve()'s
-        # extraction-time snapshot (issue #179).
+        # extraction-time snapshot.
         self.parameter_set.resolve_weight_rules(
             resolved, totals or {n: 0.0 for n in self.nutrients},
             aggregates or {})
@@ -1545,7 +1543,7 @@ class Formulation:
         # above that computation), so nothing in scoring/dosing math depends
         # on this overwrite. It exists purely so the Parameters grid's own
         # "Limits_W_0" row shows the same number the solver is actually using
-        # instead of data/scalars.json's extraction-time snapshot (issue #67).
+        # instead of data/scalars.json's extraction-time snapshot.
         resolved["Limits_W_0"] = (
             (resolved.get("Limits_W_Max", 0.0) or 0.0)
             / (resolved.get("Limits_W_0_Divisor", 0.0) or 100.0))
@@ -1577,11 +1575,11 @@ class Formulation:
         Product.static's docstring). `Static_H2SO4` is False under the ACID
         family and True everywhere else; `Static_RO_H2O` is True in every
         current recipe despite `Product.static` reading False -- exactly the
-        divergence issue #48 tracked.
+        known divergence.
 
         `product.static` is the fallback for rows with no named Static_*
         scalar at all -- Rain, and any water's supplemental instance
-        (Extra RO H2O today; see _build_extra_water_variant, issue #85).
+        (Extra RO H2O today; see _build_extra_water_variant).
         """
         if product.static_parameter:
             return bool(parameters.get(product.static_parameter,
@@ -1594,14 +1592,14 @@ class Formulation:
 
         This is the recipe's own designated candidate set, sourced from
         its resolved override chain (or a caller-supplied `parameters`) --
-        NOT anything derived from a solve's doses. VBA's ZeroItems only
-        pins a product on/off while a solve is running (issue #13); a
+        NOT anything derived from a solve's doses. Zeroing during a solve only
+        pins a product on/off while it is running; a
         saved recipe's own On_* checkboxes are never permanently changed
-        by solving it, only its P_* doses are. Callers pushing a solved
-        recipe's proportions to Excel should pair them with *this*, so the
-        pushed doses (computed under this same on/off gating -- see
+        by solving it, only its P_* doses are. Callers copying a solved
+        recipe's proportions elsewhere should pair them with *this*, so the
+        copied doses (computed under this same on/off gating -- see
         is_enabled) don't land against whichever On_* state happens to
-        already be live in the target sheet. See issue #6.
+        already be live at the destination.
         """
         parameters = parameters if parameters is not None else self.parameters()
         return {p.name: self.is_enabled(p, parameters)
@@ -1612,10 +1610,10 @@ class Formulation:
         {product name: is_static} for every product with a named Static_*
         scalar -- the sibling of on_states(), for the same reason: a pushed
         recipe's doses were solved under this exact static/free gating (see
-        free_products()/is_static()), so a caller writing P_*/On_* to Excel
+        free_products()/is_static()), so a caller writing P_*/On_* elsewhere
         should write this alongside them rather than leave whatever
-        Static_* happens to already be live on the target sheet -- the same
-        class of mismatch issue #6 fixed for On_*. See issue #48.
+        Static_* happens to already be live at the destination -- the same
+        class of mismatch as the earlier one fixed for On_*.
         """
         parameters = parameters if parameters is not None else self.parameters()
         return {p.name: self.is_static(p, parameters)
@@ -1623,8 +1621,7 @@ class Formulation:
 
     def is_minimized(self, product: Product, parameters: dict) -> bool:
         """
-        Whether a product is currently subject to minimize pressure (issue
-        #132).
+        Whether a product is currently subject to minimize pressure.
 
         Mirrors is_static's shape and reasoning exactly: `Min_H2SO4` etc.
         are per-recipe boolean *inputs* sitting in the resolved override
@@ -1634,8 +1631,8 @@ class Formulation:
         other saved recipe leaves it at `data/defaults.json`'s `false`.
 
         `product.minimize` is the fallback for the ~40 products with no
-        named `Min_*` parameter at all -- the original workbook carried a
-        per-row minimize cell for those too, but nothing ever overrode one
+        named `Min_*` parameter at all -- the original carried a per-row
+        minimize flag for those too, but nothing ever overrode one
         away from its extracted default, so treating it as static here is
         behaviorally identical either way.
         """
@@ -1649,8 +1646,8 @@ class Formulation:
         {product name: is_minimized} for every product with a named Min_*
         scalar -- the sibling of static_states()/on_states(), for the same
         reason: a pushed recipe's doses were solved under this exact
-        minimize gating, so a caller writing P_*/On_*/Static_* to Excel
-        should write this alongside them too. See issue #132.
+        minimize gating, so a caller writing P_*/On_*/Static_* elsewhere
+        should write this alongside them too.
         """
         parameters = parameters if parameters is not None else self.parameters()
         return {p.name: self.is_minimized(p, parameters)
@@ -1679,9 +1676,9 @@ class Formulation:
 
     @property
     def buffer_total_product(self) -> Product:
-        """The synthetic P_Buffer_Total pseudo-product (issue #140) --
+        """The synthetic P_Buffer_Total pseudo-product --
         exposed so callers outside this class (Driver._commit_zero_items'
-        ZeroItems-parity branch) can identify it without reaching into the
+        zeroing branch) can identify it without reaching into the
         underscore-prefixed instance attribute directly."""
         return self._buffer_total_product
 
@@ -1702,14 +1699,14 @@ class Formulation:
         Per-variable bounds for the free products.
 
         The two base-water rows (Tap/RO H2O) are capped at 1: once
-        issue #49's remainder normalization went in, a free base water's
+        the remainder normalization went in, a free base water's
         share depends only on its raw value relative to the other *free*
         waters (the static ones are held out separately), so the group is
         genuinely scale-invariant and [0,2] would just double the reachable
         range over the same simplex for no reason. Every
         other free product, including every supplementary water row
         (kind == "water" but not is_base_water, and not reachable by this
-        bound before #49 either) is capped at 2, letting the search
+        bound before that change either) is capped at 2, letting the search
         overshoot a target concentration by up to double before the bound
         bites.
         """
@@ -1722,7 +1719,7 @@ class Formulation:
         """
         Score one vector.
 
-        `breakdown=True` is opt-in instrumentation (M6): it threads a
+        `breakdown=True` is opt-in instrumentation: it threads a
         per-term error list and a per-product/nutrient contribution table
         through the same accumulation sites this already computes and
         discards, at the cost of two extra dict/list allocations and a
@@ -1771,7 +1768,7 @@ class Formulation:
 
         parameters = self.parameters(totals, {"low": low, "high": high},
                                      hco3_base_demand=self._hco3_base_demand)
-        # Issue #140: parameters() resolves from the frozen override chain,
+        # parameters() resolves from the frozen override chain,
         # not this call's own searched vector -- overwrite with whatever
         # _proportions just read for the pseudo-product (the searched value
         # when free, or this same frozen value again when not, since
@@ -1802,7 +1799,7 @@ class Formulation:
         shapers_external = self._shapers_external(proportions, doses,
                                                    parameters, terms=terms)
 
-        # Issue #67: refresh the ~59 remaining "derived": true scalars that
+        # Refresh the ~59 remaining "derived": true scalars that
         # Formulation.baseline seeded once from data/scalars.json's frozen
         # extraction-time snapshot and nothing since has ever overwritten,
         # confirmed display-only (nothing in scoring/dosing math reads these
@@ -1846,7 +1843,7 @@ class Formulation:
         # multi-term `max(...)` expression pulling in other nutrients'
         # current totals, so their frozen snapshot no longer matches -- not a
         # wrong mapping, just staleness from formula changes since
-        # extraction (the ratio-block fixes, issues #68/#69). HCO3_Rate is
+        # extraction (the ratio-block fixes). HCO3_Rate is
         # the analogous alias for NaHCO3: repository history identifies that
         # name with NaHCO3's rate cell, rather than KHCO3 or an aggregate
         # bicarbonate measure. The two buffer products currently share an
@@ -1978,7 +1975,7 @@ class Formulation:
             co2_exchange_sensitivity=(
                 self._pH_block.co2_exchange_sensitivity),
             proton_band_inputs=band_inputs,
-            # Issue #154: keyed off each product's own `blend_titration`
+            # Keyed off each product's own `blend_titration`
             # record (present or not), never `is_liquid` -- Orchid Food is a
             # mg-dosed solid with an included record, and every other
             # untitrated solid (KNO3, K2SO4, ...) simply has no record at
@@ -2036,7 +2033,7 @@ class Formulation:
                                  target: float) -> dict[str, float]:
         """
         Split `target` among `members`' raw values, honoring is_static/
-        is_enabled the way issue #49 gave base water: an enabled static
+        is_enabled the way base water does: an enabled static
         member takes its raw value as an absolute share of `target`, and
         the enabled non-static members split whatever's left over, in
         proportion to their own raw weights. A disabled member gets 0
@@ -2049,9 +2046,10 @@ class Formulation:
         `target` (the defaults-only chain did this to the acid group until
         `P_H2SO4` was set to 1).
 
-        This generalizes #49 (which only ever used target=1) to any target,
+        This generalizes the base-water rule, which only ever used target=1,
+        to any target,
         which is what lets buffers (target=P_Buffer_Total) and acids
-        (target=1) reuse it too (issue #50): with no static member enabled,
+        (target=1) reuse it too: with no static member enabled,
         it collapses to plain raw/sum*target -- today's acid/buffer
         normalization exactly -- so wiring a group that has never had a
         static member before changes nothing until one is actually set.
@@ -2084,7 +2082,7 @@ class Formulation:
 
         Buffers, acids and base water are each normalized within their
         group, via the same static/free/remainder rule
-        (`_static_remainder_shares`, issues #48/#49/#50), differing only in
+        (`_static_remainder_shares`), differing only in
         their target total:
 
           * buffers share a total set by P_Buffer_Total, so the solver picks
@@ -2094,14 +2092,14 @@ class Formulation:
             demand the rest of the batch creates;
           * base water (Tap/RO H2O) also sums to one.
 
-        Any group member can be static (issue #48): an enabled static
+        Any group member can be static: an enabled static
         member takes its raw value as an absolute share of the group's
         target, and the enabled non-static members split whatever's left in
         proportion to their own raw weights -- a static member's raw value
         means "this fraction (or, for buffers, this much) of the batch", not
-        a relative weight. Issue #28 already looked at the base-water
-        group's own sum-equals-1 check and judged it non-discriminating by
-        construction, for a reason that still holds here: this rule keeps
+        a relative weight. The base-water group's own sum-equals-1 check was
+        already judged non-discriminating by construction, for a reason
+        that still holds here: this rule keeps
         the same "always sums to target" identity the plain normalize
         already gave each group, so that check
         stays exactly as inert as it was -- not a new gap this change opens.
@@ -2109,14 +2107,13 @@ class Formulation:
         same relative-weight normalization all three groups always used (2/3/1
         normalizes to 2/6, 3/6, 1/6 exactly like 20/30/10 would) -- which is
         why wiring a Static toggle onto a product that never had one changes
-        nothing about any existing recipe until that toggle is actually set
-        (issue #50).
+        nothing about any existing recipe until that toggle is actually set.
 
         All three groups exclude a disabled member (On_* false) from the sum
         as well as forcing it to zero, so a stray nonzero P_* left over on a
         member nobody enabled can't dilute the enabled members' shares --
-        water was fixed first (the case that motivated this, see issue #18),
-        buffers/acids followed once #19 flagged the same latent hazard there.
+        water was fixed first (the motivating case),
+        buffers/acids followed once the same latent hazard was flagged there.
 
         Each group therefore consumes one degree of freedom fewer than it has
         members (one fewer still per enabled static member), which is why
@@ -2134,7 +2131,7 @@ class Formulation:
         out = dict(raw)
 
         buffers = [p for p in self.products if p.kind == "buffer"]
-        # Issue #140: P_Buffer_Total is searched (raw[...]), not frozen --
+        # P_Buffer_Total is searched (raw[...]), not frozen --
         # raw already resolves to the free/searched value when On_Buffers
         # is enabled, and falls back to the resolved parameter otherwise
         # (raw.setdefault above), so this one lookup covers both cases.
@@ -2215,7 +2212,7 @@ class Formulation:
         chooses it: by whether the *raw weight* of the other free members
         sums to more than zero (`free_total` there), not by whether any
         free sibling is merely enabled -- an enabled free sibling dialled
-        to 0 hands out no remainder, so (issue #185) a static next to one
+        to 0 hands out no remainder, so a static next to one
         scales up to the whole target, and a free member next to one is a
         "lone" free member whose share jumps from 0 (raw 0) straight to the
         whole remainder (any positive raw).
@@ -2263,7 +2260,7 @@ class Formulation:
 
         if target_share == 0.0:
             # Raw 0 gives a share of 0 in every regime, including the group
-            # emptying out completely (issue #195 scores that as free).
+            # emptying out completely, which scores as free.
             return {name: 0.0}
 
         if self.is_static(product, parameters):
@@ -2362,7 +2359,7 @@ class Formulation:
 
     def _rates(self, parameters: dict,
                totals: dict[str, float]) -> dict[str, float]:
-        """Each product's target concentration -- the ratio chain (column Z)."""
+        """Each product's target concentration -- the ratio chain."""
         return {
             product.name: (
                 expressions.evaluate(product.rate_expression, parameters,
@@ -2421,7 +2418,7 @@ class Formulation:
                 doses[product.name] = 0.0
                 continue
 
-            # Issue #140: the searched P_Buffer_Total pseudo-product is
+            # The searched P_Buffer_Total pseudo-product is
             # never dispensed -- no dose entry at all (not even 0.0), so
             # count_active()/bitmask()/straddling_products(), all keyed off
             # `doses`, stay unaware of it for free.
@@ -2445,7 +2442,7 @@ class Formulation:
                     chelate_fe_ppm += totals.get("Fe", 0.0) - fe_before
 
         # Ca, Mg, sulfate and phosphate of everything but the acids, for the
-        # ion pairs (#205).
+        # ion pairs.
         pH_block.add_pair_ions(**self._pair_ion_moles(totals, pH_block.volume_l))
         self._pH_block = pH_block
         # Before the acids join the balance (they are sized to cancel it).
@@ -2506,7 +2503,7 @@ class Formulation:
 
     @staticmethod
     def _acid_pair_ions(stock: AcidStockProperties, moles) -> dict:
-        """Sulfate and phosphate moles one acid's dose brings (#205)."""
+        """Sulfate and phosphate moles one acid's dose brings."""
         return {
             argument: moles * stock.element_mass_per_mole[nutrient] / molar_mass
             for argument, (nutrient, molar_mass)
@@ -2601,7 +2598,7 @@ class Formulation:
             if (nutrient == "HCO3" and product.is_supplemental_water
                     and not parameters.get(
                         BUFFER_INCLUDE_SUPPLEMENTARY_WATER, False)):
-                # Issue #108: a second, independent opt-in from the acid
+                # A second, independent opt-in from the acid
                 # switch below -- that one never reached this totals loop at
                 # all, so supplementary water's HCO3 used to count toward the
                 # band/ratio-block/toxicity math regardless of its state.
@@ -2610,7 +2607,7 @@ class Formulation:
                 high_contribution = 0.0
             else:
                 # NO3 in a water record is the nitrate ion; the totals carry
-                # nitrate-N like every product (issue #187).
+                # nitrate-N like every product.
                 basis = (chemistry.NITRATE_N_PER_NITRATE_ION
                          if nutrient == "NO3" else 1.0)
                 contribution = average * share * dilution * basis
@@ -2632,8 +2629,8 @@ class Formulation:
         # final-diluted concentration multiplied by the old base volume.
         if pH_block is not None and "HCO3" in totals:
             carbon = self._water_carbon_args(product, share, parameters)
-            # Every ion the analysis reports, not bicarbonate alone (issue
-            # #84). Sits outside the hco3_mg guard below because a water with
+            # Every ion the analysis reports, not bicarbonate alone.
+            # Sits outside the hco3_mg guard below because a water with
             # dissolved ions but no bicarbonate still raises ionic strength,
             # and it is deliberately inside `include_in_acid`: ionic strength
             # only matters here through the activity coefficients the proton
@@ -2654,7 +2651,7 @@ class Formulation:
     def _dose_factor(product) -> float:
         """ppm delivered per gallon by one mL or mg of pure nutrient."""
         # `or 1.0`: unchanged historical treatment for every liquid without
-        # a sourced density -- see Product.density_g_ml. Issue #153.
+        # a sourced density -- see Product.density_g_ml.
         return (ML_PER_GALLON_TO_PPM * (product.density_g_ml or 1.0)
                 if product.is_liquid else MG_PER_GALLON_TO_PPM)
 
@@ -2667,7 +2664,7 @@ class Formulation:
         high_fraction = max(
             high_composition.get(nutrient, fraction),
             product.impurity_band_high.get(nutrient, 0.0)
-            / (product.purity or 1.0))   # #216: mg/kg as dosed
+            / (product.purity or 1.0))   # mg/kg as dosed
         return fraction, low_fraction, high_fraction
 
     @staticmethod
@@ -2683,20 +2680,20 @@ class Formulation:
         (`purity`), exactly the factor the dose sizing divided out.
         `chemistry.fraction` then only converts that active mass to the
         species (a hydrate's or a partly-neutralised salt's share), which
-        is why the two fields must never state the same thing (issue
-        #186). Blend titration records are per physical mL or g, so they
+        is why the two fields must never state the same thing.
+        Blend titration records are per physical mL or g, so they
         keep the physical dose (every blend has purity 1 anyway).
         """
         active_mass = dose * (product.purity or 1.0)
 
         # Fully characterised solids enter directly. A deliberately narrow
-        # subset of blends -- liquid or, since issue #154, mg-dosed solid --
+        # subset of blends -- liquid or mg-dosed solid --
         # carries a separate provisional titration record; every other
         # blend remains explicit diagnostic unknown.
         if product.blend_titration:
             pH_block.add_blend_titration(
                 dose, product.blend_titration, product.unit, **label)
-            # The blend's label ions (#204): a titration record carries
+            # The blend's label ions: a titration record carries
             # only the weak species, never the spectator salts.
             if add_ions and product.blend_ionic_per_unit:
                 pH_block.add_ionic(
@@ -2776,14 +2773,14 @@ class Formulation:
         decision as much as a pH one -- which is the reason it is exposed to
         the optimizer at all.
         """
-        # One extra pass for the acids' own ions (#204): size every acid at
+        # One extra pass for the acids' own ions: size every acid at
         # the pre-acid ionic strength, add the ions those doses leave in the
         # mix, then size once more at the resulting ionic strength. The ions
         # stay those of the first pass; there is no further iteration. The
         # acids' sulfate and phosphate join the ion-pair balance in the same
-        # pass (#205).
-        # Sizing reads the block's final-state ionic strength and ion pairs
-        # (#207); the as-added ions record their anion state at the as-added
+        # pass.
+        # Sizing reads the block's final-state ionic strength and ion pairs;
+        # the as-added ions record their anion state at the as-added
         # strength, and the block re-splits the families at its own fixed
         # point, so the anion follows the final strength.
         demand = pH_block.demand
@@ -2833,7 +2830,7 @@ class Formulation:
                 self._record_contribution(contributions, product.name,
                                           element, contribution,
                                           contribution, contribution)
-            # #216: an unlabelled Zn / Mo impurity widens the high end only.
+            # An unlabelled Zn / Mo impurity widens the high end only.
             for element, ppm in self._acid_impurity_ppm(product, dose).items():
                 high[element] += ppm
                 self._record_contribution(contributions, product.name,
@@ -2841,7 +2838,7 @@ class Formulation:
 
     def _acid_impurity_ppm(self, product: Product, dose,
                            final_litres=None) -> dict:
-        """An acid stock's Zn / Mo impurity ppm (high end only, #216) at an
+        """An acid stock's Zn / Mo impurity ppm (high end only) at an
         authoritative dose: stock mass (dose x `acid_stock.density`) times the
         mass fraction, over the final volume. `dose` and `final_litres` may be
         arrays (the batch path)."""
@@ -3089,8 +3086,8 @@ class Formulation:
         meaningful sources of either nutrient, so which one drives the dose
         depends on what the formulation is short of.
 
-        Purity never enters the anchor (issue #188 removed the dormant
-        `uses_purity` flag): `_add_dosed` divides the physical quantity by
+        Purity never enters the anchor (the dormant
+        `uses_purity` flag was removed): `_add_dosed` divides the physical quantity by
         purity once, and applying it here too would count it twice.
         """
         anchor = product.anchor
@@ -3174,15 +3171,15 @@ class Formulation:
     def limits_thresholds_configured(self) -> bool:
         """
         Whether any dispensing-floor threshold is configured at all --
-        RunTheSolver's n=2 setup checks `Min_ml<>0 Or Min_ml_trace<>0 Or
-        Min_mg<>0 Or Min_mg_trace<>0 Or Min_qt<>0` *before* ever turning on
+        the original checks `Min_ml<>0 Or Min_ml_trace<>0 Or Min_mg<>0 Or
+        Min_mg_trace<>0 Or Min_qt<>0` *before* ever turning on
         Limits_On_0/Limits_On_max or recalculating, distinct from
         limits_shortfall_count (which asks "is anything currently short of
         its floor", not "does a floor exist at all"). Every product's own
         floor comes from exactly one of these five settings via
         _minimum_floor, so "none configured" is equivalent to "all five are
         zero" -- checked directly here rather than by scanning products,
-        since it doesn't depend on the current vector (issue #62).
+        since it doesn't depend on the current vector.
         """
         settings = self.settings
         return any(value != 0 for value in (
@@ -3280,7 +3277,7 @@ class Formulation:
             ceiling: you can never be required to supply more of a nutrient
             than is safe. When the cap bites, requirement and safety limit
             are in conflict, which `_conflicts` reports (a result warning,
-            not a score term; #182).
+            not a score term).
 
         drain -- chloride and sodium. Both are mobile ions that leach with
             every irrigation rather than being held by the medium, so their
@@ -3295,7 +3292,7 @@ class Formulation:
         "scaled" here always means the target's baseline times the shared
         feed-strength scale (_feed_strength_scale) -- computed live, not the
         cached number extraction froze in at whatever recipe happened
-        to be loaded when extract.py last ran. That cached
+        to be loaded when the data was last extracted. That cached
         number is only ever right by coincidence (when this recipe's N_Abs
         happens to match the one extraction was run against); every other
         recipe silently got every nutrient's floor scaled by the wrong
@@ -3317,7 +3314,7 @@ class Formulation:
 
     def _conflicts(self, parameters: dict) -> list[dict]:
         """
-        Nutrients whose scaled floor a ceiling has clipped (issue #182).
+        Nutrients whose scaled floor a ceiling has clipped.
 
         Replaces the score's conflict nudge (`nudge.conflict.*`): the
         condition depends only on parameters, never on a dose vector, so as a
@@ -3350,7 +3347,7 @@ class Formulation:
 
     def _dump_point(self, ppm: dict, ppm_high: dict, proportions: dict,
                     parameters: dict) -> dict | None:
-        """`reporting.dump_point` for this recipe (issue #182): reservoir
+        """`reporting.dump_point` for this recipe: reservoir
         volumes of RO or half-strength-feed top-off before the root-zone Na
         or Cl maximum. None when the layer set no `Reservoir_Report` or the
         recipe has no RO product."""
@@ -3375,7 +3372,7 @@ class Formulation:
         analyses of Foliage Pro and FloraNova Grow -- calcium, for
         instance, is annotated "MSU: 50% of N, Purdue: 80-140ppm".
 
-        `terms`, if given (M6's opt-in breakdown -- see evaluate()'s
+        `terms`, if given (the opt-in breakdown -- see evaluate()'s
         docstring), gets one ("quality.<...>", value) tuple appended per
         term as it's computed, in the same order it's added to `total` --
         purely additional bookkeeping, `total` itself is built exactly as
@@ -3408,7 +3405,7 @@ class Formulation:
             terms.append(("quality.target.n_abs", value))
         total += value
 
-        # Predicted EC band (#169): the low-water mix against EC_Min, the
+        # Predicted EC band: the low-water mix against EC_Min, the
         # high-water mix against EC_Max (null = no floor / no ceiling).
         if ec is not None:
             value = errors.band_error(
@@ -3487,9 +3484,9 @@ class Formulation:
         ideal expresses a preference about the typical mix, not a constraint
         the extremes must also satisfy.
 
-        Weights resolve from the live `parameters` table by name (issue #68)
+        Weights resolve from the live `parameters` table by name
         -- `block["range_weight"]`/`["ideal_weight"]` are `data/ratio_blocks
-        .json`'s cache, frozen at whatever moment `extract.py` last ran, and
+        .json`'s cache, frozen at whatever moment the data was last extracted, and
         silently go stale the moment a later `data/defaults.json`/override
         edit changes the same-named weight (confirmed live: the five wide
         blocks' `*_Ideal_Ratio_W` had all moved 0.0 -> 0.01 in
@@ -3573,7 +3570,7 @@ class Formulation:
         """
         One of a block's three bounds (min/ideal/max), live-resolved.
 
-        Same rule the two weights already follow (issue #68): a bound that
+        Same rule the two weights already follow: a bound that
         names a parameter reads it from the live table, and `block[key]` is
         only the fallback for a bound with no name -- a hand-entered constant
         like Ca:N's 0.6, or any block extracted before the name was recorded.
@@ -3582,13 +3579,13 @@ class Formulation:
         min/ideal/max are looked up by name (HCO3_Min/HCO3_Ideal/HCO3_Max) so they track
         whatever data/defaults.json (or an override layer) currently says,
         rather than the frozen literal cached in data/ratio_blocks.json.
-        Pre-`4544e12` these were raw values divided by HCO3_Capacity so a
+        Before that carbonate-balance rework these were raw values divided by HCO3_Capacity so a
         raw batch total could be compared against a residual intent; that
         scheme is gone -- scoring now substitutes chemistry.py's own
         carbonate-equilibrium residual directly, and the thresholds are
         plain residual ppm (15/37/60 as of 2026-09-21). The named lookup
         still matters because the cached ratio_blocks.json numbers go stale
-        the moment defaults.json's values change, exactly the way #68's
+        the moment defaults.json's values change, exactly the way the
         weights did.
         """
         name = block.get(f"{key}_name")
@@ -3649,7 +3646,7 @@ class Formulation:
         """
         Minimize_Sqz: the squeeze-sum denominator of the minimize-pressure
         shaper term below. Factored out so this and Formulation.evaluate()'s
-        own live parameter refresh (issue #67) share one implementation
+        own live parameter refresh share one implementation
         rather than recomputing the same comprehension twice.
         """
         return sum(
@@ -3710,8 +3707,8 @@ class Formulation:
                 # An intentionally empty group (every member's raw dial is 0,
                 # read from the unmasked raw dials for both kinds -- the
                 # acid group's `proportions` are post-normalization) costs
-                # nothing, issue #195. The solver legitimately drops every
-                # buffer once nothing rewards HCO3 (#179), and the old
+                # nothing. The solver legitimately drops every
+                # buffer once nothing rewards HCO3, and the old
                 # constant errors.BIG for that state hid every real Score
                 # movement. A 0.0 entry is still recorded so the breakdown's
                 # key set doesn't change when a group empties.
@@ -3744,7 +3741,7 @@ class Formulation:
         # and 1, i.e. L-Max is quadratic, L-0 linear), independently of each
         # other. Where a straddling dose actually settles is the balance
         # point between the two curves. Limits_W_0 is itself always
-        # Limits_W_Max / Limits_W_0_Divisor -- RunTheSolver only ever
+        # Limits_W_Max / Limits_W_0_Divisor -- the ladder only ever
         # escalates Limits_W_Max directly (see Driver._limits_step/
         # limits_weight), never Limits_W_0 itself, so it's computed here
         # rather than read as its own parameter: spec.json only ever holds
@@ -3754,7 +3751,7 @@ class Formulation:
         # tracking Limits_W_Max. _apply_minimum's own docstring already
         # described this as the soft-mode alternative to hard-limits'
         # zero-cliff; this had never actually been implemented until found
-        # 2026-09-02 (issue #27) -- Formulation._shapers_external previously
+        # 2026-09-02 -- Formulation._shapers_external previously
         # had no such term at all, so escalating Limits_W_Max never touched
         # the objective.
         limits = self._limits_shaping(parameters)
@@ -3797,7 +3794,7 @@ class Formulation:
         # product (Expert Plant Food, LEAFY-100-ACID) should decrease
         # count/squeeze, but the previously-inverted term instead
         # increased, i.e. the port was actively penalizing exactly the
-        # kind of easy drop it's supposed to reward. Issue #41.
+        # kind of easy drop it's supposed to reward.
         minimize_weight = parameters.get("Minimize_W", 0.0)
         if minimize_weight:
             squeeze = self._minimize_squeeze(proportions, parameters)
@@ -3843,7 +3840,7 @@ class Formulation:
 
         return total
 
-    # -- batched evaluation (issue #21) -------------------------------------
+    # -- batched evaluation -------------------------------------
     #
     # evaluate_batch() and everything below it are additive: evaluate()
     # above is completely unchanged, and nothing here is called from it.
@@ -3851,8 +3848,7 @@ class Formulation:
     # coupling as evaluate() -- but every product/nutrient/ratio-block loop
     # below runs ONCE across a whole population (N individuals) instead of
     # once per individual, with each iteration's leaf values now (N,) numpy
-    # arrays instead of Python floats. See docs/issues/
-    # 21-evaluate-vectorization-candidate.md and CLAUDE.md's issue #21.
+    # arrays instead of Python floats.
     #
     # A recurring theme below, worth stating once: most of the branching in
     # evaluate()'s call graph is on a STATIC per-nutrient/per-product tag
@@ -4015,8 +4011,8 @@ class Formulation:
                                        members: list, parameters: dict,
                                        target, n: int) -> dict[str, np.ndarray]:
         """
-        Numpy sibling of _static_remainder_shares -- same rule (issues
-        #48/#49/#50), vectorized over a batch of n individuals. is_enabled/
+        Numpy sibling of _static_remainder_shares -- same rule,
+        vectorized over a batch of n individuals. is_enabled/
         is_static are per-recipe flags, not batch-varying (see
         _proportions_batch's own docstring), so the static/free grouping
         itself is scalar; only the raw values (and the derived
@@ -4058,8 +4054,8 @@ class Formulation:
         _raw_proportions` as a side effect (read later by
         _shapers_external), the batch path returns it explicitly instead of
         writing instance state: this method can run interleaved with
-        ordinary evaluate() calls on the same Formulation (e.g. once
-        solver.py's Phase 2 wiring lands, ConvergenceMonitor's scalar
+        ordinary evaluate() calls on the same Formulation (e.g.
+        solver.py's ConvergenceMonitor scalar
         evaluate() and the batched objective both run against one Driver's
         Formulation within the same search), and instance-attribute
         mutation would let one clobber the other's state.
@@ -4078,7 +4074,7 @@ class Formulation:
         out = dict(raw)
 
         buffers = [p for p in self.products if p.kind == "buffer"]
-        # Issue #140: same raw-vs-frozen swap as the scalar _proportions.
+        # Same raw-vs-frozen swap as the scalar _proportions.
         out.update(self._static_remainder_shares_batch(
             raw, buffers, parameters,
             raw.get(self._buffer_total_product.name,
@@ -4088,7 +4084,7 @@ class Formulation:
         out.update(self._static_remainder_shares_batch(
             raw, acids, parameters, 1.0, n))
 
-        # Static/free split -- see _proportions' docstring (issues #48/#49).
+        # Static/free split -- see _proportions' docstring.
         base_waters = [p for p in self.products if p.is_base_water]
         out.update(self._static_remainder_shares_batch(
             raw, base_waters, parameters, 1.0, n))
@@ -4172,7 +4168,7 @@ class Formulation:
                 doses[product.name] = np.zeros(n)
                 continue
 
-            # Scalar parity (issue #140): the P_Buffer_Total pseudo-product
+            # Scalar parity: the P_Buffer_Total pseudo-product
             # is never dispensed -- no dose entry at all.
             if product.kind == "buffer_total":
                 continue
@@ -4227,9 +4223,9 @@ class Formulation:
             if (nutrient == "HCO3" and product.is_supplemental_water
                     and not parameters.get(
                         BUFFER_INCLUDE_SUPPLEMENTARY_WATER, False)):
-                # Issue #108, matching _add_water's scalar sibling above.
+                # Matching _add_water's scalar sibling above.
                 continue
-            # Nitrate ion -> nitrate-N, matching _add_water (issue #187).
+            # Nitrate ion -> nitrate-N, matching _add_water.
             basis = (chemistry.NITRATE_N_PER_NITRATE_ION
                      if nutrient == "NO3" else 1.0)
             totals[nutrient] = totals[nutrient] + average * share * dilution * basis
@@ -4240,7 +4236,7 @@ class Formulation:
 
         if pH_block is not None and "HCO3" in totals:
             carbon = self._water_carbon_args(product, share, parameters)
-            # Multi-ion ionic strength, matching _add_water (issue #84).
+            # Multi-ion ionic strength, matching _add_water.
             if carbon["include_in_acid"]:
                 pH_block.add_ionic(
                     **self._water_ionic_args(product, share * dilution))
@@ -4289,10 +4285,10 @@ class Formulation:
                          n: int) -> np.ndarray:
         """Size and add the acids. Returns the block's final signed proton
         total (with the acid ions in), so _dose_batch need not recompute it."""
-        # The acids' own ions in one extra pass, matching _add_acids (#204),
-        # with their sulfate and phosphate for the ion pairs (#205).
+        # The acids' own ions in one extra pass, matching _add_acids,
+        # with their sulfate and phosphate for the ion pairs.
         # Sizing reads the final-state strength and pairs; the as-added ions
-        # use the as-added strength (see _add_acids, #207).
+        # use the as-added strength (see _add_acids).
         demand = pH_block.demand
         strength = pH_block.ionic_strength_as_added
         sizing_strength = pH_block.ionic_strength
@@ -4357,7 +4353,7 @@ class Formulation:
                 totals[element] = totals[element] + contribution
                 low[element] = low[element] + contribution
                 high[element] = high[element] + contribution
-            # #216: an unlabelled Zn / Mo impurity widens the high end only.
+            # An unlabelled Zn / Mo impurity widens the high end only.
             for element, ppm in self._acid_impurity_ppm(
                     product, doses[product.name], final_litres).items():
                 if element in high:
@@ -4550,7 +4546,7 @@ class Formulation:
                                   n: int) -> np.ndarray:
         """Batched sibling of _ratio_block_errors() -- see its docstring
         for why weights resolve from `parameters` rather than the block's
-        own cached value (issue #68)."""
+        own cached value."""
         aggregations = {"low": low, "avg": totals, "high": high}
         total = np.zeros(n)
 
@@ -4616,7 +4612,7 @@ class Formulation:
     def _toxic_actual(self, nutrient: str, high: dict, parameters: dict) -> float:
         """
         The concentrate-basis actual value the toxicity ceiling is checked
-        against. Extracted from _nudges' loop body (issue #90) so the GUI's
+        against. Extracted from _nudges' loop body so the GUI's
         Toxic Levels tab can call the identical code path the score itself
         uses, rather than a second implementation of it -- the same
         reasoning _block_value already gets for RatioRow (fertz_gui/rows.py).
@@ -4771,7 +4767,7 @@ class Formulation:
 
     def count_active_batch(self, doses: dict[str, np.ndarray], n: int) -> np.ndarray:
         """Batched sibling of count_active() -- same supplemental-water
-        exclusion, issue #40 (now via is_supplemental_water, issue #85, not
+        exclusion (now via is_supplemental_water, not
         a hardcoded name-set). Feeds the live Bounce ceiling penalty
         (evaluate_batch's shapers), so this exclusion isn't just cosmetic
         logging -- an unfiltered count here miscounts the Bounce penalty
@@ -4810,7 +4806,7 @@ class Formulation:
                 positive = denom > 0
                 safe_denom = np.where(positive, denom, 1.0)
                 value = weight * np.log(1 / safe_denom) ** 2
-                # Empty group (every raw dial 0) costs nothing, issue #195 --
+                # Empty group (every raw dial 0) costs nothing --
                 # see the scalar _shapers_external.
                 total = total + np.where(
                     empty, 0.0, np.where(positive, value, errors.BIG))
@@ -4837,7 +4833,7 @@ class Formulation:
         count = self.count_active_batch(doses, n)
 
         # count/squeeze, not squeeze/count -- see _shapers_internal's
-        # matching comment (issue #41) for the confirmed sign-reversal
+        # matching comment for the confirmed sign-reversal
         # this fixes.
         minimize_weight = parameters.get("Minimize_W", 0.0)
         if minimize_weight:
@@ -4879,10 +4875,10 @@ class Formulation:
         Products actually dispensed (Total_Count).
 
         Excludes every supplemental-water dose (is_supplemental_water,
-        issue #85 -- was a hardcoded EXTRA_WATER_PRODUCTS name-set),
-        matching MakeBitMask's own scope: those top-up water rows sat
+        which replaced a hardcoded EXTRA_WATER_PRODUCTS name-set),
+        matching the original's scope: those top-up water rows sat
         outside it too, so it never counted them either. See bitmask()'s
-        docstring for the fuller account; issue #40.
+        docstring for the fuller account.
         """
         return sum(1 for name, value in doses.items()
                    if not (self.by_name.get(name)
@@ -4891,18 +4887,18 @@ class Formulation:
 
     def bitmask(self, doses: dict[str, float]) -> int:
         """
-        Which products are active, as an integer (MakeBitMask).
+        Which products are active, as an integer.
 
         The solver watches this: when it changes, the search has moved to a
         structurally different formulation rather than merely adjusting one,
         and its convergence tracking resets.
 
-        Excludes every supplemental-water row (is_supplemental_water, issue
-        #85): the original MakeBitMask only covered the ordinary product
+        Excludes every supplemental-water row (is_supplemental_water):
+        the original only covered the ordinary product
         rows, so those top-up water rows never got a bit at all -- not
-        merely a bit that's always 0, but no BitPower slot reserved for
+        merely a bit that's always 0, but no bit slot reserved for
         them either.
-        Confirmed live, 2026-09-04 (issue #40): a batch solve's one bitmask
+        Confirmed live, 2026-09-04: a batch solve's one bitmask
         "reaction" for LEAFY-100-ACID was a residual-water dose crossing zero,
         not a real formulation change -- Q/M/S were identical to six decimals
         before and after, but the wider (unfiltered) mask still flagged it as

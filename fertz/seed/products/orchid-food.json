@@ -8,7 +8,7 @@
   "bounce_name": "Bounce_Orchid_Food",
   "chemistry": {
     "blend_titration": {
-      "basis": "Provisional mass-basis charge-balance reconstruction of phosphate and ammonium from Schultz Orchid Food 20-20-15 (SPF70600; no density assumption needed -- mg-dosed, mass % is direct); reference_bound_protons=1.971413 is within 1.5% of H2PO4- with no further declared ion needed to close the residual. The balance uses only K+, NH4+ (3.8% N), NO3- (4.2% N) and phosphate: (K + NH4 - NO3)/P = 1.028587 negative charge per phosphate, so reference = 3 - 1.028587 (#200 recomputed it exactly). No metal, sulfate or chelate term enters, so it does not depend on the ingredient record. The user's container (2026-10-11) sources Fe from iron sulfate; the archived whatsinproducts ingredient record (Iron(III) EDTA, Mn/Zn EDTA, diammonium phosphate, urea phosphate, potassium nitrate, urea, copper sulfate, boric acid, diammonium molybdate) is a different formulation, so its phosphate sources are no longer evidence for this bottle. FeSO4 is charge-neutral as Fe2+ + SO4(2-) (0.0000582 mol Fe/g); counting the sulfate without Fe2+ would raise the reference by 0.0413, and Fe2+ oxidation/precipitation as Fe(OH)3 could release up to 2 H+/Fe, the same 0.0413 bound-proton equivalent (2.1%), not modeled. Regulatory analyses (SD 2020, CT 2024) match the record's NPK and micro guarantees but do not quantify the phosphate sources, so the residual remains provisional. Urea (12% of the 20% N) is non-titratable over pH 4.5-8.0 and is deliberately omitted, not zeroed by oversight. The #198 composition_evidence (assays, prior, uptake 2-8 %) scales the species with their anchor nutrients and does not move this reference; its titration band adds the Fe2+ term.",
+      "basis": "Provisional mass-basis charge-balance reconstruction of phosphate and ammonium from Schultz Orchid Food 20-20-15 (SPF70600; no density assumption needed -- mg-dosed, mass % is direct); reference_bound_protons=1.971413 is within 1.5% of H2PO4- with no further declared ion needed to close the residual. The balance uses only K+, NH4+ (3.8% N), NO3- (4.2% N) and phosphate: (K + NH4 - NO3)/P = 1.028587 negative charge per phosphate, so reference = 3 - 1.028587 (recomputed exactly). No metal, sulfate or chelate term enters, so it does not depend on the ingredient record. The user's container (2026-10-11) sources Fe from iron sulfate; the whatsinproducts ingredient record (Iron(III) EDTA, Mn/Zn EDTA, diammonium phosphate, urea phosphate, potassium nitrate, urea, copper sulfate, boric acid, diammonium molybdate) is a different formulation, so its phosphate sources are no longer evidence for this bottle. FeSO4 is charge-neutral as Fe2+ + SO4(2-) (0.0000582 mol Fe/g); counting the sulfate without Fe2+ would raise the reference by 0.0413, and Fe2+ oxidation/precipitation as Fe(OH)3 could release up to 2 H+/Fe, the same 0.0413 bound-proton equivalent (2.1%), not modeled. Regulatory analyses (SD 2020, CT 2024) match the record's NPK and micro guarantees but do not quantify the phosphate sources, so the residual remains provisional. Urea (12% of the 20% N) is non-titratable over pH 4.5-8.0 and is deliberately omitted, not zeroed by oversight. The composition_evidence (assays, prior, uptake 2-8 %) scales the species with their anchor nutrients and does not move this reference; its titration band adds the Fe2+ term.",
       "included": true,
       "sources": [
         "https://www.schultz.com/products/plant-food/orchid-food",
@@ -78,7 +78,7 @@
       "assays": [
         {
           "sample": "Fert24-028",
-          "source": "docs/sources/ct-caes-tb41-fertilizer-2024.pdf",
+          "source": "Connecticut Agricultural Experiment Station Technical Bulletin 41 (2024)",
           "values": {
             "B": 0.0002,
             "Cu": 0.0006,
@@ -94,7 +94,7 @@
         },
         {
           "sample": "20N009433",
-          "source": "docs/sources/sd-danr-fertilizer-annual-report-2020.pdf",
+          "source": "South Dakota DANR 2020 fertilizer annual report",
           "values": {
             "B": 0.0002,
             "Cu": 0.0007,
@@ -109,7 +109,7 @@
         },
         {
           "sample": "0989-0032",
-          "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0989-0032)",
+          "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21 (WSDA registration 0989-0032)",
           "values": {
             "Mo": 6.58e-06,
             "Zn": 0.000802
@@ -123,7 +123,7 @@
       }
     },
     "titration": {
-      "basis": "Low = record reference 1.971413. High adds Fe2+ oxidation/precipitation as Fe(OH)3, up to 2 H+ per Fe from the container's iron sulfate: 2 x 0.00325 / 55.845 / 0.002818514587 = 0.041296 bound protons (#200).",
+      "basis": "Low = record reference 1.971413. High adds Fe2+ oxidation/precipitation as Fe(OH)3, up to 2 H+ per Fe from the container's iron sulfate: 2 x 0.00325 / 55.845 / 0.002818514587 = 0.041296 bound protons.",
       "reference_bound_protons": {
         "phosphate": {
           "high": 2.0127089902966384,
@@ -184,7 +184,7 @@
       }
     },
     "note": "WSDA registrant-reported Schultz Orchid Food (registration 0989-0032); '<' = reporting limit (0 low, the limit high). No source reports Al.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0989-0032)"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21 (WSDA registration 0989-0032)"
   },
   "is_fe_chelate": false,
   "is_trace": false,

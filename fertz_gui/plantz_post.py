@@ -1,7 +1,7 @@
 """
-Issue #211 (plantz #188 step 7): EXPORT sends the mixing sheet's data to the
-plantz app's Fertilizer tab. Since #223 (the user, 2026-11-26) EXPORT writes no
-.html or .json file, and since #226 it sends no html either: plantz renders
+EXPORT sends the mixing sheet's data to the plantz app's Fertilizer tab.
+EXPORT writes no .html or .json file and sends no
+html either (the user 2026-11-26): plantz renders
 the sheet from the snapshot (rows, stages, ec, notes, concentrate).
 
 No Qt here: app.py's EXPORT handler runs `post_export` in a worker thread
@@ -13,10 +13,10 @@ Posting is off by default. Target and key come from the environment:
 - FERTZ_PLANTZ_URL: plantz's base URL. No default: unset or empty turns
   posting off and the EXPORT control stays disabled.
 - FERTZ_PLANTZ_KEY: the same value as plantz's PLANTZ_FERTZ_KEY. Both can
-  live as Windows user variables (#211). A fertz started from WSL does not
+  live as Windows user variables. A fertz started from WSL does not
   inherit Windows variables, so when the process environment lacks one under
   WSL, `plantz_target` reads the Windows user variable through powershell.exe
-  (#225; ~0.5 s per variable, so callers resolve it off the GUI thread).
+  (~0.5 s per variable, so callers resolve it off the GUI thread).
   Key still unset or empty: nothing is sent and the caller says so.
 
 Strict JSON (allow_nan=False): plantz stores the snapshot under SQLite's
@@ -89,7 +89,7 @@ def plantz_target(env: Mapping[str, str] | None = None,
                   under_wsl: bool | None = None) -> tuple[str, str]:
     """(base URL without a trailing slash, key); each is "" when unset.
     Under WSL, a value missing from `env` is read from the Windows user
-    variable of the same name (#225). May block ~0.5 s per variable: call
+    variable of the same name. May block ~0.5 s per variable: call
     it off the GUI thread."""
     env = os.environ if env is None else env
     wsl = running_under_wsl(env) if under_wsl is None else under_wsl
@@ -105,7 +105,7 @@ def plantz_target(env: Mapping[str, str] | None = None,
 
 
 def concentrate_block(formulation, result) -> dict[str, Any]:
-    """Issue #226: the report plantz's sheet reads as `snapshot["concentrate"]`
+    """The report plantz's sheet reads as `snapshot["concentrate"]`
     (fertz/concentrate.py). Slow (seconds: it reruns the pH block per factor
     and target), so call it off the GUI thread. A failure is reported in the
     block, not raised: the export still goes out and the sheet says why it has
@@ -127,8 +127,8 @@ def export_payload(recipe: str, title: str, snapshot: dict[str, Any],
                    concentrate: dict[str, Any] | None = None,
                    exported_at: datetime | None = None) -> dict[str, Any]:
     """The body plantz stores: the .json snapshot plus what the sheet is
-    rendered from (rows, stages, ec, notes, and the #226 concentrate block).
-    No html: plantz renders the sheet (#226). `exported_at` carries this
+    rendered from (rows, stages, ec, notes, and the concentrate block).
+    No html: plantz renders the sheet. `exported_at` carries this
     machine's UTC offset (plantz refuses a timestamp without one)."""
     moment = (exported_at or datetime.now()).astimezone()
     body = {**snapshot, "rows": rows, "stages": list(stages or []),

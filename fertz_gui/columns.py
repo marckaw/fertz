@@ -40,7 +40,8 @@ class ColumnSpec:
 
     set: Setter | None = None
     """None means read-only, full stop -- `flags()` will not offer an editor.
-    M2 registers no setters; M4/M5 add them without touching the model."""
+    The first grids registered no setters; editable ones were added without
+    touching the model."""
 
     editable: Callable[[Any], bool] | None = None
     """row -> whether *this* cell of an otherwise-settable column may be
@@ -49,9 +50,9 @@ class ColumnSpec:
     sometimes a row property rather than a column-wide constant -- the
     parameters panel's one "value" column is editable for a plain stored
     parameter but not for a derived one, where the only sanctioned way in is
-    the explicit right-click "override with a literal" action (M4.3), never
+    the explicit right-click "override with a literal" action, never
     a plain double-click. `None` means "editable whenever `set` is not
-    None," the M2/early-M4 default."""
+    None," the original default."""
 
     dirty: Callable[[Any], bool] | None = None
     """row -> whether this cell holds an unsaved edit. Rendered as bold text
@@ -67,11 +68,11 @@ class ColumnSpec:
 
     fmt: str | Callable[[Any], str] = "{:.4f}"
     """Either a fixed format string or a `row -> format string` callable --
-    same static-or-callable shape as `tone`/`editable` below, added (M9.5)
+    same static-or-callable shape as `tone`/`editable` below, added
     for columns where precision is a property of the row rather than the
     column: one shared "Min"/"Low"/"Avg"/... column on the Nutrients panel
     carries a different nutrient (and a different natural precision, per a
-    live read of the sheet's own per-nutrient number formats) on every row."""
+    live read of the original's own per-nutrient number formats) on every row."""
 
     tone: str | Callable[[Any], str] = "output"
     """input | toggle | output | benchmark | section | plain.
@@ -79,21 +80,21 @@ class ColumnSpec:
     Either a fixed tone or a `row -> tone` callable, because whether a cell
     is an input or an output is often a property of the row rather than the
     column: a derived parameter reads as output while the one beside it is
-    an editable input. The same hook is what will render M4's "overridden"
-    amber, so it is worth having before there is anything to override."""
+    an editable input. The same hook serves the "overridden"
+    amber, so it was worth having before there was anything to override."""
 
     group: str = ""
     """Header band this column belongs to, e.g. "Switches" or "Error/%".
-    Purely visual grouping; the sheet does the same thing with its row-1
+    Purely visual grouping; the original does the same thing with its
     spanning headers."""
 
     live: bool = False
-    """Repaint this column on every streamed Result (M3). Marking only the
+    """Repaint this column on every streamed Result. Marking only the
     computed columns keeps a live tick to a handful of cells and stops an
     editable cell flickering under the cursor mid-edit."""
 
     heat: Callable[[Any], float] | None = None
-    """row -> 0..1, standing in for the sheet's conditional formatting."""
+    """row -> 0..1, standing in for the original's conditional formatting."""
 
     tooltip: Callable[[Any], str] | None = None
     choices: Callable[[Any], list] | None = None
@@ -122,7 +123,7 @@ class ColumnSpec:
     string* from `get` (so `Qt.DisplayRole` renders "TRUE"/"FALSE" rather
     than a numeric-looking "True"/"False") while the editor delegate's
     runtime type-detection (`delegates.EditorDelegate.createEditor`) needs
-    the real bool/float to pick the right widget -- issue #118. Set this
+    the real bool/float to pick the right widget. Set this
     only when `get`'s value is a display-only stand-in for something with a
     different underlying type."""
 

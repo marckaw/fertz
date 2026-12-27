@@ -1,4 +1,4 @@
-"""Focused invariants for the signed proton-component model (issue #71)."""
+"""Focused invariants for the signed proton-component model."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def check(condition, label):
 
 def phosphate_self_ph(proton_series, strength=0.0):
     """The pH at which a phosphate species's own average bound-proton count
-    equals its own reference_bound_protons (issue #158's plausibility screen)."""
+    equals its own reference_bound_protons: the plausibility screen."""
     def residual(pH):
         return (chemistry._proton_series_bound_scalar(proton_series, pH, strength)
                 - proton_series["reference_bound_protons"])
@@ -129,7 +129,7 @@ def main() -> int:
     passed &= check(not ({"Ka", "pKa", "proton_form"} & copper.keys()),
                     "unsupported copper proton term is absent")
 
-    # Issue #80: bicarbonate has one thermodynamic 25 C pKa source, never
+    # Bicarbonate has one thermodynamic 25 C pKa source, never
     # four chemically meaningless copies keyed to a salt or water row.
     bicarbonate_slugs = ("nahco3", "khco3", "tap-h2o", "ro-h2o")
     raw_bicarbonate = [product(slug)["chemistry"]["proton_components"][0]
@@ -176,9 +176,9 @@ def main() -> int:
             chemistry.resolve_chemistry({"proton_components": [component]}, constants)
         except ValueError:
             symbolic_rejected.append(True)
-    # Issue #112: HCO3_pKa is now a plain Python physical constant
+    # HCO3_pKa is now a plain Python physical constant
     # (fertz.model.HCO3_PKA), not a spec-derived or ParameterSet-resolved
-    # value -- it never has an Excel defined name to extract, is never a
+    # value -- it was never a named value in the original, is never a
     # data/scalars.json entry, and (having no route into ParameterSet at
     # all) can never collide with a default/override the way the old
     # `Formulation.constants`/`"constant": true` mechanism had to guard
@@ -194,7 +194,7 @@ def main() -> int:
                     "symbolic constants validate and HCO3_pKa "
                     "resolves as a fixed Python constant, not spec data")
 
-    # Issue #77: Agsil is defined by its oxide analysis, with the SiO2
+    # Agsil is defined by its oxide analysis, with the SiO2
     # centers carrying a coupled two-step silicate series.  The two static
     # ion groups bookkeep the measured K equivalents without claiming that
     # all final silicate charge is monovalent.
@@ -283,7 +283,7 @@ def main() -> int:
     passed &= check(abs(low) < 1e-6 and close(high, -1.0, rel=0, abs_=2e-7),
                     "two-state limiting behavior")
 
-    # Issue #73: Davies is the named 25 C model.  Check all reference
+    # Davies is the named 25 C model.  Check all reference
     # strengths explicitly, including neutral, monovalent, and divalent
     # species, rather than only relying on charge-power symmetry.
     def davies(strength, charge):
@@ -362,7 +362,7 @@ def main() -> int:
                     and component_batch[0] == 0.0,
                     "new structured components retain scalar/batch equivalence")
 
-    # Issue #74: all pure titrated acids use one ordered, activity-aware
+    # All pure titrated acids use one ordered, activity-aware
     # release chain.  HCl is the zero-equilibrium-step base case.
     hcl = product("hcl")["chemistry"]
     h2so4 = product("h2so4-60-3")["chemistry"]
@@ -373,7 +373,7 @@ def main() -> int:
     passed &= check(all(close(got.molarity, expected, rel=3e-5)
                         for got, expected in zip(
                             stock_properties,
-                            (10.0225, 9.2372, 12.2926, 17.4251))),  # H3PO4 76 % (#217)
+                            (10.0225, 9.2372, 12.2926, 17.4251))),  # H3PO4 76 %
                     "acid stocks derive all four documented molarities")
     try:
         derive_acid_stock({"formula": "HCl"})
@@ -536,7 +536,7 @@ def main() -> int:
                     "production acid data has explicit chains and no legacy tags")
 
     acid_fixture = json.loads(Path(
-        "tests/fixtures/issue74-phreeqc-reference.json").read_text())
+        "tests/fixtures/sulfuric-acid-phreeqc-reference.json").read_text())
     fixture_tolerance = acid_fixture["tolerance_relative"]
     for family, acid in (("sulfate", h2so4), ("phosphate", h3po4)):
         for row in acid_fixture[family]:
@@ -582,7 +582,7 @@ def main() -> int:
     passed &= check(close(sum(alpha), 1.0),
                     "carbonate fractions conserve inorganic carbon")
 
-    # The block's ionic strength is the final-state fixed point (#207): the
+    # The block's ionic strength is the final-state fixed point: the
     # carbonate the water carries adds its own HCO3-, so the hand balance is
     # evaluated at the strength the block reports.
     state = chemistry.carbonate_state(
@@ -636,7 +636,7 @@ def main() -> int:
     concentrated.add_water_carbon(**water_args)
     diluted.add_water_carbon(**water_args)
     # Halving the concentration also moves the final ionic strength (the
-    # carbonate species are part of it, #207), so the residual halves to
+    # carbonate species are part of it), so the residual halves to
     # within the activity shift (0.2 % at I = 1e-4), not exactly.
     passed &= check(close(diluted.hco3_residual["avg"],
                           concentrated.hco3_residual["avg"] / 2.0, rel=5e-3),
@@ -766,7 +766,7 @@ def main() -> int:
                     and liquid_records["foliage-pro"]["included"],
                     "provisional liquid curves are signed, bounded, and batched")
 
-    # Issue #154 follow-up: every formerly excluded blend now carries an
+    # Every formerly excluded blend now carries an
     # explicitly provisional record.  These are regression values for the
     # documented central assumptions, not claims of a measured titration.
     provisional_records = {
@@ -803,7 +803,7 @@ def main() -> int:
     passed &= check(provisional_ok,
                     "all provisional blend curves are pH-bounded and batched")
 
-    # Bottle-specific #154: the central curve must lie halfway between
+    # Bottle-specific: the central curve must lie halfway between
     # independently assembled all-MAP and all-DAP reagent inventories.
     # Label percentages are scenario inventories, not measured assays.
     maxi = product("maxibloom")
@@ -833,7 +833,7 @@ def main() -> int:
         and maxi["composition"]["Mg"] / 24.305 * 32.06 > maxi["composition"]["S"]
         and maxi["composition_high"] is None
         and maxi_record["status"] == "provisional_inferred",
-        "MaxiBloom composition keeps the label S (floor deferred to #198) without inventing an assay ceiling")
+        "MaxiBloom composition keeps the label S (floor deferred) without inventing an assay ceiling")
     resinator = product("resinator")
     density = resinator["density_g_ml"]
     phosphate_ml = liquid_records["resinator"]["species"][0]["moles_per_ml"]
@@ -880,7 +880,7 @@ def main() -> int:
     passed &= check(purity_rejected,
                     "numeric product purity rejects concentration factors above one")
 
-    # Issue #154: mg-dosed solids share the same machinery on a mol/g basis
+    # mg-dosed solids share the same machinery on a mol/g basis
     # (`unit="mg"`, converted to grams internally) -- Orchid Food is the one
     # included solid record so far.
     orchid_record = product("orchid-food")["chemistry"]["blend_titration"]
@@ -894,7 +894,7 @@ def main() -> int:
         and orchid_mg_scalar < 0,
         "mg-dosed blend titration (Orchid Food) matches its mL sibling's shape")
 
-    # Issue #165: a marked carbonate blend species is still a normal coupled
+    # A marked carbonate blend species is still a normal coupled
     # proton series for direct callers, while PHBlock routes its conserved
     # carbon through the full DIC/alkalinity/CO2 boundary exactly once.
     carbonate_species = {
@@ -933,8 +933,8 @@ def main() -> int:
     carbonate_scalar.ionic_total = 0.04
     carbonate_scalar.add_blend_titration(1.0, carbonate_mixed, "mL",
                                           label="Synthetic blend")
-    # The final-state strength includes the blend's carbonate species
-    # (#207), so the attributed share is the contribution at that strength.
+    # The final-state strength includes the blend's carbonate species,
+    # so the attributed share is the contribution at that strength.
     mixed_final = chemistry.blend_titration_contribution(
         1.0, carbonate_mixed, 6.0, carbonate_scalar.ionic_strength, "mL",
         carbonate_scalar.ion_pairs)
@@ -1001,9 +1001,9 @@ def main() -> int:
     passed &= check(len(carbonate_rejected) == len(invalid_carbonate),
                     "invalid carbonate blend-species shapes fail clearly")
 
-    issue165_fixture = json.loads(Path(
-        "tests/fixtures/issue165-phreeqc-reference.json").read_text())
-    for row in issue165_fixture["cases"]:
+    blend_carbonate_fixture = json.loads(Path(
+        "tests/fixtures/blend-carbonate-phreeqc-reference.json").read_text())
+    for row in blend_carbonate_fixture["cases"]:
         for reference, label in ((0.0, "carbonate"), (1.0, "bicarbonate")):
             record = deepcopy(carbonate_record)
             record["species"][0]["proton_series"][
@@ -1019,14 +1019,14 @@ def main() -> int:
                               - row["phreeqc_water_alkalinity_eq_l"])
             passed &= check(
                 close(direct, expected_direct,
-                      rel=issue165_fixture["tolerance_relative"],
+                      rel=blend_carbonate_fixture["tolerance_relative"],
                       abs_=1.1e-5)
                 and close(block.fresh_proton_total, expected_block,
-                          rel=issue165_fixture["tolerance_relative"],
+                          rel=blend_carbonate_fixture["tolerance_relative"],
                           abs_=1.1e-5),
                 f"PHREEQC blend {label} {row['name']}")
 
-    # Issue #154: every included record's phosphate reference_bound_protons
+    # Every included record's phosphate reference_bound_protons
     # is reproducible from the record's own label composition under the
     # documented macro-ion charge balance (declared cations K+/Ca2+/Mg2+/
     # Na+/NH4+ against declared anions NO3-/SO4(2-)/Cl-, residual assigned
@@ -1060,8 +1060,8 @@ def main() -> int:
 
     # Foliage Pro ships the sourced value (2.000, from the label's
     # derived-from naming MAP/MKP as its only phosphate sources) rather than
-    # this residual -- the two are corroborating, not identical.  Issue
-    # #155 completed the modeled label composition, which reproducibly
+    # this residual -- the two are corroborating, not identical.  Completing
+    # the modeled label composition reproducibly
     # moved the residual to 2.0832011126 (4.16% above the sourced value).
     foliage_residual = charge_balance_reference(
         product("foliage-pro")["composition"])
@@ -1074,14 +1074,14 @@ def main() -> int:
         "Foliage Pro's sourced reference (2.000) agrees with its own "
         "composition's charge-balance residual within 5%")
 
-    # Issue #158: a cheap plausibility screen, worth running on any included
+    # A cheap plausibility screen, worth running on any included
     # blend_titration record -- bisect each record's own phosphate
     # proton_series for the pH at which its average bound-proton count equals
     # its own reference_bound_protons ("self-pH"). This surfaces an outlier a
     # bare residual number doesn't visibly flag; the bound here is a wide
     # physical sanity range, not a plausibility judgment, since a genuinely
     # low or high self-pH can be a legitimate feature of one concentrate's
-    # formulation (per #158's finding for FloraNova Grow) rather than a data
+    # formulation, as found for FloraNova Grow, rather than a data
     # error.
     for slug in ("resinator", "floranova-grow", "orchid-food",
                  "floranova-bloom", "foliage-pro"):
@@ -1151,7 +1151,7 @@ def main() -> int:
                     "scalar/batch component equivalence")
 
     fixture = json.loads(Path(
-        "tests/fixtures/issue71-phreeqc-reference.json").read_text())
+        "tests/fixtures/weak-acid-phreeqc-reference.json").read_text())
     for family, component in (("ammonium", NH4),
                               ("phosphate", H2PO4)):
         for row in fixture[family]:
@@ -1162,12 +1162,11 @@ def main() -> int:
                                   rel=2e-2, abs_=2e-7),
                             f"PHREEQC {family} pH {row['pH']:g}")
 
-    # Issue #73: borax's proton_component (see phreeqc-pipeline/, the
-    # PHREEQC_PIPELINE.md-documented toolchain, and this fixture's own
+    # Borax's proton_component against PHREEQC. See this fixture's own
     # "note" field for why the tolerance is much tighter here than the
-    # ammonium/phosphate checks above -- both sides use the identical Ka).
+    # ammonium/phosphate checks above -- both sides use the identical Ka.
     borate_fixture = json.loads(Path(
-        "tests/fixtures/issue73-phreeqc-borate-reference.json").read_text())
+        "tests/fixtures/borate-phreeqc-reference.json").read_text())
     borate_tolerance = borate_fixture["tolerance_relative"]
     for row in borate_fixture["borate"]:
         got = 0.5 + contribution(
@@ -1177,7 +1176,7 @@ def main() -> int:
                               rel=borate_tolerance, abs_=2e-7),
                         f"PHREEQC borate pH {row['pH']:g}")
 
-    # Issue #84: electroneutrality is the one constraint a reported water
+    # Electroneutrality is the one constraint a reported water
     # analysis cannot trade away, which makes it the cheapest screen there is
     # for a column that is not what it claims to be. It is what caught RO
     # H2O's bicarbonate figure standing for dissolved CO2 rather than
@@ -1186,13 +1185,13 @@ def main() -> int:
     # residual among the shipped waters, loose enough not to fire on an
     # honest analysis and far tighter than a mislabelled column can slip
     # through.
-    # Issue #84: fertz's analytical water ionic strength against PHREEQC's
-    # speciated MU for the same analyses (see phreeqc-pipeline/ and this
+    # fertz's analytical water ionic strength against PHREEQC's
+    # speciated MU for the same analyses. See this
     # fixture's own "note" for why the tolerance is loose here and tight for
     # the borate check above -- these are two different quantities, and the
-    # gap between them is what the fixture records).
+    # gap between them is what the fixture records.
     water_fixture = json.loads(Path(
-        "tests/fixtures/issue84-phreeqc-water-ionic-reference.json").read_text())
+        "tests/fixtures/water-ionic-phreeqc-reference.json").read_text())
     water_tolerance = water_fixture["tolerance_relative"]
     by_name = {p["name"]: p for p in store.load_spec(data_dir())["products"]}
     for row in water_fixture["waters"]:
@@ -1219,7 +1218,7 @@ def main() -> int:
                             f"{product['name']} {tag} charge-balances "
                             f"({residual:+.1%})")
 
-    # Issue #197: for a single-compound solid, fraction x mass / molar_mass
+    # For a single-compound solid, fraction x mass / molar_mass
     # must reproduce the moles its composition implies for the anchor
     # element (fraction is the species share of the as-sold mass, purity the
     # assay -- never both for one quantity).  Atomic weights as in the model.
@@ -1258,7 +1257,7 @@ def main() -> int:
 
 
 def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
-    """Issue #204: blend label ions and the acids' own ions."""
+    """Blend label ions and the acids' own ions."""
     passed = True
     # Blend ions: fixed charge per nutrient, phosphate at the record's
     # reference bound protons (1.25 -> 25 % H2PO4-, 75 % HPO4 2-).
@@ -1268,7 +1267,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
     composition = {"K": 0.039098, "K2O": 0.0471, "Ca": 0.040078,
                    "NO3": 0.014007, "N": 0.05, "Urea": 0.02, "Fe": 0.001,
                    "P": 0.030974, "P2O5": 0.07}
-    # Fe 0.001 g/g counts as Fe2+ (#209).
+    # Fe 0.001 g/g counts as Fe2+.
     iron = 0.001 / 55.845
     listed, net = chemistry.blend_listed_ions(composition, record)
     expected = 1e-3 * (1 + 4 + 1 + (0.25 * 1 + 0.75 * 4)) + 4 * iron
@@ -1279,7 +1278,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
                   1e-3 * (1 + 4 + 1 + 1) + 4 * iron)
         and chemistry.blend_ionic_per_gram({"Urea": 0.4, "B": 0.01}, None) == 0,
         "blend ions: fixed nutrient charges, phosphate at its reference state")
-    # #209: the charge the listed ions leave open is an unlisted counter-ion
+    # The charge the listed ions leave open is an unlisted counter-ion
     # at 1 (monovalent) to 2 (divalent) z^2 per equivalent, central 1.5.
     passed &= check(
         close(chemistry.blend_ionic_per_gram(composition, record),
@@ -1288,7 +1287,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
                   expected + charge)
         and close(chemistry.blend_ionic_per_gram(composition, record, fill=2.0),
                   expected + 2 * charge),
-        "blend ions: unlisted counter-ion closes the charge balance (#209)")
+        "blend ions: unlisted counter-ion closes the charge balance")
     # A record's hydroxide and carbonate are not unlisted ions: Ca(OH)2 per
     # mL at density 2, and K2CO3 per gram, both leave zero net charge.
     hydroxide = {"species": [{"moles_per_ml": 4e-3, "proton_form": "direct"}]}
@@ -1304,7 +1303,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
         and close(potash, 1e-3) and abs(potash_net) < 1e-15
         and close(chemistry.blend_ionic_per_gram({"Ca": 0.040078}, hydroxide,
                                                  2.0), 4e-3),
-        "blend ions: record hydroxide and carbonate are not filled (#209)")
+        "blend ions: record hydroxide and carbonate are not filled")
 
     strengths = np.array([0.0, 0.005, 0.02])
     sulfate = chemistry.acid_ionic_per_mole(6.0, strengths, h2so4)
@@ -1349,7 +1348,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
                 for p in blends),
         "LEAFY-100: each dosed blend and acid contributes an ionic row")
     # The first pass is the block replayed without the acids' ionic and
-    # pair rows; the acids are sized at its final-state strength (#207) and
+    # pair rows; the acids are sized at its final-state strength and
     # their ions enter as added at its as-added strength.
     acid_names = {acid.name for acid in acids}
     first_pass = chemistry.PHBlock(block.volume_l, block.pH,
@@ -1374,9 +1373,9 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
                 6.0, pre_acid, acid.chemistry) / block.volume_l, rel=1e-9)
             and close(result.doses[acid.name],
                       final / stock.molarity * 1000.0, rel=1e-9))
-    # Window: PHREEQC mu x 0.96-1.16, the width set at #204 (then 0.0125).
-    # Re-centred for the #220 step 4 re-solve on the #169 fixture's PHREEQC mu
-    # at the recipe's 90 % exchange, 0.01153.
+    # Window: PHREEQC mu x 0.96-1.16, the width first set when mu was 0.0125.
+    # Re-centred after a re-solve on the PHREEQC mu of the EC
+    # fixture at the recipe's 90 % exchange, 0.01153.
     passed &= check(resized and 0.0111 < block.ionic_strength < 0.0134,
                     "LEAFY-100: acid ions from the pre-acid pass, dose from "
                     f"one resize (I = {block.ionic_strength:.4f}, PHREEQC "
@@ -1386,7 +1385,7 @@ def ionic_strength_204_checks(hcl, h2so4, h3po4) -> bool:
 
 def ion_pair_shares(pH, strength, totals) -> dict:
     """Share of each total in each form, from chemistry.ion_pair_state --
-    the quantities the #205 PHREEQC fixture records."""
+    the quantities the ion-pair PHREEQC fixture records."""
     state = chemistry.ion_pair_state(
         pH, strength, totals["calcium"], totals["magnesium"],
         totals["sulfate"], totals["phosphate"], totals["carbon"])
@@ -1418,10 +1417,10 @@ def ion_pair_shares(pH, strength, totals) -> dict:
 
 
 def ion_pair_205_checks(h2so4, h3po4) -> bool:
-    """Issue #205: Ca/Mg ion pairs with phosphate, sulfate and bicarbonate."""
+    """Ca/Mg ion pairs with phosphate, sulfate and bicarbonate."""
     passed = True
     fixture = json.loads(Path(
-        "tests/fixtures/issue205-phreeqc-ion-pairs-reference.json").read_text())
+        "tests/fixtures/ion-pairs-phreeqc-reference.json").read_text())
 
     # The solver against PHREEQC's speciation of three constructed mixes.
     tolerance = fixture["speciation_tolerance_points"] / 100.0
@@ -1598,8 +1597,7 @@ def ion_pair_205_checks(h2so4, h3po4) -> bool:
             f"PHREEQC acid {row['recipe']}: model {gaps[0]:+.2%} fresh, "
             f"{gaps[1]:+.2%} at {row['co2_exchange_fraction']:.0%} exchange"
             + ("" if current else " -- model demand moved since the fixture "
-               "was generated: rerun phreeqc-pipeline/"
-               "generate_issue205_ion_pair_fixture.py and read the gaps"))
+               "was generated: regenerate the PHREEQC fixture and read the gaps"))
         pairs = live.ion_pairs
         acids = {p.name for p in formulation.products if p.kind == "acid"} & {
             kwargs["label"] for method, kwargs in live._calls

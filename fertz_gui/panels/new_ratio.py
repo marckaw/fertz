@@ -1,11 +1,11 @@
 """
-New-ratio-block creation (M17.5). "New ratio..." on the Ratios tab's
-context menu -- the tooling gap that milestone flags: adding a new
+New-ratio-block creation. "New ratio..." on the Ratios tab's
+context menu -- the tooling gap it closes: adding a new
 data/ratio_blocks.json entry was hand-edit-JSON-only before this.
 
 Never re-derives validation: every check happens inside
-fertz.ratio_blocks.add_ratio_block, the same function add_ratio_block.py
-(the CLI) calls -- this dialog is a thin Qt form around it, mirroring how
+fertz.ratio_blocks.add_ratio_block, the same function the command-line tool
+calls -- this dialog is a thin Qt form around it, mirroring how
 Ingredient creation is a mode of the shared Edit Ingredient panel; both it
 and this form use direct fertz.store
 calls. The one exception is the label-uniqueness check surfaced live as

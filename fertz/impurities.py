@@ -1,13 +1,13 @@
-"""Trace-contaminant (impurity metal) data per product (issue #216).
+"""Trace-contaminant (impurity metal) data per product.
 
 A product record may carry an `impurities` block: measured or analog mg/kg of
-the product as dosed for the panel metals (WSDA registrant values from #213).
-It is separate from `composition` (label / dry spec, #198) and from
+the product as dosed for the panel metals (WSDA registrant values).
+It is separate from `composition` (label / dry spec) and from
 `composition_evidence`. It has no solver or scoring effect except Zn and Mo
 (`BAND_ELEMENTS`): an unlabelled Zn or Mo figure enters the nutrient band
 *high* end only (`band_high`, folded in `Formulation._add_dosed`/`_add_acids`);
 a labelled one with an exact-brand registrant value is a
-`composition_evidence` assay instead (#198 stretch rule), and a labelled analog
+`composition_evidence` assay instead (the stretch rule), and a labelled analog
 is display data only.
 
 Schema (mg/kg of the product as dosed; one block per record)::
@@ -19,7 +19,7 @@ Schema (mg/kg of the product as dosed; one block per record)::
         "As": {"high": 10.0, "low": 0.5},
         "Cd": {"high": 1.0, "limit": true, "low": 0.0},
         "Al": {"status": "no_data"}},
-      "note": "...", "source": "docs/sources/..."}
+      "note": "...", "source": "<document name>"}
 
 Entry keys: `low`, `high` (numbers), `limit` (`high` is a reporting limit),
 `source` (overrides the block's), `status` (`no_data`; `non_detect` = not
@@ -27,7 +27,7 @@ detected, limit unknown; `in_composition` = waters only, already modelled). An
 entry has numbers or a status, not both. Every `PANEL` metal needs an entry.
 `delivered` and `describe` are display only; the solver never calls them.
 
-Display caps (#218): `data/trace_caps.json` carries a sourced reference cap per
+Display caps: `data/trace_caps.json` carries a sourced reference cap per
 panel metal (`parse_caps`); a Trace row's High end at or above
 `amber_fraction` of its cap turns amber. Co is not a target: its Trace row
 totals every source (labelled products and waters from the model's own
@@ -366,7 +366,7 @@ MODELLED_CO_TOTAL = "labelled products and waters (no per-source split)"
 
 def _add_modelled_co(report: dict, products, result) -> None:
     """Add Co from the model's own totals and list dosed waters' non-detects
-    as gaps (#218). The total is `ppm_low/high["Co"]`, which every Result
+    as gaps. The total is `ppm_low/high["Co"]`, which every Result
     carries; the per-source list needs a breakdown evaluation (a live-solve
     tick has none, so it shows one lumped entry)."""
     item = report["Co"]

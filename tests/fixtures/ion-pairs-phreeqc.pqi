@@ -1,6 +1,5 @@
-# PHREEQC 3.7.3 reference speciation for issue #205's Ca/Mg ion pairs.
-# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
-# PHREEQC_PIPELINE.md ("Version pinning").
+# PHREEQC 3.7.3 reference speciation for the Ca/Mg ion pairs.
+# Run with phreeqc.dat from the phreeqc3 v3.7.3 tag.
 #
 # fertz/chemistry.py's ion_pair_state models eight pairs (CaH2PO4+,
 # MgH2PO4+, CaHPO4, MgHPO4, CaSO4, MgSO4, CaHCO3+, MgHCO3+) with the

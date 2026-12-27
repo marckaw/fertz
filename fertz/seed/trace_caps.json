@@ -1,6 +1,6 @@
 {
   "amber_fraction": 0.5,
-  "note": "Display reference only (#218): a Trace contaminants High end at or above amber_fraction x cap turns amber. Sourced values, not tuning knobs; no scoring effect. Zn and Mo caps live in the Nutrients table.",
+  "note": "Display reference only: a Trace contaminants High end at or above amber_fraction x cap turns amber. Sourced values, not tuning knobs; no scoring effect. Zn and Mo caps live in the Nutrients table.",
   "metals": {
     "Al": {"cap_ug_l": 5000, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},
     "As": {"cap_ug_l": 100, "basis": "FAO 29 Table 21", "source": "https://www.fao.org/4/t0234e/T0234E06.htm"},

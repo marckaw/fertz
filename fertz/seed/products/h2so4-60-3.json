@@ -24,7 +24,7 @@
       "https://www.ausimm.com/globalassets/insights-and-resources/minerals-processing-toolbox/norfalco_sulfuric_acid_handbook.pdf"
     ],
     "strength_range": {
-      "basis": "Equal-starting-volume dilution of the 93.2 % stock measured by syringe: +/-4 % (the user's +/-3-5 % decision, #198). The 93.2 % assay is a point value in the archived Rooto MSDS (no tolerance), so it adds no width.",
+      "basis": "Equal-starting-volume dilution of the 93.2 % stock measured by syringe: +/-4 % (the user's +/-3-5 % decision). The 93.2 % assay is a point value in the Rooto MSDS (no tolerance), so it adds no width.",
       "rel_high": 0.04,
       "rel_low": -0.04
     }
@@ -125,7 +125,7 @@
       }
     },
     "note": "Analog: min-max over 3 WSDA registrant record(s) of 'Sulfuric' (brand not measured); '<' = reporting limit. No source reports Al. Per kg as dosed, unscaled for dilution (registrant strengths unknown; high side conservative).",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21"
   },
   "is_fe_chelate": false,
   "is_trace": true,

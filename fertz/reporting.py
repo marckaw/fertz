@@ -1,17 +1,17 @@
 """
 Result-level warnings and reservoir guidance shared by the GUI and the mixing
-sheet (issue #182).
+sheet.
 
 Two reports, both text-only (nothing here scores):
 
 - `conflict_text`: a nutrient whose floor, scaled with N_Abs, exceeds its own
   maximum, so the maximum clips the floor. Replaced the score's conflict
-  nudge (`nudge.conflict.*`, removed in #182): it read settings only, never
+  nudge (`nudge.conflict.*`, since removed): it read settings only, never
   steered a dose, and is better shown as a warning.
 - `dump_point` / `dump_point_text`: for a recirculating reservoir topped off
   with RO or half-strength feed, how many reservoir volumes of top-off
   before the root-zone Na or Cl maximum is reached. Zero uptake is assumed
-  (no uptake model; #182), which is the conservative case.
+  (no uptake model), which is the conservative case.
 """
 
 from __future__ import annotations
@@ -27,12 +27,13 @@ RULE_TEXT = (
     "once rooted. With a meter: RO if reservoir EC is above the start EC, "
     "feed if below. Keep reservoir pH 5.5-6.2.")
 
+# Says that the score leaves this out.
 CONFLICT_TOOLTIP = (
     "A nutrient floor scales with N_Abs (floor = value at N_Min x "
     "N_Abs / N_Min) and its maximum caps it. Where the cap is lower than "
     "the scaled floor, the cap wins and the floor shown here is not "
     "reachable: raise the maximum or lower N_Abs. Reported only; the score "
-    "does not include it (issue #182).")
+    "does not include it.")
 
 DUMP_TOOLTIP = (
     "Reservoir volumes of top-off before the root-zone Na or Cl maximum "
@@ -41,7 +42,7 @@ DUMP_TOOLTIP = (
     "Na, Cl of (max - feed) / (ion in the top-off liquid). RO = the RO "
     "water product; half-strength feed = (feed + RO) / 2. Headline uses "
     "the high-water analysis, the bracket the average water. No uptake "
-    "model for other nutrients (issue #182).")
+    "model for other nutrients.")
 
 
 def conflict_list(entries) -> list[dict]:

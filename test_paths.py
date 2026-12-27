@@ -3,7 +3,7 @@ Structural and invariant tests for the model and deterministic solver paths.
 
 These tests cover override chains, water analyses, aggregation behavior, and
 relationships that must hold regardless of the current recipe data. They
-assert contracts and arithmetic rather than retired workbook snapshots.
+assert contracts and arithmetic rather than retired snapshots.
 
     python test_paths.py
 """
@@ -41,19 +41,17 @@ from fertz.solver import (ConvergenceMonitor, CONVERGENCE_SIG_FIGS, Driver,
                           SolveLog,
                           model_significant, pass_fail, score_significant,
                           _ObjectiveProblem, _ThresholdSnapInjection, _ZeroInjection)
-from fertz.workbook_parameters import (RETIRED_WORKBOOK_PARAMETERS,
-                                       WORKBOOK_TO_PYTHON)
 
 DATA = data_dir()
 
-# Derived, not spelled out. Before issue #47's fix, LEAFY-100 (the baseline)
+# Derived, not spelled out. Before the residual layers, LEAFY-100 (the baseline)
 # had its real doses in the baseline defaults themselves, so a bare 3-token
 # chain reproduced them; now that the defaults' own proportions are
 # honestly zeroed, a chain missing its residual loads every dose at zero --
 # exactly the "silently falls back to whatever the baseline/token happens
 # to have" trap resolve_chain()'s own docstring warns about. Hand-written
 # copies of this mapping in three test
-# modules all went stale at once when #47 added two new residual layers, so
+# modules all went stale at once when two new residual layers were added, so
 # it comes from fertz.recipes now, and every fixture below that wants a
 # real, workable formulation goes through this dict rather than spelling a
 # chain out inline.
@@ -73,9 +71,9 @@ def run(name: str, condition: bool, detail: str = "") -> bool:
 def _formula_leaks(obj, path: str = "spec") -> list[str]:
     """Dotted paths of any '='-prefixed string value found anywhere in obj.
 
-    Catches raw Excel formula text landing somewhere other than the
-    "formula" key extract_anchor's own fallback intentionally uses (issue
-    #56 -- extract_products once leaked TEST!AI54's formula into "unit").
+    Catches raw formula text landing somewhere other than the
+    "formula" key extract_anchor's own fallback intentionally uses
+    (extract_products once leaked a cell formula into "unit").
     """
     if isinstance(obj, dict):
         return [p for k, v in obj.items()
@@ -88,18 +86,18 @@ def _formula_leaks(obj, path: str = "spec") -> list[str]:
     return []
 
 
-def _issue76_formulation(*, extra_ro: float = 0.0, rain: float = 0.0,
-                         include_supplementary: bool = False,
-                         include_buffer: bool = False,
-                         ph_down: bool = False,
-                         gallons: float | None = None,
-                         score_hco3: bool = False) -> Formulation:
-    """A controlled real-product water/acid fixture for issue #76, reused
-    for issue #108's independent buffer-side sibling switch
-    (`include_buffer`, default False like its own recipe default).
+def _supplementary_water_formulation(*, extra_ro: float = 0.0, rain: float = 0.0,
+                                     include_supplementary: bool = False,
+                                     include_buffer: bool = False,
+                                     ph_down: bool = False,
+                                     gallons: float | None = None,
+                                     score_hco3: bool = False) -> Formulation:
+    """A controlled real-product water/acid fixture for the acid switch,
+    reused for the independent buffer-side sibling switch.
+    `include_buffer` defaults to False like its own recipe default.
 
-    `score_hco3` re-enables the residual-HCO3 floor and block terms issue
-    #179 switched off (HCO3_Min 15, both block weights 0.01), so the
+    `score_hco3` re-enables the residual-HCO3 floor and block terms that are
+    switched off by default: HCO3_Min 15, both block weights 0.01, so the
     switch-reaches-scoring checks still exercise that plumbing."""
     f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100-ACID"])
     for name, enabled, proportion in (
@@ -150,21 +148,21 @@ def _water_hco3_moles(formulation: Formulation) -> float:
                and source.get("include_in_acid", True))
 
 
-def check_issue76_supplementary_water_acid_toggle() -> bool:
-    """Conservation and switch invariants, independent of cached sheet data."""
-    print("Issue #76 supplementary-water acid toggle")
+def check_supplementary_water_acid_toggle() -> bool:
+    """Conservation and switch invariants, independent of cached data."""
+    print("Supplementary-water acid toggle")
     ok = True
     default = Formulation.load(DATA).parameters()
-    ok &= run("issue #76 default resolves false",
+    ok &= run("acid switch default resolves false",
               default.get(ACID_INCLUDE_SUPPLEMENTARY_WATER) is False)
 
-    base = _issue76_formulation()
+    base = _supplementary_water_formulation()
     base.evaluate(base.initial_vector(), breakdown=True)
-    rain = _issue76_formulation(rain=1.0)
+    rain = _supplementary_water_formulation(rain=1.0)
     rain_result = rain.evaluate(rain.initial_vector(), breakdown=True)
-    off = _issue76_formulation(extra_ro=1.0)
+    off = _supplementary_water_formulation(extra_ro=1.0)
     off_result = off.evaluate(off.initial_vector(), breakdown=True)
-    on = _issue76_formulation(extra_ro=1.0, include_supplementary=True)
+    on = _supplementary_water_formulation(extra_ro=1.0, include_supplementary=True)
     on_result = on.evaluate(on.initial_vector(), breakdown=True)
 
     base_moles = _water_hco3_moles(base)
@@ -196,27 +194,27 @@ def check_issue76_supplementary_water_acid_toggle() -> bool:
               f"raw avg off={off_result.hco3_raw['avg']:.9g}, "
               f"on={on_result.hco3_raw['avg']:.9g}")
 
-    # Issue #161: "ph Down" is now a genuine member of the proton-demand
+    # "ph Down" is now a genuine member of the proton-demand
     # acid group (blended acid_stock, H3PO4 primary + MAP secondary) --
     # it responds to the same supplementary-water acid switch as any other
     # titrated acid, not a special case of its own the way the old
     # HCO3-proportional mechanism was.
-    down_off = _issue76_formulation(extra_ro=1.0, ph_down=True)
-    down_on = _issue76_formulation(extra_ro=1.0, ph_down=True,
-                                   include_supplementary=True)
+    down_off = _supplementary_water_formulation(extra_ro=1.0, ph_down=True)
+    down_on = _supplementary_water_formulation(extra_ro=1.0, ph_down=True,
+                                               include_supplementary=True)
     down_off_result = down_off.evaluate(down_off.initial_vector())
     down_on_result = down_on.evaluate(down_on.initial_vector())
     ok &= run("commercial ph Down doses a finite positive amount as the sole active acid",
               down_off_result.doses["ph Down"] > 0
               and math.isfinite(down_off_result.doses["ph Down"]),
               f"dose={down_off_result.doses['ph Down']:.9g}")
-    ok &= run("ph Down responds to the acid switch the same direction H2SO4 does (issue #76)",
+    ok &= run("ph Down responds to the acid switch the same direction H2SO4 does",
               down_on_result.doses["ph Down"] > down_off_result.doses["ph Down"],
               f"off={down_off_result.doses['ph Down']:.9g}, "
               f"on={down_on_result.doses['ph Down']:.9g}")
 
-    doubled = _issue76_formulation(extra_ro=1.0,
-                                   include_supplementary=True, gallons=10.0)
+    doubled = _supplementary_water_formulation(extra_ro=1.0,
+                                               include_supplementary=True, gallons=10.0)
     doubled_result = doubled.evaluate(doubled.initial_vector())
     acid = "H2SO4 (60.3%)"
     ok &= run("doubling base/supplementary volume doubles acid quantity but not dose per gallon",
@@ -234,22 +232,22 @@ def check_issue76_supplementary_water_acid_toggle() -> bool:
     return ok
 
 
-def check_issue108_buffer_supplementary_water_toggle() -> bool:
-    """The buffer-side sibling switch, independent of #76's acid switch,
+def check_buffer_supplementary_water_toggle() -> bool:
+    """The buffer-side sibling switch, independent of the acid switch,
     and confirmed to reach the ratio-block/toxicity machinery for free
-    (the design decision recorded in docs/issues/108-...): both read the
+    by design: both read the
     same totals/low/high dict _add_water populates, so gating it once at
     the source is the only gate needed."""
-    print("Issue #108 buffer-side supplementary-water toggle")
+    print("Buffer-side supplementary-water toggle")
     ok = True
     default = Formulation.load(DATA).parameters()
-    ok &= run("issue #108 default resolves false",
+    ok &= run("buffer switch default resolves false",
               default.get(BUFFER_INCLUDE_SUPPLEMENTARY_WATER) is False)
 
-    buf_off = _issue76_formulation(extra_ro=1.0, score_hco3=True)
+    buf_off = _supplementary_water_formulation(extra_ro=1.0, score_hco3=True)
     buf_off_result = buf_off.evaluate(buf_off.initial_vector(), breakdown=True)
-    buf_on = _issue76_formulation(extra_ro=1.0, include_buffer=True,
-                                  score_hco3=True)
+    buf_on = _supplementary_water_formulation(extra_ro=1.0, include_buffer=True,
+                                              score_hco3=True)
     buf_on_result = buf_on.evaluate(buf_on.initial_vector(), breakdown=True)
 
     ok &= run("buffer switch off excludes supplementary water's HCO3 from "
@@ -284,9 +282,9 @@ def check_issue108_buffer_supplementary_water_toggle() -> bool:
               f"off={off_breakdown['quality.band.HCO3']:.9g}, "
               f"on={on_breakdown['quality.band.HCO3']:.9g}")
 
-    acid_off_buf_on = _issue76_formulation(extra_ro=1.0, include_buffer=True)
-    acid_on_buf_on = _issue76_formulation(extra_ro=1.0, include_supplementary=True,
-                                          include_buffer=True)
+    acid_off_buf_on = _supplementary_water_formulation(extra_ro=1.0, include_buffer=True)
+    acid_on_buf_on = _supplementary_water_formulation(extra_ro=1.0, include_supplementary=True,
+                                                      include_buffer=True)
     acid_off_buf_on.evaluate(acid_off_buf_on.initial_vector())
     acid_on_buf_on.evaluate(acid_on_buf_on.initial_vector())
     ok &= run("the two switches are independent: the buffer-side carbon "
@@ -297,8 +295,8 @@ def check_issue108_buffer_supplementary_water_toggle() -> bool:
               "buffer-side DIC is identical; target-pH activity can still "
               "move the reported residual fraction")
 
-    rain_off = _issue76_formulation(rain=1.0)
-    rain_on = _issue76_formulation(rain=1.0, include_buffer=True)
+    rain_off = _supplementary_water_formulation(rain=1.0)
+    rain_on = _supplementary_water_formulation(rain=1.0, include_buffer=True)
     rain_off_result = rain_off.evaluate(rain_off.initial_vector(), breakdown=True)
     rain_on_result = rain_on.evaluate(rain_on.initial_vector(), breakdown=True)
     ok &= run("Rain is a natural zero in either buffer-toggle mode",
@@ -309,9 +307,9 @@ def check_issue108_buffer_supplementary_water_toggle() -> bool:
     return ok
 
 
-def check_issue116_quarts_live_recompute() -> bool:
+def check_quarts_live_recompute() -> bool:
     """`Quarts`/`RO_H2O_Max` track live `Gallons`, not scalars.json's frozen 24."""
-    print("Issue #116 Quarts live recompute")
+    print("Quarts live recompute")
     ok = True
 
     default = Formulation.load(DATA).parameters()
@@ -333,15 +331,15 @@ def check_issue116_quarts_live_recompute() -> bool:
     return ok
 
 
-def check_issue67_frozen_scalar_refresh() -> bool:
+def check_frozen_scalar_refresh() -> bool:
     """
     The ~59 "derived": true scalars data/scalars.json froze at extraction
     time (Quality/Model/Score/ErrorValue and siblings, every nutrient's
     _Total/_Min_L, several counts, Limits_W_0, the PassFail/Percent/
     Threshold family) now recompute every Formulation.evaluate() call
-    instead of staying at whatever recipe TEST last held.
+    instead of staying at whatever recipe the original last held.
     """
-    print("Issue #67 frozen scalar refresh")
+    print("Frozen scalar refresh")
     ok = True
 
     leafy = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -389,9 +387,9 @@ def check_issue67_frozen_scalar_refresh() -> bool:
               approx(lp["HCO3_Rate"], leafy_result.rates["NaHCO3"]),
               f"HCO3_Rate={lp['HCO3_Rate']}")
 
-    # Since issue #179 the buffer ruler is raw ppm driven by NH4 acidity
+    # The buffer ruler is raw ppm driven by NH4 acidity
     # (N_Abs x NH4 share) and the tank's H+ deficit, not pH via
-    # HCO3_Capacity -- so feed strength is the live input to perturb.
+    # HCO3_Capacity, so feed strength is the live input to perturb.
     weaker = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     weaker.parameter_set.pin("N_Abs", 60.0)
     weaker_result = weaker.evaluate(weaker.initial_vector())
@@ -428,14 +426,13 @@ def check_issue67_frozen_scalar_refresh() -> bool:
     ok &= run("an unset Quality_Ideal_Limits/Model_Ideal_Limits never passes "
               "-- pass_fail()'s own contract, not a fabricated result",
               pass_fail(0.0, None) is False and pass_fail(0.0, 0.0) is False)
-    # Issue #198 phase 3 widened the composition ranges that the band and
-    # worst-case ratio terms read, so the saved -SOLVED benchmarks (#70) no
+    # Evidence-derived composition widened the ranges that the band and
+    # worst-case ratio terms read, so the saved -SOLVED benchmarks no
     # longer bound LEAFY-100's fixed-vector Quality. They are recipe data,
-    # rewritten only by a re-solve the user decides on (#198 resolved; deltas in
-    # docs/reports/composition-evidence-deltas-2026-10-12.md); until then
+    # rewritten only by a re-solve the user decides on; until then
     # only their presence and pass_fail() wiring are asserted.
-    ok &= run("the saved recipes carry their backfilled benchmarks (issue "
-              "#70), and PassFail is pass_fail() against them",
+    ok &= run("the saved recipes carry their backfilled "
+              "benchmarks, and PassFail is pass_fail() against them",
               all(lp.get(name) for name in ("Quality_Ideal_Limits",
                                             "Model_Ideal_Limits"))
               and lp["Quality_PassFail"] is pass_fail(
@@ -447,18 +444,18 @@ def check_issue67_frozen_scalar_refresh() -> bool:
     return ok
 
 
-def check_issue160_carbonate_stress_consequences() -> bool:
-    """Issue #160 makes carbonate stress a dose/limit diagnostic, not a meq.
+def check_carbonate_stress_consequences() -> bool:
+    """Carbonate stress is a dose/limit diagnostic, not a meq.
 
     Every check below evaluates fixed vectors only.  In particular, this
     never invokes Driver._search()/solve(), so it remains safe beside a live
     solve under the project's one-live-solve rule.
     """
-    print("Issue #160 carbonate-stress acid and nutrient consequences")
+    print("Carbonate-stress acid and nutrient consequences")
     ok = True
 
-    # The breach checks need a band the stress case really crosses. Issue
-    # #179 widened N:S to 3-8 and derived P_Min from the ratios, so the old
+    # The breach checks need a band the stress case really crosses. N:S was
+    # since widened to 3-8 and P_Min derived from the ratios, so the old
     # N:S 6-12 band and P_Min 30 are pinned here as fixtures.
     formulation = Formulation.load(DATA, overrides=CHAINS["SUCCZ-60"])
     formulation.parameter_set.pin("NS_Ratio_Min", 6)
@@ -519,7 +516,7 @@ def check_issue160_carbonate_stress_consequences() -> bool:
               mixed_result.parameters.get("P_W") == 0 and p_breach is not None,
               repr(p_breach))
 
-    ph_down = _issue76_formulation(ph_down=True)
+    ph_down = _supplementary_water_formulation(ph_down=True)
     ph_down_result = ph_down.evaluate(ph_down.initial_vector())
     ph_down_case = next(iter(next(iter(
         ph_down_result.carbonate_stress.values())).values()))
@@ -529,7 +526,7 @@ def check_issue160_carbonate_stress_consequences() -> bool:
                       for nutrient in ("N", "NH4", "P", "P2O5")),
               repr(ph_down_case.deltas))
 
-    hard = _issue76_formulation()
+    hard = _supplementary_water_formulation()
     hard.settings.hard_limits = True
     hard_result = hard.evaluate(hard.initial_vector())
     tiny_block = SimpleNamespace(
@@ -552,11 +549,11 @@ def check_issue160_carbonate_stress_consequences() -> bool:
     return ok
 
 
-def check_issue179_buffer_ruler_and_live_weights() -> bool:
-    """Issue #179: min-weight switches read live floors; the bicarbonate
+def check_buffer_ruler_and_live_weights() -> bool:
+    """Min-weight switches read live floors; the bicarbonate
     buffers' ruler is max(NH4 acidity, tank H+ deficit excluding buffers);
     the Si ideal scales with feed strength. Fixed vectors only."""
-    print("Issue #179 live weight thresholds, buffer ruler and Si ideal")
+    print("Live weight thresholds, buffer ruler and Si ideal")
     ok = True
 
     # Min-weight switches threshold on the live Min_Norm, not the
@@ -586,7 +583,7 @@ def check_issue179_buffer_ruler_and_live_weights() -> bool:
     # Tank H+ deficit: a LEAFY-100 batch held to pH 8 lacks base once the
     # bicarbonate salts are left out. Scalar and batch agree, and the
     # buffers' own dose does not move it (they are excluded by design).
-    # Agsil is pinned off: the #220 re-solve's Agsil dose alone makes
+    # Agsil is pinned off since a re-solve: its Agsil dose alone makes
     # LEAFY-100 need acid at pH 8 (the user, 2026-11-23).
     def at_ph8(khco3_share=None, nh4_zero=False):
         f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -661,11 +658,11 @@ def check_issue179_buffer_ruler_and_live_weights() -> bool:
     return ok
 
 
-def check_audit_2026_10_04_core_fixes() -> bool:
-    """2026-10-04 audit, Phase 1: dispensing-floor contributions, per-row
+def check_core_fixes() -> bool:
+    """Core fixes: dispensing-floor contributions, per-row
     skip gate, LIMITS stop guard, error-kernel edge cases, batch dose dict,
     and the expression/target contract check."""
-    print("2026-10-04 audit: core model/solver fixes")
+    print("Core model/solver fixes")
     ok = True
 
     # 1. A dose zeroed by the dispensing floor supplies no nutrient, in the
@@ -817,12 +814,12 @@ def main() -> int:
     passed = True
     spec = store.load_spec(DATA)
 
-    print("Ingredient data is independent of worksheet rows")
+    print("Ingredient data is independent of row positions")
     passed &= run("product JSON carries no row metadata",
                   all("row" not in product and "extra_row" not in product
                       for product in spec["products"]))
     formulation = Formulation.load(DATA)
-    passed &= run("Product exposes no worksheet row attribute",
+    passed &= run("Product exposes no row-position attribute",
                   all(not hasattr(product, "row")
                       for product in formulation.products))
     legacy_products = [dict(product) for product in spec["products"]]
@@ -862,7 +859,7 @@ def main() -> int:
                   novel_result.score > 0,
                   "SUCCZ at 100 ppm N, which was never saved")
 
-    # Since issue #179 DEFAULT is the broad adequacy layer and LEAFY carries
+    # DEFAULT is the broad adequacy layer and LEAFY carries
     # the foliage profile: its K2O:N band and Fe_Min, and nothing else.
     leafy = json.loads((DATA / "overrides" / "LEAFY.json").read_text())
     passed &= run("LEAFY carries only the foliage profile",
@@ -870,7 +867,7 @@ def main() -> int:
                   repr(sorted(leafy)))
 
     # No proportion (a product's own P_* dose, or P_Buffer_Total) may live
-    # in a shared token layer -- issue #47's whole point. Only a specific
+    # in a shared token layer: the point of the residual layers. Only a specific
     # recipe's own "<name>-SOLVED" residual may carry one; anywhere else,
     # it's a solved value from one recipe silently leaking into every
     # recipe that happens to share a token with it. (DEFAULT no longer
@@ -880,8 +877,8 @@ def main() -> int:
     proportion_names = {p["p_name"] for p in spec["products"] if p.get("p_name")}
     proportion_names.add("P_Buffer_Total")
     solved_layers = {f"{name}-SOLVED" for name in CHAINS}
-    # WATER_BLEND_TEST is a deliberate standing fixture for issue #49's
-    # static/free remainder rule (save_override.py --force-proportion) --
+    # WATER_BLEND_TEST is a deliberate standing fixture for the water
+    # static/free remainder rule, saved with a forced proportion --
     # not a recipe, so it's exempt from the same guardrail its own creation
     # was checked against.
     force_proportion_fixtures = {"WATER_BLEND_TEST"}
@@ -900,18 +897,18 @@ def main() -> int:
                           "won't be picked up by resolve_chain()'s callers")
 
     print()
-    passed &= check_issue76_supplementary_water_acid_toggle()
+    passed &= check_supplementary_water_acid_toggle()
     print()
-    passed &= check_issue108_buffer_supplementary_water_toggle()
+    passed &= check_buffer_supplementary_water_toggle()
     print()
-    passed &= check_issue116_quarts_live_recompute()
+    passed &= check_quarts_live_recompute()
     print()
-    passed &= check_issue67_frozen_scalar_refresh()
+    passed &= check_frozen_scalar_refresh()
     print()
-    passed &= check_issue160_carbonate_stress_consequences()
+    passed &= check_carbonate_stress_consequences()
     print()
-    passed &= check_issue179_buffer_ruler_and_live_weights()
-    passed &= check_audit_2026_10_04_core_fixes()
+    passed &= check_buffer_ruler_and_live_weights()
+    passed &= check_core_fixes()
 
     # -- water analyses ----------------------------------------------------
     print("\nWater analyses")
@@ -922,7 +919,6 @@ def main() -> int:
     all_recipe_forms = [Formulation.load(DATA, overrides=chain)
                         for chain in CHAINS.values()]
     defaults = json.loads((DATA / "defaults.json").read_text())
-    canonical_npk = set(WORKBOOK_TO_PYTHON.values())
     expected_npk_defaults = {
         "NPK_Ratio_N": 3,
         "N_P2O5_Ideal_Ratio": 3,
@@ -933,39 +929,29 @@ def main() -> int:
         "K2O_N_Ratio_Max": 2.2,
         "K2O_N_Ratio_W": 5,
     }
+    canonical_npk = set(expected_npk_defaults)
     passed &= run(
         "canonical NPK controls live only in defaults",
         all(defaults.get(name, {}).get("value") == value
             for name, value in expected_npk_defaults.items())
         and canonical_npk.isdisjoint(spec["scalars"]),
         f"missing defaults: {sorted(canonical_npk - set(defaults))}")
-    stored_parameter_keys = (set(defaults) | set(spec["scalars"]) |
-                             set().union(*(
-                                 set(json.loads(path.read_text()))
-                                 for path in (DATA / "overrides").glob("*.json"))))
     passed &= run(
-        "stored parameters contain neither retired nor workbook _New NPK names",
-        stored_parameter_keys.isdisjoint(RETIRED_WORKBOOK_PARAMETERS)
-        and stored_parameter_keys.isdisjoint(WORKBOOK_TO_PYTHON))
-    passed &= run(
-        "all recipe chains expose only canonical NPK controls",
+        "all recipe chains expose the canonical NPK controls",
         all(canonical_npk <= set(form.parameters())
-            and not (set(form.parameters()) & RETIRED_WORKBOOK_PARAMETERS)
-            and not (set(form.parameters()) & set(WORKBOOK_TO_PYTHON))
             for form in all_recipe_forms))
     product_text = json.dumps(spec["products"])
     passed &= run(
         "product rate expressions use canonical NPK ideals",
         "N_P2O5_Ideal_Ratio" in product_text
-        and "K2O_N_Ideal_Ratio" in product_text
-        and all(name not in product_text for name in WORKBOOK_TO_PYTHON))
+        and "K2O_N_Ideal_Ratio" in product_text)
     passed &= run(
         "saved recipes retain prepared sulfuric stock; undiluted stock is absent",
         prepared_sulfuric is not None and undiluted_sulfuric is not None
         and not any(form.parameters().get(undiluted_sulfuric["on_name"])
                     for form in all_recipe_forms)
-        # The -SOLVED layers write every product's proportion (issue #70's
-        # full payload), so the off 93.2% stock appears there at 0.0.
+        # The -SOLVED layers write every product's proportion, as their
+        # full payload, so the off 93.2% stock appears there at 0.0.
         and not any(isinstance(entry, dict) and entry.get("value")
                     for path in (DATA / "overrides").glob("*.json")
                     for key, entry in json.loads(path.read_text()).items()
@@ -992,7 +978,7 @@ def main() -> int:
         and "On_Extra_dH2O" not in defaults
         and "P_Extra_dH2O" not in spec["scalars"])
 
-    # Issue #72: the label's MgO wording is a reporting/source convention,
+    # The label's MgO wording is a reporting/source convention,
     # not a second 41.83%-by-mass MgO salt.  The magnesium-nitrate component
     # alone carries the declared N and essentially all declared Mg.
     mg_prills = products["Mg Prills"]
@@ -1013,8 +999,8 @@ def main() -> int:
     passed &= run("Mg Prills' remaining ions are charge-balanced",
                   sum(ion["count"] * ion["charge"] for ion in ions) == 0)
 
-    # Issues #155/#157: source-of-truth product analyses deliberately move
-    # ahead of the unchanged workbook.  Keep exact label fractions guarded
+    # Source-of-truth product analyses deliberately move
+    # ahead of the original.  Keep exact label fractions guarded
     # here so a future guarded extraction cannot silently restore the stale
     # omissions/mis-key.
     foliage = products["Foliage Pro"]
@@ -1036,7 +1022,7 @@ def main() -> int:
             approx(product["composition"].get("Cu", -1), 0.0007)
             and "Co" not in product["composition"])
 
-    # Issue #198 phase 3: the unsourced +/-15 % ranges became a one-sided
+    # The unsourced +/-15 % ranges became a one-sided
     # moisture-uptake layer (the user's observations): Ca/Mg Prills 0-2 % on the
     # label (purity derates to the 1 % midpoint, composition unchanged),
     # Orchid Food 2-8 % on its assay/prior blend range.
@@ -1067,7 +1053,7 @@ def main() -> int:
                     and approx(built.composition_high[k], v / middle)
                     for k, v in built.composition.items()))
 
-    # P2O5/K2O (issue #97): the report itself never measures the oxide
+    # P2O5/K2O: the report itself never measures the oxide
     # form, but a straightforward stoichiometric equivalent of a reported
     # element -- P2O5_TO_P/K2O_TO_K, the same factors model.py's own
     # post-summation derivation uses -- counts as still carrying the report
@@ -1093,23 +1079,23 @@ def main() -> int:
     # The correction that matters: RO permeate is not pure water. The figure
     # is no longer the report's own 50 ppm because that rejection-model value
     # was not an alkalinity measurement and did not balance the other assumed
-    # ions. Charge balance cannot assign the difference to CO2 (issues #84 and
-    # #151), but the permeate is still emphatically not the zero once used.
+    # ions. Charge balance cannot assign the difference to CO2,
+    # but the permeate is still emphatically not the zero once used.
     passed &= run("RO permeate carries real bicarbonate",
                   approx(products["RO H2O"]["composition"]["HCO3"], 12.6),
-                  "12.6 ppm average, which the sheet treated as zero")
+                  "12.6 ppm average, which the original treated as zero")
 
     inferred = products["RO H2O (Inferred)"]
     passed &= run("inferred RO's alkalinity is central-only and charge-balanced",
                   approx(inferred["composition"]["HCO3"], 38.87942894290504)
                   and approx(inferred["carbonate"][
                       "inferred_alkalinity_mg_l_as_caco3"], 31.839618586759187),
-                  "38.88 ppm HCO3 / 31.84 mg/L as CaCO3 (#220 recalibration)")
+                  "38.88 ppm HCO3 / 31.84 mg/L as CaCO3")
 
     # composition_high scales RO H2O's report-sourced high by the same
-    # per-nutrient ratio used to calibrate the inferred central composition
-    # (issue #151); composition_low is RO H2O's own low for every nutrient,
-    # the charge-balanced "inference wrong" case (#220 step 3: Ca, Mg, Na, K,
+    # per-nutrient ratio used to calibrate the inferred central composition;
+    # composition_low is RO H2O's own low for every nutrient,
+    # the charge-balanced "inference wrong" case (Ca, Mg, Na, K,
     # HCO3 drop to the base record, everything else has ratio 1.0). Internal
     # consistency only: full coverage, low <= avg <= high, and both rules.
     ro = products["RO H2O"]
@@ -1180,8 +1166,8 @@ def main() -> int:
     # values are raw relative weights, not fractions that must themselves
     # sum to one (see Formulation._proportions). Both are explicitly pinned
     # non-static here so this case exercises the
-    # plain relative-weight regime specifically (issue #49 gave every
-    # member a static/free distinction; the static regimes are exercised
+    # plain relative-weight regime specifically. Every
+    # member has a static/free distinction; the static regimes are exercised
     # separately below.
     blend = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     _disable_inferred_ro(blend)
@@ -1258,7 +1244,7 @@ def main() -> int:
         f"(not 5/6), Tap H2O -> "
         f"{stray_result.proportions['Tap H2O']:.6f}")
 
-    # Issue #19: buffers/acids group-normalize the same way water does (#18)
+    # buffers/acids group-normalize the same way water does
     # -- a disabled member's stray raw weight must not dilute the enabled
     # members' shares there either.
     stray_buf = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -1269,7 +1255,7 @@ def main() -> int:
     buffer_total = stray_buf.parameters().get("P_Buffer_Total", 0.0)
     stray_buf_result = stray_buf.evaluate(stray_buf.initial_vector())
     passed &= run(
-        "a disabled buffer's stray weight doesn't dilute the others (#19)",
+        "a disabled buffer's stray weight doesn't dilute the others",
         approx(stray_buf_result.proportions["NaHCO3"], 0.0)
         and approx(stray_buf_result.proportions["KHCO3"],
                    buffer_total),
@@ -1288,16 +1274,16 @@ def main() -> int:
     stray_acid.parameter_set.pin("P_H3PO4", 0.0)
     stray_acid_result = stray_acid.evaluate(stray_acid.initial_vector())
     passed &= run(
-        "a disabled acid's stray weight doesn't dilute the others (#19)",
+        "a disabled acid's stray weight doesn't dilute the others",
         approx(stray_acid_result.proportions["HCl"], 0.0)
         and approx(stray_acid_result.proportions["H2SO4 (60.3%)"], 1.0),
         f"HCl -> {stray_acid_result.proportions['HCl']:.6f} "
         f"(not 5/6), H2SO4 -> "
         f"{stray_acid_result.proportions['H2SO4 (60.3%)']:.6f}")
 
-    # Issue #50: acids now get water's same static/free/remainder rule
-    # (#48/#49) instead of dumping every enabled acid into one flat-
-    # normalized pot regardless of Static_H2SO4. Reproduces #50's own
+    # Acids get water's same static/free/remainder rule instead of dumping
+    # every enabled acid into one flat-normalized pot regardless of Static_H2SO4.
+    # Reproduces that rule's
     # worked example almost exactly (H2SO4 pinned static at its
     # LEAFY-100-ACID residual, 0.5313595132138255) -- under the old code,
     # driving the free acids up moved H2SO4's *computed share* down to a
@@ -1314,7 +1300,7 @@ def main() -> int:
     static_acid_share = acid_static_result.proportions["H2SO4 (60.3%)"]
     passed &= run(
         "a static acid's share stays pinned at its raw value even as the "
-        "free acids move (issue #50)",
+        "free acids move",
         approx(static_acid_share, 0.5313595132138255),
         f"H2SO4 -> {static_acid_share:.6f} (old code would floor this "
         "toward ~0.117 as the free acids grew)")
@@ -1337,7 +1323,7 @@ def main() -> int:
     # share matches the target that was asked for.
 
     # Ordinary products are raw proportion dials, not normalized group
-    # shares. Their existing SolverAdd bounds are [0, 2], so the GUI's
+    # shares. Their existing bounds are [0, 2], so the GUI's
     # percentage-point editor must permit up to 200% here while refusing an
     # actual out-of-bounds value.
     ordinary_share = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -1623,7 +1609,7 @@ def main() -> int:
         sole_buffer._buffer_total_hint(sole_buffer.by_name["H2SO4 (60.3%)"])
         == "")
 
-    # Issue #185: solve_share mirrors _static_remainder_shares' regime
+    # solve_share mirrors _static_remainder_shares' regime
     # selection (the *raw weight* of the other free members, not whether any
     # is enabled), including a lone free member. Every case round-trips
     # through the real forward model: apply the returned edits, evaluate,
@@ -1665,7 +1651,7 @@ def main() -> int:
     # has no free weight, so the static scales up to the whole target and
     # only that target is reachable (the old code applied the capped regime)
     passed &= share_round_trip(
-        "#185 static next to a free sibling at 0: the whole target",
+        "static next to a free sibling at 0: the whole target",
         acid_setup(("H2SO4", "HCl"), static=("H2SO4",),
                    raws={"H2SO4": 0.3, "HCl": 0.0}),
         "H2SO4 (60.3%)", 1.0)
@@ -1679,19 +1665,19 @@ def main() -> int:
             zero_sibling.parameters())
     except ValueError:
         zero_sibling_raised = True
-    passed &= run("#185 ...and an in-between share of it is refused, not "
+    passed &= run("...and an in-between share of it is refused, not "
                   "written as a number that would show 100%",
                   zero_sibling_raised)
     # statics + free weight present: unchanged
     passed &= share_round_trip(
-        "#185 static + free weight present: unchanged capped/unscaled regimes",
+        "static + free weight present: unchanged capped/unscaled regimes",
         acid_setup(("H2SO4", "HCl"), static=("H2SO4",),
                    raws={"H2SO4": 0.3, "HCl": 2.0}),
         "H2SO4 (60.3%)", 0.4)
     # case 2, acid group: lone free member
     for typed in (0.0, 1.0):
         passed &= share_round_trip(
-            f"#185 lone free acid, typed {typed:.0%}",
+            f"lone free acid, typed {typed:.0%}",
             acid_setup(("HCl",), raws={"HCl": 0.7}), "HCl", typed)
     lone_acid = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     acid_setup(("HCl",), raws={"HCl": 0.7})(lone_acid)
@@ -1701,46 +1687,46 @@ def main() -> int:
                               lone_acid.parameters())
     except ValueError as exc:
         lone_acid_raised = "only enabled free member" in str(exc)
-    passed &= run("#185 lone free acid: an in-between share is refused with "
+    passed &= run("lone free acid: an in-between share is refused with "
                   "a user-facing message", lone_acid_raised)
     # lone free with a free sibling at 0 (free by weight, not by count)
     passed &= share_round_trip(
-        "#185 lone free by weight (sibling enabled at 0), typed 100%",
+        "lone free by weight (sibling enabled at 0), typed 100%",
         acid_setup(("HCl", "H3PO4"), raws={"HCl": 0.7, "H3PO4": 0.0}),
         "HCl", 1.0)
     passed &= share_round_trip(
-        "#185 free member typed 0% next to a weighted sibling",
+        "free member typed 0% next to a weighted sibling",
         acid_setup(("HCl", "H3PO4"), raws={"HCl": 0.7, "H3PO4": 0.3}),
         "HCl", 0.0)
     # 100% typed on a lone free member at raw 0 writes a positive dial
     passed &= share_round_trip(
-        "#185 lone free at raw 0 typed 100% writes a positive dial",
+        "lone free at raw 0 typed 100% writes a positive dial",
         acid_setup(("HCl",), raws={"HCl": 0.0}), "HCl", 1.0, ["P_HCl"])
     # buffer group: a lone free member reaches any share through the total
     passed &= share_round_trip(
-        "#185 lone buffer, in-between share via P_Buffer_Total (dial > 0)",
+        "lone buffer, in-between share via P_Buffer_Total (dial > 0)",
         buffer_setup(("KHCO3",), raws={"KHCO3": 0.8}, total=1.5),
         "KHCO3", 0.6, ["P_Buffer_Total"])
     passed &= share_round_trip(
-        "#185 lone buffer at raw 0: total and dial both written",
+        "lone buffer at raw 0: total and dial both written",
         buffer_setup(("KHCO3",), raws={"KHCO3": 0.0}, total=1.5),
         "KHCO3", 0.6, ["P_Buffer_Total", "P_KHCO3"])
     passed &= share_round_trip(
-        "#185 lone buffer, typed share equal to the current total",
+        "lone buffer, typed share equal to the current total",
         buffer_setup(("KHCO3",), raws={"KHCO3": 0.8}, total=1.5),
         "KHCO3", 1.5, ["P_KHCO3"])
     passed &= share_round_trip(
-        "#185 lone buffer typed 0% empties the group",
+        "lone buffer typed 0% empties the group",
         buffer_setup(("KHCO3",), raws={"KHCO3": 0.8}, total=1.5),
         "KHCO3", 0.0, ["P_KHCO3"])
     passed &= share_round_trip(
-        "#185 lone free buffer next to a static one: total = share + static",
+        "lone free buffer next to a static one: total = share + static",
         buffer_setup(("KHCO3", "NaHCO3"), static=("NaHCO3",),
                      raws={"KHCO3": 0.0, "NaHCO3": 0.4}, total=1.5),
         "KHCO3", 0.6, ["P_Buffer_Total", "P_KHCO3"])
     # base water: a lone free member, typed share equals the remainder
     passed &= share_round_trip(
-        "#185 lone free base water typed 100%",
+        "lone free base water typed 100%",
         lambda f: (_disable_inferred_ro(f),
                    f.parameter_set.pin("On_RO_H2O", True),
                    f.parameter_set.pin("On_Tap_H2O", False),
@@ -1748,7 +1734,7 @@ def main() -> int:
                    f.parameter_set.pin("P_RO_H2O", 0.6)),
         "RO H2O", 1.0)
 
-    # Issue #187: water NO3 is the lab-report nitrate ion, converted to
+    # Water NO3 is the lab-report nitrate ion, converted to
     # nitrate-N on ingestion so it sits on the products' basis. Contract:
     # nitrate-N implied by a water record's NO3 cannot exceed its total N.
     nitrate_ok = True
@@ -1764,7 +1750,7 @@ def main() -> int:
             as_n = ion * NITRATE_N_PER_NITRATE_ION
             nitrate_detail.append(f"{product.name}/{label}: {ion}->{as_n:.4f}N<={nitrogen}")
             nitrate_ok &= as_n <= nitrogen + 1e-9
-    passed &= run("#187 every water record's NO3 (ion basis) implies no more "
+    passed &= run("every water record's NO3 (ion basis) implies no more "
                   "nitrate-N than its total N", nitrate_ok,
                   "; ".join(nitrate_detail))
     nitrate_water = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -1780,14 +1766,14 @@ def main() -> int:
     expected_no3 = (nitrate_water.by_name["Tap H2O"].composition["NO3"]
                     * NITRATE_N_PER_NITRATE_ION * tap_share
                     * nitrate_water.settings.dilution)
-    passed &= run("#187 water NO3 enters the totals as nitrate-N "
+    passed &= run("water NO3 enters the totals as nitrate-N "
                   "(ion ppm x 14.007/62.004)",
                   approx(tap_no3, expected_no3, 1e-9)
                   and tap_share > 0.0 and tap_no3 > 0.0,
                   f"contribution={tap_no3!r} expected={expected_no3!r} "
                   f"share={tap_share!r}")
 
-    # Issue #186: `purity` is the assay derate. A less pure product needs
+    # `purity` is the assay derate. A less pure product needs
     # proportionally more material for the same nutrient delivery, but the
     # active mass -- what the pH/ionic-strength block counts -- is the same,
     # so ppm, ionic strength and proton demand must not depend on purity
@@ -1802,19 +1788,19 @@ def main() -> int:
         purity_runs[purity] = pf.evaluate(pf.initial_vector())
     low_p, full_p = purity_runs[0.74], purity_runs[1.0]
     passed &= run(
-        "#186 the dose scales as 1/purity",
+        "the dose scales as 1/purity",
         approx(low_p.doses["CaCl2.2H2O"] * 0.74, full_p.doses["CaCl2.2H2O"]),
         f"{low_p.doses['CaCl2.2H2O']!r} vs {full_p.doses['CaCl2.2H2O']!r}")
     passed &= run(
-        "#186 ...while ppm, ionic strength and proton demand do not depend "
+        "...while ppm, ionic strength and proton demand do not depend "
         "on purity (the pH block sees the active mass)",
         approx(low_p.ppm["Ca"], full_p.ppm["Ca"])
         and approx(low_p.ionic_strength, full_p.ionic_strength, 1e-12)
         and approx(low_p.proton_total, full_p.proton_total, 1e-12),
         f"I {low_p.ionic_strength!r} vs {full_p.ionic_strength!r}")
 
-    # Hardening this same static/free rule from the other direction (issue
-    # #48's 2026-09-14 follow-up): a supplemental-water instance (Rain,
+    # Hardening this same static/free rule from the other direction, a
+    # 2026-09-14 follow-up: a supplemental-water instance (Rain,
     # Extra RO H2O) must never become solver-pinnable, no matter what
     # data/products/*.json happens to freeze -- enforced structurally in
     # _build_product now, not just documented. product_patch simulates
@@ -1878,44 +1864,44 @@ def main() -> int:
     passed &= run("zeroing every proportion is finite and penalised",
                   1000 < zeroed.score < float("inf"))
     leaks = _formula_leaks(spec)
-    passed &= run("no Excel formula text survives in the spec",
+    passed &= run("no formula text survives in the spec",
                   not leaks,
                   "every derivation is structured data" if not leaks
                   else f"found at {leaks}")
 
-    # -- Fe chelate shaping (TEST!Q124:V125, "Meh Fe") ----------------------
+    # -- Fe chelate shaping ("Meh Fe") --------------------------------------
     print("\nFe chelate shaping (Meh Fe)")
 
-    # Q124, P125, Q125, R125, U125, V125 read live off TEST 2026-09-01. Q124
+    # Values read live off the original 2026-09-01. The first
     # is Fe_Meh_Percent itself (post-division), so it's rescaled back to a
     # meh_fe_ppm/Fe_Min_Norm pair here to match _fe_chelate_error's inputs.
     meh_percent, fe_min_norm = 0.3943694104369693, 0.6
     passed &= run(
-        "matches the live-Excel V125 for the recipe currently on TEST",
+        "matches the original's live value for the recipe it held",
         approx(formulation._fe_chelate_error(
             meh_percent * fe_min_norm,
             {FE_CHELATE_PRODUCT: 0.8035190487131605},
             {"Fe_Min_Norm": fe_min_norm, "FeNa_EDDHA_W": 1.0}), 0.0),
-        "V125 = 0 there (Q125 already clears the shaped P125 minimum)")
+        "no error there (the dose already clears the shaped minimum share)")
     passed &= run(
         "zero meh coverage demands the full chelate share",
         approx(max(1.0 - 0.0 / 2.0, 0.5), 1.0),
-        "P125 = 1.0 when Fe_Meh_Percent = 0")
+        "minimum share = 1.0 when Fe_Meh_Percent = 0")
     passed &= run(
         "saturated meh coverage still floors at half",
         approx(max(1.0 - 4.0 / 2.0, 0.5), 0.5),
-        "P125 never drops below 0.5 no matter how high Fe_Meh_Percent goes")
+        "the minimum share never drops below 0.5 however high Fe_Meh_Percent goes")
     passed &= run(
         "a zeroed chelate proportion hits the barrier",
         formulation._fe_chelate_error(0.0, {}, {"Fe_Min_Norm": 1.0,
                                                  "FeNa_EDDHA_W": 1.0})
         >= errors.BIG,
-        "matches V125's own IF(Q125=0, 1000000, ...) branch")
+        "matches the original's 1000000 branch for a zero dose")
 
     # is_fe_chelate is a data-driven classification now (was a hardcoded
     # FE_CHELATE_PRODUCT name check) -- guard the one trap a live read of
-    # Q124 found: row 16 (FeSO4.7H2O.Na4EDTA, "Ferrous Sulfate,
-    # EDTA-Chelated") is genuinely EDTA-chelated too, but Q124's own SUM
+    # the original found: FeSO4.7H2O.Na4EDTA ("Ferrous Sulfate,
+    # EDTA-Chelated") is genuinely EDTA-chelated too, but the original's sum
     # still counts it as "meh", so it must NOT be marked is_fe_chelate.
     chelate_flags = {p.name: p.is_fe_chelate for p in formulation.products
                      if p.name in ("FeNa-EDDHA", "FeSO4.7H2O.Na4EDTA")}
@@ -1931,7 +1917,7 @@ def main() -> int:
     # step-timeout are wall-clock based, so the *same* seeded live phase run
     # was observed taking ~2 minutes twice and then 10+ minutes on a third
     # attempt while this was being developed -- genuinely non-reproducible
-    # in duration (see CLAUDE.md Issue #17), not something to depend on for
+    # in duration, not something to depend on for
     # a fast test. Driving Driver's escalator methods directly with real
     # evaluate() output sidesteps that: fast, deterministic, and still
     # exercises the real decision logic (limits_shortfall_count, pass_fail,
@@ -1943,7 +1929,7 @@ def main() -> int:
     limits_free = limits_f.free_products()
 
     # Neutralize any pre-existing marginal product first (LEAFY-100's own
-    # saved point has one -- Resinator, see CLAUDE.md Issue #17 -- and
+    # saved point has one, Resinator, and
     # leaving it in place would confound "the shortfall" with the one this
     # test deliberately creates).
     for idx, p in enumerate(limits_free):
@@ -1980,13 +1966,13 @@ def main() -> int:
     passed &= run("the injected dose is counted as a real shortfall, and only it",
                   count_before == 1, f"Limits_count={count_before}")
 
-    # model_significant()/score_significant() (issue #115): VBA split
+    # model_significant()/score_significant(): the original split
     # convergence rounding into two different rules -- Model's adaptive
     # shrink (anchored at SIGNIFICANT_FIGURES=6) and Score's flat round at
     # CONVERGENCE_SIG_FIGS=3, no shrink -- where Python previously applied
     # Model's adaptive rule to both. Nothing pinned the old significant()'s
     # numeric output before, so these pin the split's actual behavior.
-    passed &= run("CONVERGENCE_SIG_FIGS is 3, per the user's issue #115 decision",
+    passed &= run("CONVERGENCE_SIG_FIGS is 3, per the user's decision",
                   CONVERGENCE_SIG_FIGS == 3)
     passed &= run("model_significant(0.0) is 0.0", model_significant(0.0) == 0.0)
     passed &= run("score_significant(0.0) is 0.0", score_significant(0.0) == 0.0)
@@ -1994,7 +1980,7 @@ def main() -> int:
     mid = 0.0041234
     passed &= run("score_significant rounds flatly at CONVERGENCE_SIG_FIGS "
                   "(int()-truncated exponent, deliberate: 0.0041234 -> 0.0041, "
-                  "not VBA Int()'s 0.00412)",
+                  "not the original's 0.00412)",
                   approx(score_significant(mid), 0.0041), f"got={score_significant(mid)}")
     passed &= run("model_significant agrees with score_significant at this magnitude",
                   approx(model_significant(mid), score_significant(mid)),
@@ -2009,7 +1995,7 @@ def main() -> int:
                   approx(model_significant(small), 4e-05), f"got={model_significant(small)}")
     passed &= run("score_significant does not shrink the same way",
                   approx(score_significant(small), 4.1e-05), f"got={score_significant(small)}")
-    passed &= run("...so the two diverge exactly where VBA's split predicts",
+    passed &= run("...so the two diverge exactly where the original's split predicts",
                   model_significant(small) != score_significant(small))
 
     limits_driver = Driver(limits_f, SolveLog(echo=False))
@@ -2025,8 +2011,7 @@ def main() -> int:
                   bool(weight_after) and weight_after > 0,
                   f"Limits_W_Max={weight_after}")
 
-    # L-Max/L-0 dual soft-limit terms (TEST!AO3:AO68/AQ3:AQ68 -> AO80/AQ80 ->
-    # B87), ported 2026-09-02 (issue #27) -- Formulation._shapers_external
+    # L-Max/L-0 dual soft-limit terms, ported 2026-09-02 -- Formulation._shapers_external
     # previously had no port of this at all. Same straddling dose/weight the
     # escalation checks above just calibrated; isolate the term itself by
     # comparing switches-off vs switches-on at the identical vector/weight,
@@ -2085,9 +2070,9 @@ def main() -> int:
                   clean_driver._limits_step(clean_vector, clean_result, clean_monitor) is False)
     passed &= run("no ladder step was taken", clean_driver.limits_step == 0)
 
-    # Issue #33: _search itself should short-circuit LIMITS before ever
+    # _search itself should short-circuit LIMITS before ever
     # starting a DE run when the entry vector already has no shortfall --
-    # matching RunTheSolver's setup-time "Limits_count = 0" skip. A fresh
+    # matching the original's setup-time "Limits_count = 0" skip. A fresh
     # Driver/log so the "SKIP" line and timing are unambiguous.
     skip_log = SolveLog(echo=False)
     skip_driver = Driver(clean_f, skip_log)
@@ -2095,12 +2080,12 @@ def main() -> int:
     skip_driver._prepare("LIMITS", clean_vector)
     skip_config = skip_driver._configure("LIMITS")
     skip_free_before = len(skip_driver.formulation.free_products())
-    # Issue #140: the searched P_Buffer_Total pseudo-product has no `doses`
+    # The searched P_Buffer_Total pseudo-product has no `doses`
     # entry at all (Formulation._dose skips it), so a plain dose<=0 filter
     # would misread it as settled-at-zero every time -- excluded here the
     # same way _commit_zero_items' own generic path excludes it, since it's
     # never dropped/disabled through this dose-based mechanism (it has its
-    # own free-total-based rule instead, matching VBA's ZeroItems).
+    # own free-total-based rule instead, matching the original's zeroing pass).
     skip_zero_before = [p.name for p in skip_driver.formulation.free_products()
                         if p.kind != "buffer_total"
                         and clean_result.doses.get(p.name, 0.0) <= 0.0]
@@ -2109,17 +2094,17 @@ def main() -> int:
     skip_elapsed = time.monotonic() - skip_started
     passed &= run("_search skips LIMITS outright when the entry vector has no shortfall",
                   skip_reason == "no limits shortfall", f"reason={skip_reason!r}")
-    passed &= run("the skip logs VBA's own SKIP: NO CHANGE line",
+    passed &= run("the skip logs the original's SKIP: NO CHANGE line",
                   any("SKIP" in line and "NO CHANGE" in line
                       for line in skip_log.entries))
     passed &= run("the skip takes no real time -- no DE run was ever started",
                   skip_elapsed < 1.0, f"elapsed={skip_elapsed:.3f}s")
 
-    # Issue #33 amendment (found 2026-09-04, chasing the INIT->PRE-MIN N
-    # jump): VBA's SkipLinear = True branch does NOT exit RunTheSolver --
-    # it falls through to n=2's own unconditional
-    # `If LetsStop <> True Then ZeroItems (True)` cleanup, which runs
-    # whether or not the skip fired. The original port only matched the
+    # Found 2026-09-04, chasing the INIT->PRE-MIN N
+    # jump: the original's skip branch does NOT exit the run --
+    # it falls through to the phase's own unconditional
+    # zeroing cleanup, which runs
+    # whether or not the skip fired. The first port only matched the
     # skip *decision*; this fixture (clean_vector) already has 11 free
     # products sitting at exactly zero dose (the same 11 a live LEAFY-100
     # solve's MINIMIZE eventually drops), so the skip path must now commit
@@ -2141,11 +2126,11 @@ def main() -> int:
     passed &= run("a committed product's enable flag is actually pinned False",
                   clean_f.parameters().get(sample_dropped.enable_parameter) is False)
 
-    # Issue #32 regression: an "OFF:" hold-release marker must not be
+    # Regression: an "OFF:" hold-release marker must not be
     # mistaken for a phase having logged its own summary, or Driver.run()'s
     # fallback one-liner (INIT:/PREMIN:/BOUNCE:) silently stops firing for
     # any phase that ends via patience with no ladder/skip line of its own
-    # -- found live 2026-09-03, minutes after #32 landed: every one of that
+    # -- found live 2026-09-03, minutes after the marker landed: every one of that
     # session's 5 completed solves had its INIT:/PREMIN:/BOUNCE: line
     # replaced by a bare, contentless "OFF:". _search is stubbed here (no
     # real DE run) to isolate Driver.run()'s suppression logic itself.
@@ -2233,11 +2218,11 @@ def main() -> int:
     passed &= run("an empty eligible set leaves the row unchanged",
                   unchanged2[0, target_i] == below[target_i])
 
-    # Multi-row regression (issue #92): every case above only ever passed a
+    # Multi-row regression: every case above only ever passed a
     # single-row X, so none of them actually exercised evaluate_batch()
     # with more than one row -- the RNG-stream-identity claim behind
     # batching the evaluate() call was only verified for n=1. Rebuild the
-    # pre-#92 scalar per-row logic as an independent reference and confirm
+    # earlier scalar per-row logic as an independent reference, and confirm
     # _do()'s batched path matches it exactly, row for row, on a genuine
     # multi-row X.
     def _reference_threshold_snap(injector, X, seed):
@@ -2339,8 +2324,8 @@ def main() -> int:
     passed &= run("_ZeroInjection never zeroes more than max_count coordinates", zi_max_count_ok)
     passed &= run("_ZeroInjection never touches an ineligible coordinate", zi_ineligible_untouched)
 
-    # Issue #41: the MINIMIZE "squeeze" term's ratio must be count/squeeze
-    # (TEST!AH88 = AH85/AH86, confirmed live 2026-09-04), not squeeze/count
+    # The MINIMIZE "squeeze" term's ratio must be count/squeeze
+    # (confirmed live 2026-09-04), not squeeze/count
     # -- a sign-reversing bug found the same session, not just a scale
     # difference. Isolate the term's own contribution by diffing
     # error_value at Minimize_W=0 vs a real weight (everything else held
@@ -2384,7 +2369,7 @@ def main() -> int:
     min_free = min_f.free_products()
     min_base = min_f.evaluate(min_vector)
     # Physical-product ladder coverage here; the buffer-total-only
-    # structural acceptance path (#163) is covered by test_solver_state.py.
+    # structural acceptance path is covered by test_solver_state.py.
     active = [(i, p) for i, p in enumerate(min_free)
               if min_vector[i] > 0 and p.kind != "buffer_total"]
     passed &= run("the saved recipe has multiple active free products to test drops on",
@@ -2413,7 +2398,7 @@ def main() -> int:
     min_driver = Driver(min_f, SolveLog(echo=False))
     original_bitmask = min_f.bitmask(min_base.doses)
 
-    # Issue #46: "smallest impact" doesn't guarantee "acceptable" -- a
+    # "smallest impact" doesn't guarantee "acceptable" -- a
     # tightly-optimized recipe can have nothing left that clears pass/fail
     # even at its least-damaging drop. Check the real gate up front, the
     # same way _minimize_step itself does, rather than assuming a droppable
@@ -2457,7 +2442,7 @@ def main() -> int:
         # driver so its bitmask/step state carries over exactly as
         # Driver._search would produce it. This is the direct answer to "does
         # MINIMIZE properly drop items" (plural) rather than just accept one
-        # already-proposed drop. Gated on has_droppable_candidate (issue #46):
+        # already-proposed drop. Gated on has_droppable_candidate:
         # this chain assumes the first drop was actually accepted, so building
         # it off a first drop that pass_fail rejected would just be testing
         # against a state _minimize_step itself never produces.
@@ -2504,11 +2489,11 @@ def main() -> int:
                           f"next largest={next_largest_delta:.6f}")
     else:
         passed &= run("no chained second-drop walk to test -- the first drop was "
-                      "itself rejected (issue #46), so there's no accepted state "
+                      "itself rejected, so there's no accepted state "
                       "to continue the ladder from",
                       True)
 
-    # Driver._commit_zero_items (issue #13): VBA's ZeroItems(SetFalse:=True)
+    # Driver._commit_zero_items: the original's zeroing pass
     # permanently drops a settled-at-zero product from the search space
     # instead of leaving it a live variable that can drift nonzero again.
     commit_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -2534,7 +2519,7 @@ def main() -> int:
     # correctly drops all of them, not just the one this test targeted, so
     # compare against that full expected set rather than assuming exactly
     # one drop.
-    # Issue #140: the buffer-total pseudo-product has no `doses` entry at
+    # The buffer-total pseudo-product has no `doses` entry at
     # all, so a plain dose<=0 filter misreads it as settled-at-zero here
     # too -- excluded for the same reason as the LIMITS-skip fixture above.
     commit_expected_dropped = [p for p in commit_free_before
@@ -2545,23 +2530,23 @@ def main() -> int:
                   and len(commit_f.bounds())
                   == len(commit_free_before) - len(commit_expected_dropped),
                   f"dropped {len(commit_expected_dropped)} product(s)")
-    passed &= run("its P_* parameter was pinned to 0 too (issue #19's landmine, "
+    passed &= run("its P_* parameter was pinned to 0 too (landmine "
                   "avoided)",
                   commit_f.parameters().get(commit_dropped_product.parameter) == 0.0)
     commit_free_after = commit_f.free_products()
-    # Rebuilt from result.proportions, NOT result.doses (issue #43): the
+    # Rebuilt from result.proportions, NOT result.doses: the
     # search vector is the raw percent parameter, bounded [0, 2], while a
     # dose is a dispensed mg/ml/qt quantity -- rebuilding from doses put
     # every surviving product orders of magnitude outside its own bounds.
     # Asserted against the ORIGINAL vector's entries rather than against
-    # any field of the result, because that is the real invariant: VBA's
-    # ZeroItems only ever zeroes the dropped rows' percent cells and leaves
+    # any field of the result, because that is the real invariant: the
+    # original only ever zeroes the dropped rows' percent cells and leaves
     # every surviving row untouched. This assertion used to compare against
     # commit_doses, which is what kept the bug green.
     commit_original = {p.name: commit_vector[i]
                        for i, p in enumerate(commit_free_before)}
-    # ZeroItems zeroes the buffer total's own value once no free buffer is
-    # left to contribute to the group (issue #140); the re-solved LEAFY-100
+    # The original zeroes the buffer total's own value once no free buffer is
+    # left to contribute to the group; the re-solved LEAFY-100
     # drops every buffer, so that value is expected to be 0 here.
     buffers_left = any(p.kind == "buffer" for p in commit_free_after)
     passed &= run("the rebuilt vector lines up 1:1 with the shrunk free_products() list",
@@ -2578,7 +2563,7 @@ def main() -> int:
     # Same check on a SEARCHED vector. The block above uses the recipe's own
     # initial_vector(), which coincides with its normalized proportions --
     # so a proportions-based rebuild passes it while still being wrong. This
-    # one discriminates (issue #43).
+    # one discriminates.
     prop_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     prop_free_before = prop_f.free_products()
     prop_vector = [min(hi, x * 1.3 + 0.05) for x, (lo, hi)
@@ -2600,11 +2585,11 @@ def main() -> int:
                       for line in commit_log.entries),
                   f"entries={commit_log.entries}")
 
-    # Issue #140: commit_dropped_product (KHCO3, chosen above as simply the
+    # commit_dropped_product (KHCO3, chosen above as simply the
     # first nonzero non-water free product) happens to be a buffer, so
     # dropping it has one legitimate knock-on effect: once no free buffer is
-    # left, P_Buffer_Total is zeroed too. Since issue #195 that happens in
-    # the same call (it used to wait for a later one, VBA's recalc-lag),
+    # left, P_Buffer_Total is zeroed too. That happens in the same call.
+    # It used to wait for a later one (the original's recalc-lag),
     # but idempotency is what this fixture actually cares about, so it's
     # asserted on the calls after that settling.
     commit_settled_vector = commit_driver._commit_zero_items(
@@ -2614,7 +2599,7 @@ def main() -> int:
     passed &= run("calling it again with nothing newly at zero is a no-op",
                   commit_untouched_vector is commit_settled_vector)
 
-    # Issue #195: when the last buffer members are dropped by the very call
+    # When the last buffer members are dropped by the very call
     # that evaluates P_Buffer_Total's emptiness, the total must be zeroed in
     # that call too. The result still carries the members' pre-drop raw dials,
     # which used to make the group look non-empty, and the final post-MINIMIZE
@@ -2637,7 +2622,7 @@ def main() -> int:
     same_new = Driver(same_f, SolveLog(echo=False))._commit_zero_items(
         same_vector, replace(same_result, doses=same_doses))
     passed &= run("dropping every buffer zeroes P_Buffer_Total in the same "
-                  "commit call (issue #195)",
+                  "commit call",
                   same_f.parameters().get("P_Buffer_Total") == 0.0
                   and all(v == 0.0 for v, p
                           in zip(same_new, same_f.free_products())
@@ -2662,13 +2647,13 @@ def main() -> int:
         keep_vector, replace(keep_result, doses=keep_doses))
     keep_slots = [v for v, p in zip(keep_new, keep_f.free_products())
                   if p.kind == "buffer_total"]
-    passed &= run("a buffer still dosed keeps P_Buffer_Total (issue #195)",
+    passed &= run("a buffer still dosed keeps P_Buffer_Total",
                   keep_slots == [0.25]
                   and keep_f.parameters().get("P_Buffer_Total") != 0.0,
                   f"slot={keep_slots} "
                   f"P_Buffer_Total={keep_f.parameters().get('P_Buffer_Total')}")
 
-    # Issue #195, second half: P_Buffer_Total drifts while it has no effect
+    # The second half: P_Buffer_Total drifts while it has no effect
     # (the group is empty but the total stays a free variable), and no commit
     # follows BOUNCE, so the run's end zeroes it when nothing free is left to
     # use it -- and leaves a still-dosed group alone.
@@ -2683,7 +2668,7 @@ def main() -> int:
     idle_vector[idle_slot] = 0.7
     idle_score = idle_f.evaluate(idle_vector).score
     idle_new = Driver(idle_f, SolveLog(echo=False))._zero_idle_buffer_total(idle_vector)
-    passed &= run("#195 a run ending with no buffer member left zeroes the "
+    passed &= run("a run ending with no buffer member left zeroes the "
                   "idle P_Buffer_Total, evaluate unchanged",
                   idle_new[idle_slot] == 0.0
                   and idle_f.parameters().get("P_Buffer_Total") == 0.0
@@ -2699,7 +2684,7 @@ def main() -> int:
     live_vector[next(i for i, p in enumerate(live_free)
                      if p.kind == "buffer_total")] = 0.7
     live_new = Driver(live_f, SolveLog(echo=False))._zero_idle_buffer_total(live_vector)
-    passed &= run("#195 a run ending with a free buffer member keeps P_Buffer_Total",
+    passed &= run("a run ending with a free buffer member keeps P_Buffer_Total",
                   live_new == live_vector
                   and live_f.parameters().get("P_Buffer_Total") != 0.0)
 
@@ -2710,10 +2695,10 @@ def main() -> int:
     passed &= run("the dropped product stays disabled through later weight changes",
                   not commit_f.is_enabled(commit_dropped_product, commit_f.parameters()))
 
-    # _save_baseline/_load_baseline: VBA's SaveThatShit/LoadThatShit pair
-    # (issue #42). MINIMIZE stopping on a product-set change that fails the
+    # _save_baseline/_load_baseline: the original's save/reload pair.
+    # MINIMIZE stopping on a product-set change that fails the
     # pass/fail bar must revert to the last state that passed, not keep the
-    # failing trial -- RunTheSolver's post-solve n=4 LoadThatShit.
+    # failing trial -- the original reloads after a MINIMIZE phase.
     base_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     base_driver = Driver(base_f, SolveLog(echo=False))
     base_vector = base_f.initial_vector()
@@ -2722,8 +2707,8 @@ def main() -> int:
     # Deliberately NOT the saved recipe's own initial_vector(): that one
     # already equals its own group-normalized proportions, so a baseline
     # built out of result.proportions round-trips it perfectly and looks
-    # correct. A searched vector does not (issue #42's first attempt shipped
-    # exactly that bug and passed a round-trip test on the initial vector).
+    # correct. A searched vector does not. A first attempt shipped
+    # exactly that bug and passed a round-trip test on the initial vector.
     base_good = [min(hi, x * 1.3 + 0.05)
                  for x, (lo, hi) in zip(base_vector, base_f.bounds())]
     base_good_props = base_f.evaluate(base_good).proportions
@@ -2780,7 +2765,7 @@ def main() -> int:
                   react_driver.minimize_step == 0,
                   f"minimize_step={react_driver.minimize_step}")
 
-    # Issue #184: the patience re-arm after a product-set change lives in
+    # The patience re-arm after a product-set change lives in
     # _minimize_react's reset (observe never saw a changed mask) -- a short
     # fuse while far from the unconstrained ideal, the full one when near.
     for label, ideal, expected in (("far from ideal", 0.5, PATIENCE_HURRIED),
@@ -2797,7 +2782,7 @@ def main() -> int:
                                            patience=PATIENCE_LADDER)
         rearm_outcome = rearm_driver._minimize_react(
             react_vector, rearm_result, rearm_monitor)
-        passed &= run(f"#184 a product-set change {label} re-arms patience to "
+        passed &= run(f"a product-set change {label} re-arms patience to "
                       f"{expected:g} evaluations",
                       rearm_outcome == "reacted"
                       and rearm_monitor.patience == expected,
@@ -2814,17 +2799,17 @@ def main() -> int:
     loop_dropped_bitmask = loop_f.bitmask(loop_dropped_doses)
 
     loop_driver = Driver(loop_f, SolveLog(echo=False))
-    loop_driver._minimize_bitmask = loop_dropped_bitmask       # LastBitMask: the dropped state
-    loop_driver._minimize_smol_bitmask = loop_f.bitmask(loop_result.doses)  # SmolBitMask: undropped
+    loop_driver._minimize_bitmask = loop_dropped_bitmask       # last accepted: the dropped state
+    loop_driver._minimize_smol_bitmask = loop_f.bitmask(loop_result.doses)  # last reacted: undropped
     loop_monitor = ConvergenceMonitor("MINIMIZE", loop_f,
                                       hold=0.01, patience=PATIENCE_LADDER)
     loop_outcome = loop_driver._minimize_react(loop_vector, loop_dropped_result, loop_monitor)
     passed &= run("landing back on the last accepted set triggers the loop guard",
                   loop_outcome == "loop", f"outcome={loop_outcome}")
 
-    # Issue #40: VBA's MakeBitMask only loops rows 3-68 (NaHCO3
-    # through H3PO4) -- the top-up water rows (Extra RO H2O and Rain,
-    # is_supplemental_water since issue #85) never get a BitPower slot at
+    # The original's bitmask only loops the NaHCO3 to
+    # H3PO4 rows -- the top-up water rows (Extra RO H2O and Rain,
+    # marked is_supplemental_water) never get a bit slot at
     # all. bitmask()/count_active()/count_active_batch() must match: a dose
     # change on a supplemental-water product alone must never move any of
     # the three. Found live 2026-09-04 -- a batch solve's one MINIMIZE
@@ -2857,7 +2842,7 @@ def main() -> int:
     passed &= run("bitmask() still reacts to a genuine (non-water) dose change",
                   water_f.bitmask(water_doses) != water_f.bitmask(doses_real_change))
 
-    # Issue #32: ConvergenceMonitor should log VBA's own "OFF:" line at both
+    # ConvergenceMonitor should log the original's "OFF:" line at both
     # points the initial hold releases -- on genuine movement, and on its
     # own 600s-style backstop timing out with nothing having moved at all.
     off_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
@@ -2890,7 +2875,7 @@ def main() -> int:
 
     # ConvergenceMonitor.full_changed: patience alone isn't enough to call a
     # LIMITS/MINIMIZE step done -- the model must have moved at all, however
-    # insignificantly, since the last reset (VBA's FullScoreChanged).
+    # insignificantly, since the last reset (the original's full-changed flag).
     fc_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])
     fc_result = fc_f.evaluate(fc_f.initial_vector())
     fc_monitor = ConvergenceMonitor("MINIMIZE", fc_f, hold=0.01, patience=0.05)
@@ -2917,7 +2902,7 @@ def main() -> int:
     passed &= run("any raw difference, however tiny, flips full_changed True",
                   fc_monitor.full_changed is True)
 
-    # ConvergenceMonitor.finished()'s check order (issue #29, found live
+    # ConvergenceMonitor.finished()'s check order (found live
     # 2026-09-02): step timeout must be checked BEFORE "no change", not
     # after -- patience (18-180s) is always far shorter than step timeout
     # (60-540s), so once patience has fired once, last_change never gets
@@ -2934,7 +2919,7 @@ def main() -> int:
     pl_moved = replace(pl_result, quality=pl_result.quality + 1.0)
     pl_monitor.observe(pl_moved)    # genuine movement releases initial_hold
     pl_monitor.reset(pl_result)     # like a real _minimize_step/_react reset
-    # Decisions read the work_* stamps (#103; the same clock as started/
+    # Decisions read the work_* stamps (the same clock as started/
     # last_change when no separate work source is given), so backdate both.
     # Thresholds are evaluation counts; this bare monitor reads its clock
     # as the work axis, so backdate past STEP_TIMEOUT_PROGRESSING in those units.
@@ -2949,15 +2934,15 @@ def main() -> int:
                   "\"no change\" loop",
                   pl_done and pl_why == "step timeout", f"why={pl_why!r}")
 
-    # -- issue #57's open tail: a run that genuinely moves off its seed ----
-    print("\nReporting normalization on a moved result (issue #57)")
+    # -- A run that genuinely moves off its seed ----
+    print("\nReporting normalization on a moved result")
 
     # The fix landed against runs that returned to their seed vector (both
-    # completed recipes of the interrupted post-#48/#49 batch) -- Q/M
+    # completed recipes of one interrupted batch) -- Q/M
     # unchanged made it easy to isolate the weight-state bug, but never
     # exercised the path a real improvement takes: _reporting_evaluate at a
     # vector that actually differs from initial_vector(), then round-
-    # tripped the way solve_all_recipes.py's saved `proportions` really are
+    # tripped the way the batch solve's saved `proportions` really are
     # consumed (a fresh Formulation.load of the same chain, each free
     # product's P_* pinned from the dict, initial_vector() called again).
     # No live search -- same rationale as LIMITS/MINIMIZE escalation above.
@@ -3015,7 +3000,7 @@ def main() -> int:
                   and rep_f.parameters().get("Bounce_Mode") == 2
                   and rep_f.settings.hard_limits is True)
 
-    # Round-trip: persist proportions exactly as solve_all_recipes.py does
+    # Round-trip: persist proportions exactly as the batch solve does
     # (`{"proportions": result.proportions}`), then reload the same chain
     # fresh and pin each free product's own parameter from that dict --
     # what a real -SOLVED.json residual layer + resolve_chain() do together.
@@ -3032,14 +3017,14 @@ def main() -> int:
     passed &= run("...and Model",
                   approx(rep_reconstructed.model, rep_normalized.model),
                   f"{rep_reconstructed.model:.6f} vs {rep_normalized.model:.6f}")
-    passed &= run("...and Score -- the reporting figure this issue is about",
+    passed &= run("...and Score -- the reporting figure at stake",
                   approx(rep_reconstructed.score, rep_normalized.score),
                   f"{rep_reconstructed.score:.6f} vs {rep_normalized.score:.6f}")
     passed &= run("...and every product's proportion",
                   rep_reconstructed.proportions == rep_normalized.proportions)
 
-    # -- M3 progress streaming ----------------------------------------------
-    print("\nProgress streaming (M3)")
+    # -- Progress streaming -------------------------------------------------
+    print("\nProgress streaming")
 
     # Signed robust trends warm up on active time, independent of hold.
     # Detailed cadence/noise/reset/pause contracts live in test_slope.py.
@@ -3106,7 +3091,7 @@ def main() -> int:
     passed &= run("_notify is a true no-op when observer is None",
                   no_observer_driver.observer is None)
 
-    # Issue #189: a streamed generation tick carries the itemized breakdown,
+    # A streamed generation tick carries the itemized breakdown,
     # so the Score panel's percentages come from one result. One real
     # generation, stopped by the observer itself (a mechanism check, not a
     # patience-driven search).
@@ -3122,7 +3107,7 @@ def main() -> int:
                            observer=stop_after_first_generation)
     stream_driver.run(phases=("INITIAL",), seed=1)
     generation_ticks = [t for t in stream_ticks if t.kind == "generation"]
-    passed &= run("#189 a streamed generation tick carries the breakdown, and "
+    passed &= run("a streamed generation tick carries the breakdown, and "
                   "its terms sum to the same result's buckets",
                   bool(generation_ticks)
                   and all(t.result.breakdown is not None for t in generation_ticks)
@@ -3130,15 +3115,15 @@ def main() -> int:
                                  if k.startswith("quality.")),
                              generation_ticks[0].result.quality))
 
-    # LIMITS' own skip (issue #33, exercised above via skip_driver) must
+    # LIMITS' own skip (exercised above via skip_driver) must
     # leave _monitor at None -- run()'s phase-end _notify reads it, and a
     # stale monitor from a previous phase would misreport slope_ready=True
     # for a phase that never actually built one.
     passed &= run("a phase that skips its search leaves _monitor at None",
                   skip_driver._monitor is None)
 
-    # -- Console pause / next-phase controls (issues #94/#95) ------------
-    print("\nConsole pause and next-phase controls (issues #94/#95)")
+    # -- Console pause / next-phase controls ------------
+    print("\nConsole pause and next-phase controls")
 
     # Drive active time by hand: no real search, sleeps, or wall-clock
     # races. The Driver's condition still runs in a small helper thread,
@@ -3249,7 +3234,7 @@ def main() -> int:
                   repr(phase_log.entries))
 
     # INITIAL has a local L-BFGS-B polish after its DE loop. Run exactly one
-    # real ask/tell generation (the cheap boundary CLAUDE.md permits), then
+    # real ask/tell generation (cheap enough to run beside a live solve), then
     # replace SciPy with a callback-shaped stand-in to prove a NEXT PHASE
     # request arriving *there* exits polish rather than waiting for it.
     polish_f = Formulation.load(DATA, overrides=CHAINS["LEAFY-100"])

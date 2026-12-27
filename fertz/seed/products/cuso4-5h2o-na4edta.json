@@ -61,7 +61,7 @@
   "composition_high": null,
   "composition_low": null,
   "edta_mg_per_salt_mg": 2.833362,
-  "edta_mg_per_salt_mg_source": "docs/sources/SOLNZ.xlsx column J / 1000 = 452.23 / sheet molar mass (Na4EDTA.4H2O jar assumed): Na4EDTA mg per mg of the product's metal salt as mixed. See issue #134.",
+  "edta_mg_per_salt_mg_source": "SOLNZ stock sheet (2025-01-02) column J / 1000 = 452.23 / sheet molar mass (Na4EDTA.4H2O jar assumed): Na4EDTA mg per mg of the product's metal salt as mixed.",
   "impurities": {
     "analog": true,
     "analog_n": 7,
@@ -111,7 +111,7 @@
       }
     },
     "note": "Analog: min-max over 7 WSDA registrant record(s) of 'Copper Sulfate' (brand not measured); '<' = reporting limit. No source reports Al. The block applies to the salt mass (the dose); the Na4EDTA share is a gap.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21"
   },
   "is_fe_chelate": false,
   "is_trace": true,
@@ -119,7 +119,7 @@
   "min_name": "Min_CuSO4_5H2O_Na4EDTA",
   "minimize": true,
   "name": "CuSO4.5H2O.Na4EDTA",
-  "note": "Composition is expressed per mass of the CuSO4.5H2O sulfate salt, not per mass of the whole chelated product: the Na carried by the Na4EDTA is stated against that same salt mass, so the fractions do not partition the product's own mass. #210: SOLNZ's Cu row used anhydrous CuSO4 (159.609) for the pentahydrate, so the vial holds 1.5644 EDTA per Cu (2833.36 mg / 452.23 = 6.265 mmol vs 4.005 mmol Cu per g of salt), not 1:1. Na 0.5762 = 4 x 22.989769 x 2.833362 / 452.23 (jar taken as Na4EDTA.4H2O, as for edta_mg_per_salt_mg; static, does not follow Na4EDTA_Molar_Mass). Ions: 1 Cu-EDTA complex (z2 4), 1 SO4, 4 x 1.5644 Na+, and 0.5644 free EDTA4- per salt formula unit; only count x charge^2 enters the ionic sum.",
+  "note": "Composition is expressed per mass of the CuSO4.5H2O sulfate salt, not per mass of the whole chelated product: the Na carried by the Na4EDTA is stated against that same salt mass, so the fractions do not partition the product's own mass. SOLNZ's Cu row used anhydrous CuSO4 (159.609) for the pentahydrate, so the vial holds 1.5644 EDTA per Cu (2833.36 mg / 452.23 = 6.265 mmol vs 4.005 mmol Cu per g of salt), not 1:1. Na 0.5762 = 4 x 22.989769 x 2.833362 / 452.23 (jar taken as Na4EDTA.4H2O, as for edta_mg_per_salt_mg; static, does not follow Na4EDTA_Molar_Mass). Ions: 1 Cu-EDTA complex (z2 4), 1 SO4, 4 x 1.5644 Na+, and 0.5644 free EDTA4- per salt formula unit; only count x charge^2 enters the ionic sum.",
   "on_name": "On_CuSO4_5H2O_Na4EDTA",
   "p_name": "P_CuSO4_5H2O_Na4EDTA",
   "purity": 0.997,

@@ -1,4 +1,4 @@
-"""pH / acid-dose band and staged dosing (issue #198, phase 4).
+"""pH / acid-dose band and staged dosing.
 
 The production acid dose comes from one central `chemistry.PHBlock`. This
 module reruns that block -- every equilibrium, its ionic strength, carbonate
@@ -9,10 +9,10 @@ each proton-source uncertainty:
 - blends: each `species` inventory and, where the evidence gives them, its
   `reference_bound_protons` endpoints -- one paired dimension when the
   evidence marks the species `paired` (Resinator); and the spectator-ion
-  row's range, `Product.blend_ionic_range` (#209);
-- source waters in the acid balance: their low/high analysis (#151);
+  row's range, `Product.blend_ionic_range`;
+- source waters in the acid balance: their low/high analysis;
 - CO2-exchange progress: `CO2_Exchange_Fraction_Low/High` around the
-  production fraction (#149);
+  production fraction;
 - acid stocks: `Product.proton_band["strength"]`, applied as a molarity
   factor. A 0/0 `strength_range` (H2SO4 93.2 %, HCl) or none (ph Down)
   has zero width.
@@ -24,7 +24,7 @@ demand band over the stock-molarity band: worst high = worst-high demand /
 weakest stock, and the RSS dose band adds the strength dimensions to the
 demand dimensions in dose space. Doses here are raw (before the dispensing
 minimum). Nothing here feeds scoring or the solver; the solver stays on
-central (#198 decisions).
+central.
 
 Staged dosing: start at the worst-case-low dose, then the central (expected)
 dose, then step to the RSS-high dose in equal increments, each moving the
@@ -32,7 +32,7 @@ predicted pH by less than one strip bin (`STRIP_BIN_PH`). Predicted pH is
 the pH at which the central block's proton total equals the acid added,
 from reruns of the same block at trial pH values (the model's buffer curve).
 
-Each stage carries three predicted pH values (#203), one per CO2-exchange
+Each stage carries three predicted pH values, one per CO2-exchange
 state of the same block (`STAGE_PH_STATES`): right after adding (no CO2
 lost), after resting (the production `CO2_Exchange_Fraction`) and at air
 equilibrium. The increment count keeps every one of the three curves below
@@ -53,7 +53,7 @@ if TYPE_CHECKING:
     from .model import Product
 
 STRIP_BIN_PH = 0.25
-"""The user's strip test reads 0.25-pH bins near 6.0 (#151, #198)."""
+"""The user's strip test reads 0.25-pH bins near 6.0."""
 
 MAX_INCREMENTS = 40
 PH_SEARCH_SPAN = 4.0
@@ -62,19 +62,19 @@ PH_SEARCH_HALVINGS = 8
 """How often a non-finite bracket end is halved toward the target looking for
 a finite point (4 pH -> 0.016 pH). Far from the target the CO2-exchanged
 curves leave the model: open-air DIC grows without bound at high pH and the
-final-state ionic strength diverges (#221, target pH 8 probes pH 12)."""
+final-state ionic strength diverges (target pH 8 probes pH 12)."""
 PH_EDGE_TOLERANCE = 0.01
 """Width (pH) to which a diverging bracket end is bisected toward the edge of
-the region the model can evaluate (#221)."""
+the region the model can evaluate."""
 
 STAGE_PH_STATES: tuple[tuple[str, float | None], ...] = (
     ("predicted_pH_fresh", 0.0),
     ("predicted_pH", None),
     ("predicted_pH_air", 1.0),
 )
-"""Stage key -> CO2-exchange fraction of its predicted pH (#203): fresh mix
+"""Stage key -> CO2-exchange fraction of its predicted pH: fresh mix
 (no CO2 lost), rested (None = the block's production fraction; the key
-predates #203 and stays the rested value) and open-air equilibrium."""
+is the older one and stays the rested value) and open-air equilibrium."""
 
 
 @dataclass
@@ -127,7 +127,7 @@ def dimensions(inputs: BandInputs) -> list[BandDimension]:
                 f"{product.name} ions", product.name, "ionic",
                 ionic_low, ionic_high,
                 basis="spectator ions at the low / high composition, unlisted "
-                      "counter-ion all monovalent / all divalent (#209)"))
+                      "counter-ion all monovalent / all divalent"))
         if not product.blend_titration.get("included"):
             continue
         titration = (product.blend_titration.get("basis") or "")
@@ -139,8 +139,8 @@ def dimensions(inputs: BandInputs) -> list[BandDimension]:
             endpoints = factors.get("reference_bound_protons")
             if factors.get("paired") and endpoints:
                 # One dimension: the bound protons computed at the content
-                # low / high composition move with that content (#198,
-                # the user, 2026-10-12).
+                # low / high composition move with that content
+                # (the user, 2026-10-12).
                 out.append(BandDimension(
                     f"{product.name} {species} content + bound protons",
                     product.name, "species", factors["low"], factors["high"],
@@ -163,7 +163,7 @@ def dimensions(inputs: BandInputs) -> list[BandDimension]:
         out.append(BandDimension(
             f"{label} carbon", label, "water_carbon", "low", "high",
             basis="the water's low/high analysis: HCO3/alkalinity and every "
-                  "ion's ionic-strength term (#151)"))
+                  "ion's ionic-strength term"))  # low/high water
     low, high = inputs.exchange_range
     central = block.co2_exchange_fraction
     low = central if low is None else min(max(float(low), 0.0), central)
@@ -172,7 +172,7 @@ def dimensions(inputs: BandInputs) -> list[BandDimension]:
         out.append(BandDimension(
             "CO2 exchange", "", "exchange", low, high,
             basis=f"progress {low:.0%}-{high:.0%} around the "
-                  f"{central:.0%} setting (#149; judgment)"))
+                  f"{central:.0%} setting (judgment)"))  # until measured
     return out
 
 
@@ -299,7 +299,7 @@ def predicted_pH(block: PHBlock, inputs: BandInputs,
     when no root lies in the search bracket.
 
     The bracket is +/-PH_SEARCH_SPAN around the target, except where the model
-    diverges toward an end (non-finite or raising at that pH; #221: the
+    diverges toward an end (non-finite or raising at that pH: the
     CO2-exchanged curves past about pH 11): that end moves in to the edge of
     the region the model can evaluate (to PH_EDGE_TOLERANCE), and a root
     beyond it is not found. None also when no finite end exists within
@@ -309,7 +309,7 @@ def predicted_pH(block: PHBlock, inputs: BandInputs,
 
     ``exchange`` is the CO2-exchange fraction the buffer curve assumes: None
     keeps the block's production fraction (the rested mix), 0 is the fresh
-    mix with no CO2 lost, 1 is open-air equilibrium (#203)."""
+    mix with no CO2 lost, 1 is open-air equilibrium."""
     state: tuple = ()
     if exchange is not None:
         state = ((BandDimension("CO2 exchange state", "", "exchange",
@@ -332,7 +332,7 @@ def predicted_pH(block: PHBlock, inputs: BandInputs,
 
     def probe(pH: float) -> float:
         # Bracket ends only: far from the target the model may overflow or
-        # raise (#221); that reads as "outside the evaluable region".
+        # raise; that reads as "outside the evaluable region".
         try:
             with np.errstate(all="ignore"):
                 return excess(pH)

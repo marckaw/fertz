@@ -53,7 +53,7 @@ def main() -> None:
     print(f"fertz: data folder {data_dir}", file=sys.stderr)
 
     # chain_for_layers appends the layers' own "-SOLVED" residual if one
-    # exists -- required since issue #47, now that the baseline defaults and
+    # exists -- required now that the baseline defaults and
     # token layers no longer carry any recipe's real proportions on their
     # own. A bare token
     # tuple silently gets an almost entirely zeroed formulation for any of

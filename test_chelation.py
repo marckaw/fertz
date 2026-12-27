@@ -1,9 +1,8 @@
-"""Issue #134 EDTA chelation diagnostic. Run: python3 test_chelation.py
+"""EDTA chelation diagnostic. Run: python3 test_chelation.py
 
 No network and no live solve: stoichiometry on hand-built tables and on one
 fixed LEAFY-100 evaluation, the equilibrium against PHREEQC fixtures
-(tests/fixtures/issue134-edta-phreeqc.json, regenerate with
-phreeqc-pipeline/generate_issue134_edta_fixture.py), and the settings.
+(tests/fixtures/edta-phreeqc.json, generated from PHREEQC runs), and the settings.
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ from fertz.recipes import resolve_chain
 
 ROOT = Path(__file__).parent
 FIXTURE = json.loads(
-    (ROOT / "tests/fixtures/issue134-edta-phreeqc.json").read_text())
+    (ROOT / "tests/fixtures/edta-phreeqc.json").read_text())
 MW = 452.23
 SETTINGS = {"pH": 6.0, "Na4EDTA_Molar_Mass": MW, "EDTA_Chelated_Target": 0.9,
             "Root_Zone_pH": 6.5}
@@ -176,7 +175,7 @@ class LeafyFixedVector(unittest.TestCase):
     def test_stock_supply_per_own_metal(self):
         # EDTA : metal of a dosed vial = edta_mg_per_salt_mg x atomic mass
         # / (jar molar mass x label metal fraction): 1:1 for the Mn vial,
-        # 1.56:1 for Cu (#210).
+        # 1.56:1 for Cu.
         self.assertTrue(self.report.supply_sources["avg"])
         for name, supply in self.report.supply_sources["avg"].items():
             product = next(p for p in self.f.products if p.name == name)
@@ -194,10 +193,10 @@ class LeafyFixedVector(unittest.TestCase):
 
     def test_regression_numbers(self):
         # Pinned: LEAFY-100 initial vector, average water, ppm Na4EDTA.
-        # Re-derived for the LEAFY-100 layer re-solved 2026-11-20 (plantz
-        # #192 step 7): was 4.818 / 4.706. Again for the user's 2026-11-22
-        # manual Mo/borax/Zn proportions (700e45b): was 6.912 / 6.853.
-        # Again for the #220 step 4 re-solve (2026-11-23): was 7.000 / 6.941.
+        # Re-derived for the LEAFY-100 layer re-solved 2026-11-20:
+        # was 4.818 / 4.706. Again for the user's 2026-11-22
+        # manual Mo/borax/Zn proportions: was 6.912 / 6.853.
+        # Again for the 2026-11-23 re-solve: was 7.000 / 6.941.
         self.assertAlmostEqual(
             self.report.ppm_na4edta(self.report.demand("avg")), 6.364,
             places=2)
@@ -341,7 +340,7 @@ class StockData(unittest.TestCase):
                     "CuSO4.5H2O.Na4EDTA": 2.833362}
         for name, ratio in expected.items():
             self.assertEqual(by_name[name].edta_mg_per_salt_mg, ratio, name)
-            # SOLNZ column J: 452.23 / sheet molar mass x 1000.
+            # SOLNZ stock sheet: 452.23 / its molar mass x 1000.
             self.assertTrue(by_name[name].is_trace)
         chelates = {p.name: p.chelates for p in f.products if p.chelates}
         self.assertEqual(chelates["FeNa-EDDHA"]["Fe"]["agent"], "EDDHA")

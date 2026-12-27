@@ -58,7 +58,7 @@ class Snapshot:
                  vector: list[float] | None = None) -> "Snapshot":
         """Score a formulation as it currently stands.
 
-        Always asks for the M6 score breakdown (`breakdown=True`): every
+        Always asks for the score breakdown (`breakdown=True`): every
         caller of this classmethod is a one-off plain evaluate (a recipe
         load, an edit, an explicit re-evaluate), never the solver's own
         per-generation hot path, so the extra bookkeeping is cheap and the
@@ -76,7 +76,7 @@ class Snapshot:
 
 @dataclass(frozen=True)
 class ProgressSample:
-    """One point in a live solve's rate history (M13) -- just the fields
+    """One point in a live solve's rate history -- just the fields
     `fertz_gui.progress_chart.ProgressChartWidget` needs to draw a trend,
     stripped of `Snapshot`'s own `formulation`/`result` (a history buffer
     holding thousands of these should not also be holding thousands of

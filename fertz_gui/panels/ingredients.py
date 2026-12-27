@@ -1,19 +1,19 @@
 """
-The ingredient grid, modeled after the legacy workbook's ingredient table.
+The ingredient grid, modeled after the original's ingredient table.
 
-Column order follows the sheet (Purity, Rate, ref dose, %, On?, Static?, Qty,
+Column order follows the original (Purity, Rate, ref dose, %, On?, Static?, Qty,
 unit, Min?, Push, Bounce?) so a two-year-old scanning habit still works, and
-the sheet's blank-row section bands are reproduced as heading rows.
+the original's blank-row section bands are reproduced as heading rows.
 
-M5.1: On?/Static? edit through Session.push_edit -- they're resolved,
-per-recipe parameters (On_*/Static_*), the same pipeline M4 built for the
+On?/Static? edit through Session.push_edit -- they're resolved,
+per-recipe parameters (On_*/Static_*), the same pipeline as the
 Parameters panel. Push/Bounce/Min? edit through
 Session.push_product_field_edit instead -- plain fields on the product's own
 data/products/<slug>.json with no per-recipe concept at all. See
 session.py's "ingredient-spec edits" section for why these two channels are
 genuinely different, not just two call sites for one thing.
 
-M15.2: % (Share) also edits through push_edit -- like On?/Static? it writes
+% (Share) also edits through push_edit -- like On?/Static? it writes
 a resolved P_<name> parameter, not a product-spec field. For a plain
 product that parameter IS the displayed share (Formulation._proportions
 leaves it as its own raw value), so typing a number there is already
@@ -37,7 +37,7 @@ section -- Formulation._buffer_total_hint), since raising it is the actual
 fix whenever a buffer's % is stuck at 0% (a fresh/unsolved session) or too
 small to fit the requested share.
 
-M15.1: Purity is no longer edited from this grid at all (default-hidden,
+Purity is no longer edited from this grid at all (default-hidden,
 was the only Analysis-group cell using push_product_field_edit). It's still
 a plain product-spec field like Push/Bounce/Min?, just edited exclusively
 through "Edit ingredient..." (ingredient_editor.py) now, which already
@@ -72,7 +72,7 @@ SUPPLEMENTARY_WATER_ACID_PARAMETER = "Acid_Include_Supplementary_Water"
 SUPPLEMENTARY_WATER_BUFFER_PARAMETER = "Buffer_Include_Supplementary_Water"
 
 # Ingredient sections are presentation metadata, keyed by product identity
-# rather than inherited worksheet position. Anything not listed here falls
+# rather than inherited row position. Anything not listed here falls
 # into "Custom ingredients" automatically.
 SECTIONS: dict[str, str] = {
     "NaHCO3": "Buffers", "KHCO3": "Buffers",
@@ -132,7 +132,7 @@ _SECTION_RANK = {section: index for index, section in enumerate(SECTION_ORDER)}
 def _section_for(product) -> str:
     """Which display band a product's heading row belongs to. Base/
     supplementary water are flag-driven (product.is_base_water/
-    is_supplemental_water, issue #85), checked before the name table --
+    is_supplemental_water), checked before the name table --
     replaces what used to be a handful of literal water names in SECTIONS
     itself. Anything else not in the table above -- whether created through
     the New Ingredient dialog or hand-added straight to data/products/ --
@@ -149,7 +149,7 @@ def _products_in_display_order(products) -> list:
 
     Formulation construction order comes from products/_order.json, with a
     dual-role water's supplemental instance constructed beside its source.
-    Python product data carries no worksheet position, so this stable sort
+    Python product data carries no row position, so this stable sort
     adds only the presentation section rank and retains that canonical order
     for every product within a section.
     """
@@ -187,8 +187,8 @@ def _static_dirty(row: ProductRow) -> bool:
 
 def _static_editable(row: ProductRow) -> bool:
     """Rows with no Static_* parameter at all -- Rain, and any water's
-    supplemental instance (Extra RO H2O today; issue #48's documented
-    fallback case, extended by issue #85) -- stay read-only; every other
+    supplemental instance (Extra RO H2O today: the documented
+    fallback case) -- stay read-only; every other
     row's static-ness is a real per-recipe input."""
     return row.product.static_parameter is not None
 
@@ -218,7 +218,7 @@ def _field_set(field: str):
 
 
 def _minimize_tone(row: ProductRow) -> str:
-    """Products with a named Min_* cell (issue #132) resolve like Static_*
+    """Products with a named Min_* cell resolve like Static_*
     -- an edit lands on the parameter, in the override chain, same as
     _static_tone. The ~40 products with no named cell fall back to
     _field_tone's raw-field editing, unchanged from before this issue."""
@@ -288,7 +288,7 @@ def _dose_heat(row: ProductRow) -> float:
 def _anchor_nutrient(product) -> str | None:
     """The nutrient Rate is a target ppm *for* (Product.anchor), so its
     display precision can key off nutrient identity via nutrients.py's
-    shared nutrient_fmt() rather than a magnitude guess (issue #91): Agsil
+    shared nutrient_fmt() rather than a magnitude guess: Agsil
     16H and Si Tech both anchor on Si and both use the same one-decimal Si
     tier regardless of their very different rate values, which a magnitude
     rule can't explain but nutrient identity does cleanly.
@@ -319,8 +319,8 @@ def _dose_fmt(row: ProductRow) -> str:
     """Whole units once a row's dispensing
     floor is the mg minimum (Settings.minimum_mg), one decimal for every
     finer floor (mL/quarts/trace). Keyed off each product's real
-    unit/is_trace rather than an eyeballed magnitude cutoff (issue #91). The
-    old workbook split some trace rows further, into a third ('0.00') tier
+    unit/is_trace rather than an eyeballed magnitude cutoff. The
+    original split some trace rows further, into a third ('0.00') tier
     -- e.g. Mo/Cu chelates vs Mn/B/Zn/Fe, all sharing the identical
     minimum_mg_trace floor -- but nothing structural (floor, nutrient, unit)
     explains that split, so it reads as accumulated manual formatting drift
@@ -365,12 +365,12 @@ def _share_set(row: ProductRow, value: float) -> None:
         row.session.edit_rejected.emit(str(exc))
         return
     # Usually one dial; a lone buffer member's in-between share also moves
-    # P_Buffer_Total, which must land as one undo step (issue #185).
+    # P_Buffer_Total, which must land as one undo step.
     row.session.push_edits(edits, f"edit {row.product.name} share")
 
 
 def _share_tooltip(row: ProductRow) -> str:
-    """Two different things share the sheet's one "%" column (AD), and both
+    """Two different things share the original's one "%" column, and both
     matter for reading it correctly. For buffers/acids/base water it is a
     true group share -- Formulation._proportions normalizes each group to
     sum to 1, so 100% across NaHCO3+KHCO3 means "all buffer"; editing it is
@@ -392,7 +392,7 @@ def _share_tooltip(row: ProductRow) -> str:
 
 
 # This table intentionally uses one consistent format per nutrient, matching
-# the normal workbook format instead of carrying workbook-row-specific
+# the normal per-nutrient format instead of carrying row-specific
 # presentation metadata into Product. The raw-water-analysis tier lives
 # alongside Contributions' matching ppm table, nutrient_columns.PPM_DECIMALS.
 _PERCENT_COMPOSITION_DECIMALS = {
@@ -409,13 +409,13 @@ _PERCENT_COMPOSITION_DECIMALS = {
 
 def _composition_fmt(row: ProductRow | CompositionRangeRow,
                      nutrient: str) -> str:
-    """The workbook's per-nutrient composition precision for this row.
+    """The original's per-nutrient composition precision for this row.
 
     A water-kind product's composition dict is raw ppm, not a mass fraction
     (Product.composition's own docstring), so it needs both a different unit
     and a different precision table -- nutrient_columns.ppm_fmt(), the same
-    table Contributions' own per-nutrient ppm column uses (issue #91's
-    close, 2026-09-14 revision: the two used to diverge). Unknown future
+    table Contributions' own per-nutrient ppm column uses (the 2026-09-14
+    revision: the two used to diverge). Unknown future
     nutrients retain the old grid default for every other (non-water)
     product: four percentage decimals.
     """
@@ -455,7 +455,7 @@ def _name_tooltip(row: ProductRow) -> str:
 # column's real header and rendered content -- including a text column's
 # longest name/common_name in a loaded recipe -- then retains the result
 # through ordinary resets.
-# Issue #96: on/static/min/bounce get stretch=False -- a checkbox's natural
+# on/static/min/bounce get stretch=False -- a checkbox's natural
 # content-fit width never needs to grow, so without this they'd each keep
 # soaking up a share of any future window-resize surplus proportional to
 # their *current* width, same as every other column. Group band labels
@@ -470,12 +470,13 @@ register_columns(PANEL, [
                tone="plain", visible=False,
                get=lambda r: r.product.kind),
 
+    # Read-only here; the full-record editor owns it.
     ColumnSpec(key="purity", title="Purity", group="Analysis",
                kind="percent", fmt="{:.1%}",
                visible=False, get=lambda r: r.purity,
                tooltip=lambda r: ("Declared assay fraction. Edited via "
-                                  "\"Edit ingredient...\", not this grid "
-                                  "(M15.1).")),
+                                  "\"Edit ingredient...\", not this grid.")),
+    # The cited liquid density.
     ColumnSpec(key="density", title="Density (g/mL)", group="Analysis",
                fmt="{:.3f}",
                visible=False, get=lambda r: r.density,
@@ -483,8 +484,7 @@ register_columns(PANEL, [
                                   "correct nutrient/titration math away "
                                   "from the 1 g/mL default. Blank means no "
                                   "sourced figure. Edited via \"Edit "
-                                  "ingredient...\", not this grid. "
-                                  "Issue #153.")),
+                                  "ingredient...\", not this grid.")),
     ColumnSpec(key="rate", title="Rate", group="Analysis", fmt=_rate_fmt,
                live=True, get=lambda r: r.rate,
                tooltip=lambda r: "Target ppm for this ingredient's anchor nutrient"),
@@ -597,9 +597,9 @@ def _flag_scope(row, spec: ColumnSpec) -> tuple:
 
 def _show_context_menu(view, model: SpecTableModel, session: Session, point,
                        edit_requested, new_requested) -> None:
-    """"Edit ingredient..." (M5.2, the full-record editor for composition
+    """"Edit ingredient..." (the full-record editor for composition
     and the other fields that don't fit an inline cell -- an embedded tab
-    as of issue #98, was a modal dialog) and "New ingredient..." (M5.3)
+    now, once a modal dialog) and "New ingredient..."
     share one menu. Same view.customContextMenuRequested pattern the
     Parameters panel already uses. Edit is only enabled over an actual
     product row (a SectionRow, or empty space below the last row, has
@@ -643,7 +643,7 @@ def _show_context_menu(view, model: SpecTableModel, session: Session, point,
 
 
 class IngredientsPanel(QWidget):
-    """Issue #98: `build()`'s returned widget needs to carry a real signal
+    """`build()`'s returned widget needs to carry a real signal
     so app.py can wire the grid's right-click "Edit ingredient..." to the
     (now embedded, not modal) editor tab -- a one-line subclass rather than
     a bare QWidget, otherwise identical."""
@@ -658,7 +658,7 @@ def build(session: Session) -> QWidget:
     layout = QVBoxLayout(widget)
     layout.setContentsMargins(0, 0, 0, 0)
 
-    # M12.4: "Save ingredient changes..." used to live on the rail, with no
+    # "Save ingredient changes..." used to live on the rail, with no
     # visual connection to the grid it saves -- moved here, a small toolbar
     # row above the grid, next to where the right-click menu already lives
     # conceptually. The button's own logic (Session.save_product_edits,
@@ -685,7 +685,7 @@ def build(session: Session) -> QWidget:
         "and final-volume dilution remain included in formulation totals "
         "in either setting.")
     toolbar.addWidget(supplementary_water_acid_check)
-    # Issue #108: a second, independent opt-in sibling -- gates the
+    # A second, independent opt-in sibling -- gates the
     # buffer/nutrient-band side of the math instead of acid/pH dosing.
     supplementary_water_buffer_check = QCheckBox(
         "Include supplementary water in buffer calculation")
@@ -758,7 +758,7 @@ def build(session: Session) -> QWidget:
         sync_supplementary_water_buffer_check()
 
     bind_tab_refresh(widget, session, rebuild=_rebuild, settled=_refresh,
-                     live=model.refresh_live, annotations=model.refresh_all)  # M10
+                     live=model.refresh_live, annotations=model.refresh_all)
     sync_supplementary_water_acid_check()
     sync_supplementary_water_buffer_check()
     return widget

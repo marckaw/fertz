@@ -1,7 +1,7 @@
-"""Issue #198: evidence-layered composition derivation contracts.
+"""Evidence-layered composition derivation contracts.
 
-Phase-2 cases attach evidence through `product_patch` or a copied record;
-the phase-3 cases check the populated `data/products` evidence. Run:
+The derivation cases attach evidence through `product_patch` or a copied record;
+the population cases check the populated `data/products` evidence. Run:
 `.venv/bin/python test_evidence.py`.
 """
 from __future__ import annotations
@@ -152,7 +152,7 @@ def test_prior_blend_with_urea_and_clamps() -> None:
     raw = with_evidence(name, {"content": {
         "basis": "prior", "prior": {"population": "ky_specialty"}},
         "water": {"uptake": {"low": 0.0, "high": 0.05}}})
-    raw["composition_low"] = raw["composition_high"] = None  # phase 3 drops them
+    raw["composition_low"] = raw["composition_high"] = None  # populated records drop them
     derived = evidence.derive(raw, PRIORS)
     check_oxides_and_n_forms(derived)
     check_ordered(derived)
@@ -281,8 +281,8 @@ def test_no_evidence_is_unchanged() -> None:
         assert not product.is_stock
 
 
-# Phase 3 population by class (#198). Deferred blends keep no evidence
-# (#154 stays open for them); ph Down has no sourced strength range, and
+# Population by class. Deferred blends keep no evidence
+# yet; ph Down has no sourced strength range, and
 # HCl's is 0/0 (SDS hazard band, the user, 2026-10-12).
 DEFERRED = ("FloraGro", "Cal Mag", "BioThrive Grow", "BioThrive Bloom",
             "Si Tech", "Expert Plant Food")
@@ -290,7 +290,7 @@ STOCKS = ("CuSO4.5H2O.Na4EDTA", "FeSO4.7H2O.Na4EDTA", "MnSO4.H2O.Na4EDTA",
           "ZnSO4.7H2O.Na4EDTA", "(NH4)6Mo7O24.4H2O")
 
 
-def test_phase3_population() -> None:
+def test_evidence_population() -> None:
     formulation = Formulation.load(data_dir())
     for product in formulation.products:
         low = product.composition_low or {}
@@ -316,7 +316,7 @@ def test_phase3_population() -> None:
     for name, strength in (("H2SO4 (60.3%)", (0.96, 1.04)),
                            ("H2SO4 (93.2%)", (1.0, 1.0)),
                            ("HCl", (1.0, 1.0)),
-                           ("H3PO4", (1.0, (0.80 * 1.629) / (0.76 * 1.585)))):  # #217
+                           ("H3PO4", (1.0, (0.80 * 1.629) / (0.76 * 1.585)))):
         band = formulation.by_name[name].proton_band["strength"]
         assert close(band["low"], strength[0]) and close(band["high"], strength[1])
     assert "Sunnyside" in RECORDS["HCl"]["acid_stock"]["strength_range"]["basis"]
@@ -326,7 +326,7 @@ def test_phase3_population() -> None:
         assert RECORDS[name]["composition_low"] is None, name
 
 
-def test_phase3_titration_endpoints() -> None:
+def test_titration_endpoints() -> None:
     """MaxiBloom / Orchid Food / Resinator endpoints recompute from their
     recorded calculations."""
     try:
@@ -421,11 +421,11 @@ def main() -> None:
                  test_validation,
                  test_no_evidence_is_unchanged,
                  test_fena_eddha_stock_switch,
-                 test_phase3_population,
-                 test_phase3_titration_endpoints):
+                 test_evidence_population,
+                 test_titration_endpoints):
         test()
         print(f"{test.__name__}: ok")
-    print("issue #198 evidence derivation: ok")
+    print("evidence derivation: ok")
 
 
 if __name__ == "__main__":

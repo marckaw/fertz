@@ -2,7 +2,7 @@
 
 How the model and the solver work, and why some parts look the way they do. The README covers install and use. The pH model's validated range is in [ph-model-envelope.md](ph-model-envelope.md).
 
-FERTZ started as a port of a spreadsheet optimizer: a model (about 1,780 formulas turning product proportions into delivered ppm and a score) and a search (a commercial solver add-in, supervised by about 2,400 lines of macros that adjusted weights between phases). The model was ported as written and the search engine was replaced. The spreadsheet is no longer part of the project. `fertz/model.py` and the `data/` tree are the whole implementation.
+FERTZ started as a port of a spreadsheet optimizer: a model (about 1,780 formulas turning product proportions into delivered ppm and a score) and a search (a commercial solver add-in, supervised by about 2,400 lines of macros that adjusted weights between phases). The model was ported as written and the search engine was replaced. The spreadsheet is no longer part of the project; code comments call it "the original optimizer", or "the original". `fertz/model.py` and the `data/` tree are the whole implementation.
 
 ## Recipes are chains, not snapshots
 
@@ -52,7 +52,7 @@ A single-nutrient band (bicarbonate) uses the same machinery. Only the numerator
 
 ## What the tests check
 
-The model is checked against its own explicit contracts. The tests live in `tests/test_scripts.py`, which runs the root `test_*.py` scripts. They're marked `fast`, `slow` or `gui`.
+The model is checked against its own explicit contracts. The tests live in `tests/test_scripts.py`, which runs the root `test_*.py` scripts it lists, marked `fast`, `slow` or `gui`. It names each script it leaves out and why, and a test fails on a script that is neither listed nor named. Some listed scripts need files that only the development repository has, and are skipped elsewhere.
 
 - `test_paths.py` covers override chains, water analyses, aggregation ordering, ratio structure, model invariants and deterministic LIMITS and MINIMIZE paths.
 - `test_solver_state.py` runs serial bounded DE regressions for population fitness refresh, buffer-total acceptance and fallback, and finalization, save and reload.
@@ -152,7 +152,7 @@ MINIMIZE also has a second, faster mechanism on top of its ladder (`Driver._mini
 The search itself (`Driver._search`) runs on [pymoo](https://pymoo.org)'s `DE` algorithm through an explicit ask/tell loop, one generation per iteration. It doesn't use scipy's `differential_evolution` convenience function. scipy's default strategy (`best1bin`) builds every trial from the single best population member, which collapses population diversity once a phase settles near a local optimum: the difference vectors driving mutation shrink toward zero and the search stalls even as LIMITS and MINIMIZE keep escalating their weight. Owning the loop also makes three changes possible:
 
 - `target-to-best/1/bin` in place of `best1bin`. Every trial still blends toward the best member, but starts from its own target individual rather than the best itself, which keeps per-individual variation alive.
-- F/CR dithering, reassigned every generation. F keeps scipy's default dithering range (0.5 to 1.0). CR is centered on `min(0.2, MutationItems / ItemCount)` with `MutationItems = 5` (halved in BOUNCE): how many ingredients should change per trial, tuned by hand to 5-7. scipy's default recombination of 0.7 would change about 20 of about 29 ingredients per trial for a typical recipe.
+- F/CR dithering, reassigned every generation. F keeps scipy's default dithering range (0.5 to 1.0). CR is centered on `min(0.2, MUTATION_ITEMS / free products)` with `MUTATION_ITEMS = 5` (halved in BOUNCE): how many ingredients should change per trial, tuned by hand to 5-7. scipy's default recombination of 0.7 would change about 20 of about 29 ingredients per trial for a typical recipe.
 - `_ZeroInjection`, a repair operator run every generation that snaps a few coordinates of freshly-bred offspring to exactly zero. A product's dose only reaches zero at `proportion == 0` exactly (or, in hard-limits phases, below its dispensing floor), and DE's mutation and crossover have no mechanism that snaps a continuous coordinate to a bound. This operator makes "drop this ingredient" reachable on purpose. pymoo's `ImprovementReplacement` keeps an injected offspring only if it scores better, so it's safe to run unconditionally.
 
 `popsize` is a multiplier on the variable count, 10 per variable in every phase. Constants still marked as untuned starting guesses: `DITHER_CR_SPREAD`, `ZERO_INJECT`, `ZERO_INJECT_MAX` and `ZERO_INJECT_RANK_DECAY`.

@@ -1,5 +1,5 @@
 {
-  "generator": "phreeqc-pipeline/sweep_envelope.py (PHREEQC 3.7.3, phreeqc.dat)",
+  "generator": "PHREEQC 3.7.3, phreeqc.dat",
   "rule": "pH range: widest contiguous run of targets around 6.0 where every recipe, fresh and exchanged, has |model acid / PHREEQC acid - 1| <= 0.02; a row where PHREEQC's zero-acid pH is at or below the target needs no acid and passes only if the model doses none. Temperature range: 50-86 F if every change in PHREEQC's pH-6 acid vs 77 F is within 0.02, else the widest contiguous run around 77 F.",
   "limit": 0.02,
   "claimed_pH_range": [

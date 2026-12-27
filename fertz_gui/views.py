@@ -36,7 +36,7 @@ class GroupHeaderView(QHeaderView):
     """A horizontal header with a second row above the normal one, merging
     `ColumnSpec.group` into a real spanning band -- Qt has no native
     two-row header (`SpecTableModel.headerData`'s old comment said so; this
-    class is the fix M9.2 asked for), so it's painted by hand:
+    class is the fix that was asked for), so it's painted by hand:
 
     - `paintSection` still draws each column's own title via the base
       implementation, just into a rect shortened by `BAND_HEIGHT` so it
@@ -95,8 +95,8 @@ class GroupHeaderView(QHeaderView):
 
     def paintEvent(self, event) -> None:
         # Two things learned the hard way (confirmed against a minimal
-        # repro under `QT_QPA_PLATFORM=offscreen`, the platform the M9.2
-        # smoke test renders through -- see gui_smoke.py in scratch):
+        # repro under `QT_QPA_PLATFORM=offscreen`, the platform the
+        # smoke test renders through):
         # 1. `QHeaderView` is a `QAbstractScrollArea` under the hood even
         #    though it never actually scrolls on its own -- painting must
         #    target `self.viewport()`, not `self`. `QPainter(self)` here
@@ -209,14 +209,14 @@ class _AutoFitTableView(QTableView):
 
 def make_grid(model: SpecTableModel, *, row_height: int = 20,
               panel_key: str | None = None, sortable: bool = False) -> QTableView:
-    """A dense, spreadsheet-shaped view over a SpecTableModel.
+    """A dense, grid-shaped view over a SpecTableModel.
 
     `panel_key` turns on saved layout and the right-click column chooser --
     omit it (the log tab has no grid at all, so this never applies there;
     every table panel should pass its own PANEL constant) only for a grid
     that deliberately wants no persistence.
 
-    `sortable` (M16.1) turns on column-header-click sorting via
+    `sortable` turns on column-header-click sorting via
     `SpecTableModel.sort()`. Off by default -- leave it off for any grid
     whose row order expresses grouping via `SectionRow`s (that model method
     itself refuses to reorder such a grid, but there is no reason to invite
@@ -237,7 +237,7 @@ def make_grid(model: SpecTableModel, *, row_height: int = 20,
     # flags() is what actually gates editing per-cell (a column with no
     # `set`, or `editable(row)` returning False, stays read-only regardless
     # of these triggers) -- so enabling triggers here is safe for every
-    # panel, not just the ones M4 makes editable.
+    # panel, not just the editable ones.
     view.setEditTriggers(
         QAbstractItemView.DoubleClicked | QAbstractItemView.EditKeyPressed)
     view.setItemDelegate(EditorDelegate(view))
@@ -254,7 +254,7 @@ def make_grid(model: SpecTableModel, *, row_height: int = 20,
     horizontal.setDefaultAlignment(Qt.AlignCenter)
     horizontal.setHighlightSections(False)
     horizontal.setSectionsMovable(panel_key is not None)
-    # Issue #89 follow-up: GroupHeaderView hand-paints its merged group
+    # A follow-up fix: GroupHeaderView hand-paints its merged group
     # band, and its paintEvent only repaints a section's title text when it
     # intersects Qt's own dirty rect for that paint call -- a reasonable
     # optimization for an ordinary repaint, but during a live column-width
@@ -292,12 +292,12 @@ def make_grid(model: SpecTableModel, *, row_height: int = 20,
     # call usually sees no rows and lays out only headers. `fitted` stays
     # empty in that case; the first non-empty reset below performs one
     # display-only fit. Ordinary later resets retain widths instead of
-    # repeatedly asking Qt for every role in every cell (issue #145).
+    # repeatedly asking Qt for every role in every cell.
     span_sections(view, model)
     apply_widths(view, model, state["fitted"])
 
     def _on_reset():
-        # M16.1: model.sort() is itself a beginResetModel/endResetModel
+        # model.sort() is itself a beginResetModel/endResetModel
         # pair, so the reapply-sort call below re-fires modelReset and
         # would re-enter this handler forever without this guard.
         if state["sorting"]:
@@ -431,7 +431,7 @@ def apply_widths(view: QTableView, model: SpecTableModel,
     if has_rows:
         for row in range(model.rowCount()):
             # Section labels deliberately span their row and must not widen
-            # column zero (the #129 behavior this replaces).
+            # column zero (the behavior this replaces).
             if getattr(model.row_at(row), "is_section", False):
                 continue
             for column, spec in columns:
@@ -449,13 +449,13 @@ def apply_widths(view: QTableView, model: SpecTableModel,
 
 
 def span_sections(view: QTableView, model: SpecTableModel) -> None:
-    """Run each heading row across the full width, the way the sheet's blank
+    """Run each heading row across the full width, the way the original's blank
     separator rows read as one band rather than a row of empty cells. A
     section with group labels instead has a left title band plus merged
     subheaders positioned over their own column groups."""
     # QTableView keeps spans by row/column coordinate across a model reset.
     # Expansion inserts two rows, so an old section span otherwise lands on
-    # whichever detail/product row moved into that coordinate (issue #82).
+    # whichever detail/product row moved into that coordinate.
     # Always discard the previous coordinate map before rebuilding it from
     # the model's current SectionRows.
     view.clearSpans()
@@ -497,7 +497,7 @@ def _ensure_group_widths(view: QTableView, model: SpecTableModel) -> None:
     gives an ordinary column header -- `apply_widths()` sizes each column
     off its header text and cell content, but never measures a *group*
     label's text, so a run whose columns are individually well-fitted can
-    still be too narrow for the band drawn across them (issue #96: with
+    still be too narrow for the band drawn across them (with
     `kind`/`purity` hidden by default, "Analysis" spans only
     `rate`, which content-fits far short of the word "Analysis").
 
@@ -794,7 +794,7 @@ def _reset_layout(view: QTableView, model: SpecTableModel, panel_key: str,
     _redistribute_surplus(view, model, state)
 
 
-# -- cell flags (M10) --------------------------------------------------------
+# -- cell flags --------------------------------------------------------
 
 def install_flag_context_menu(view: QTableView, model: SpecTableModel,
                               session) -> None:

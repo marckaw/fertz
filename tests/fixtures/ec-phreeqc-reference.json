@@ -1,5 +1,5 @@
 {
-  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; phreeqc-pipeline/generate_issue169_ec_fixture.py",
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0",
   "database": "phreeqc.dat from phreeqc3 tag v3.7.3, with AmmH+ -dw 1.98e-9 312 0.95 4.53 (NH4+'s line)",
   "tolerance_relative": 0.03,
   "note": "PHREEQC ionic strength (mu) and specific conductance (SC, uS/cm at 25 C) of the benchmark's mix of each saved recipe, fresh and at the recipe's CO2 exchange, and of three pure salts. The tests compare the model's inventory (ions.phreeqc_comparable: chelates, trace metals, Mo and the unlisted pool dropped, nitrate closing the charge) with these values. model_at_generation is for reading only.",

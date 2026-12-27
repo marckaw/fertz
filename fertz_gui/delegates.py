@@ -20,7 +20,7 @@ from . import formatting
 from .widgets import ComboBox
 
 _TRIANGLE_SIZE = 6  # px -- small enough to sit in a corner without crowding
-# the cell's own text, matching Excel's own comment-indicator scale.
+# the cell's own text, matching the familiar comment-marker scale.
 
 
 class EditorDelegate(QStyledItemDelegate):
@@ -49,7 +49,7 @@ class EditorDelegate(QStyledItemDelegate):
 
         if kind == "bool":
             if spec.kind == "bool":
-                # Issue #89: a real bool column now toggles with a single
+                # A real bool column now toggles with a single
                 # click on the checkbox glyph itself (flags() grants
                 # ItemIsUserCheckable) -- that's handled entirely inside
                 # Qt's own editorEvent, off the model's flags(), independent
@@ -114,7 +114,7 @@ class EditorDelegate(QStyledItemDelegate):
             super().setModelData(editor, model, index)
 
     def paint(self, painter, option, index) -> None:
-        """The base paint, then -- M10 -- a small corner triangle when this
+        """The base paint, then a small corner triangle when this
         cell carries a flag comment, so a commented-but-uncoloured cell
         stays discoverable without hovering every cell (a coloured flag is
         already visible via _background; a comment alone otherwise has no

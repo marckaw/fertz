@@ -1,6 +1,6 @@
 """Source-of-truth contract checks for recipe-editable base variables.
 
-Water-record nitrate basis (issue #187): a water product's `composition`
+Water-record nitrate basis: a water product's `composition`
 stays on the lab-report ion basis -- `NO3` is the nitrate *ion* in ppm, `N` is
 total nitrogen -- and `Formulation._add_water` converts NO3 to nitrate-N
 (`chemistry.NITRATE_N_PER_NITRATE_ION`) as it enters the shared totals, where
@@ -16,7 +16,7 @@ class BaseVariableContractError(ValueError):
 
 # (value key, name key). A None value key means only the parameter name is
 # required: the on/proportion values live in the parameter table, not the
-# product record (issue #192). `static`, `minimize`, `push` and `bounce` stay
+# product record. `static`, `minimize`, `push` and `bounce` stay
 # as the live fallbacks for a name absent from the table.
 PRODUCT_FIELDS = (
     (None, "on_name"), (None, "p_name"), ("static", "static_name"),
@@ -84,7 +84,7 @@ def validate_base_variable_contract(spec: dict, defaults: dict) -> None:
             if name in names:
                 raise BaseVariableContractError(f"duplicate product parameter name {name!r}")
             names.add(name)
-        # Optional per-recipe stock/powder switch (issue #198).
+        # Optional per-recipe stock/powder switch.
         if product.get("stock_name") is not None:
             _require_default(defaults, product["stock_name"], product["name"])
             if product["stock_name"] in names:

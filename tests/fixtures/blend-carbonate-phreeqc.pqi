@@ -1,4 +1,4 @@
-# PHREEQC 3.7.3 reference states for issue #165's blend-carbonate species.
+# PHREEQC 3.7.3 reference states for the blend-carbonate species.
 # Each solution contains 1 mmol/kgw conserved C(4) at fixed pH; the test
 # derives carbonate- and bicarbonate-reference acid demand from the reported
 # target alkalinity.  NaCl changes ionic strength without adding alkalinity.

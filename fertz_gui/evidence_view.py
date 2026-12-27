@@ -1,4 +1,4 @@
-"""Read-only view of a product's #198/#201 composition evidence (issue #202).
+"""Read-only view of a product's composition evidence.
 
 `evidence_blocks` turns one product's record (`composition_evidence`,
 `acid_stock.strength_range`) and its derived `Product` fields into plain

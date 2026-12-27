@@ -6,7 +6,7 @@ forever, while XWayland leaves it briefly.  On that one platform we launch
 through XWayland and shrink a combo popup before Qt unmaps it, which gives
 WSLg a final geometry update instead of a stale surface.
 
-A second WSLg defect (issue #224): WSLg's compositor (Weston 1.0.79 here)
+A second WSLg defect: WSLg's compositor (Weston 1.0.79 here)
 maximizes any window, X11 or native Wayland, to about 600 x 600 px whatever
 the screen size, while marking it maximized. `wslg_fill_rect` gives the
 rectangle a window should take instead: the Windows work area (screen less
@@ -75,7 +75,7 @@ def _windows_work_area() -> tuple[int, ...] | None:
 
 def wslg_fill_rect(screen_rect: QRect,
                    work_area: tuple[int, ...] | None = None) -> QRect:
-    """Issue #224: the outer (frame) rectangle a WSLg window takes in place
+    """The outer (frame) rectangle a WSLg window takes in place
     of a maximize. `screen_rect` is Qt's screen geometry; the Windows work
     area is scaled onto it in case WSLg's coordinates differ from Windows'.
     Without a work area, the whole Qt screen."""

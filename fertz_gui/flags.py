@@ -5,7 +5,7 @@ keeps a logical cell's annotation scopes together: ``everywhere``, exact
 recipe chains, and one or more layer groups. A one-member layer group is an
 independent layer flag; a multi-member group is intentionally linked.
 
-Old M10 files are normalized in memory on read. They are only written in
+Old-format files are normalized in memory on read. They are only written in
 the v2 shape after the first annotation mutation, preserving the old
 no-write-on-load behaviour.
 """
@@ -31,7 +31,7 @@ PALETTE: dict[str, str] = {
 # ``nutrients`` deliberately remains shared by Nutrients and Toxic Levels:
 # their Cap/Weight columns describe the same underlying nutrient setting.
 #
-# ``notes`` backs the Notes tab's single whole-recipe note (issue #87) --
+# ``notes`` backs the Notes tab's single whole-recipe note --
 # not a grid cell, but the same CellKey/FlagTarget scoping machinery fits a
 # singleton CellKey("notes", "recipe") just as well as a real cell.
 _BUCKETS = {

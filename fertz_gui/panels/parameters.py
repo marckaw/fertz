@@ -1,6 +1,6 @@
 """
 Every resolved parameter, grouped by mechanism -- or, toggled on, grouped
-by nutrient instead (issue #109).
+by nutrient instead.
 
 These used to be scattered across several separate control panels (Minimize,
 Bounce, Discourage, batch/mix, Acid, Limits blocks) and a score dashboard.
@@ -44,7 +44,7 @@ from ..views import add_flag_actions, make_grid
 PANEL = "parameters"
 
 # These bands aren't nutrient-scoped, so both GROUPS (mechanism view) and
-# NUTRIENT_GROUPS (by-nutrient view, issue #109) use them unchanged -- named
+# NUTRIENT_GROUPS (by-nutrient view) use them unchanged -- named
 # functions rather than copied lambdas so their definitions cannot drift.
 def _is_solver_state(n: str) -> bool:
     return n.startswith(("Minimize_", "Limits_", "Bounce_W", "Bounce_Mode",
@@ -59,7 +59,7 @@ def _is_scores(n: str) -> bool:
 
 def _is_batch(n: str) -> bool:
     return n in {"Gallons", "Gallons_Total", "Quarts", "Drain",
-                 "Reservoir_Report",   # issue #182: HYDRO's dump-point report
+                 "Reservoir_Report",   # HYDRO's dump-point report
                  "Min_ml", "Min_mg", "Min_qt", "Min_ml_Trace",
                  "Min_mg_Trace", "Water_Weight_Sum"}
 
@@ -78,12 +78,12 @@ def _is_acid(n: str) -> bool:
 
 
 def _is_chelation(n: str) -> bool:
-    # Issue #134: display-only EDTA chelation settings (Ratios tab block).
+    # Display-only EDTA chelation settings (Ratios tab block).
     return n in {"Na4EDTA_Molar_Mass", "EDTA_Chelated_Target", "Root_Zone_pH"}
 
 
 def _is_ec(n: str) -> bool:
-    # Issue #169: predicted-EC band (EC_Min, EC_Max) and its weight.
+    # Predicted-EC band (EC_Min, EC_Max) and its weight.
     return n in {"EC_Min", "EC_Max", "EC_W"}
 
 
@@ -132,7 +132,7 @@ GROUPS: list[tuple[str, callable]] = [
 ]
 FALLBACK = "Other"
 
-# By-nutrient view (issue #109): the same 436-odd names, banded so all of
+# By-nutrient view: the same 436-odd names, banded so all of
 # one nutrient's parameters (its limit, weight, total, rate, ...) sit under
 # one heading instead of scattered across the mechanism bands above.
 #
@@ -265,18 +265,18 @@ def _group_for(name: str, groups: list[tuple[str, callable]] = GROUPS) -> str:
     return FALLBACK
 
 
-# The one static (non-conditional) fill the sheet applies to specific named
-# cells rather than to a whole column: C89/D89 (Model_Ideal/_Limits) and
-# C91/D91 (Quality_Ideal/_Limits) all carry BENCHMARK's #A9D08E, confirmed
-# by a live read of TEST -- the benchmark set by the last completed solve
+# The one static (non-conditional) fill the original applies to specific named
+# cells rather than to a whole column: Model_Ideal/_Limits and
+# Quality_Ideal/_Limits all carry BENCHMARK's #A9D08E, confirmed
+# by a live read of the original -- the benchmark set by the last completed solve
 # (fertz/solver.py's Driver, see its "Quality_Ideal and Model_Ideal are set
-# once, at the end of the" comment), not a per-run computed output. M9.1.
+# once, at the end of the" comment), not a per-run computed output.
 _BENCHMARK_NAMES = {"Quality_Ideal", "Quality_Ideal_Limits",
                      "Model_Ideal", "Model_Ideal_Limits"}
 
 
 def _tone(row: ParameterRow) -> str:
-    """Edited (session.edits, M4.2) reads amber -- the sheet's "deliberately
+    """Edited (session.edits) reads amber -- the original's "deliberately
     overridden" colour -- ahead of the derived/stored split; a plain stored
     value still reads as input and a formula output as output. Benchmark
     checked after edited, so a deliberate override of one of these still
@@ -291,7 +291,7 @@ def _tone(row: ParameterRow) -> str:
 def _set_value(row: ParameterRow, value) -> None:
     """The delegate hands back a Python bool/float already matching
     row.value's own type (see delegates.EditorDelegate), so no parsing is
-    needed here -- just route it through the undoable entry point (M4.3)."""
+    needed here -- just route it through the undoable entry point."""
     row.session.push_edit(row.name, value)
 
 
@@ -303,9 +303,9 @@ register_columns(PANEL, [
                get_edit=lambda r: r.value,
                set=_set_value,
                # A derived cell is never edited by a plain double-click --
-               # M4.3 adds the explicit right-click "override with a
-               # literal" action, the only sanctioned way in for one of
-               # these (see ColumnSpec.editable's own docstring for why).
+               # the only sanctioned way in for one of these is the explicit
+               # right-click "override with a literal" action (see
+               # ColumnSpec.editable's own docstring for why).
                editable=lambda r: not r.is_derived,
                dirty=lambda r: r.session.is_edited(r.name),
                tooltip=lambda r: r.session.describe_parameter(r.name)),
@@ -366,7 +366,7 @@ def build_rows(session: Session, by_nutrient: bool = False) -> list:
 
 
 def _override_with_literal(view, session: Session, row: ParameterRow) -> None:
-    """The only sanctioned way to edit a derived parameter (M4.3) -- a
+    """The only sanctioned way to edit a derived parameter -- a
     plain double-click stays refused (ColumnSpec.editable on the Value
     column), since silently dropping a derivation via an ordinary edit
     would produce a wrong number with no visible cause."""
@@ -423,7 +423,7 @@ def build(session: Session) -> QWidget:
     layout = QVBoxLayout(widget)
     layout.setContentsMargins(0, 0, 0, 0)
 
-    # Issue #109: the checked-by-default view groups both nutrient and
+    # The checked-by-default view groups both nutrient and
     # ingredient parameters; the mechanism grouping remains one click away.
     toolbar = QHBoxLayout()
     toolbar.setContentsMargins(0, 0, 0, 4)
@@ -523,5 +523,5 @@ def build(session: Session) -> QWidget:
     by_nutrient_check.toggled.connect(_regroup)
     bind_tab_refresh(widget, session, rebuild=_sync_rows,
                      settled=_sync_rows, live=model.refresh_live,
-                     annotations=model.refresh_all)   # M10
+                     annotations=model.refresh_all)
     return widget

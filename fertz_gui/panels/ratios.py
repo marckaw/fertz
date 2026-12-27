@@ -1,24 +1,24 @@
 """
 Ratio checks -- all twenty-two ratio_blocks rows (five that started life
 as "wide" blocks -- Ca:N, K:Ca, Mg:N, K:Mg, Ca:Mg -- compact ones,
-plus the HCO3 nutrient band and five composite-operand checks; the wide/compact split was the sheet's own
+plus the HCO3 nutrient band and five composite-operand checks; the wide/compact split was the original's own
 physical layout, not a conceptual distinction -- both kinds share one
 column set here, so they render as a single flowing list, no SectionRow
 between them) and the nutrient-combination checks (NH4+U:N, NH4+U:N ideal,
-U:N, N:P2O5, K2O:N -- rows 118-123) that have no ratio_blocks entry of
+U:N, N:P2O5, K2O:N) that have no ratio_blocks entry of
 their own.
 
 Every ratio_blocks-backed row calls Formulation._block_value -- the exact
 staticmethod Formulation._ratio_block_errors itself calls -- so this panel
 cannot disagree with the score; it only exposes what the score already
 computed and discarded (which of nine water combinations is actually
-binding, something the sheet never surfaced). The composite-operand rows
+binding, something the original never surfaced). The composite-operand rows
 (N:P2O5, K2O:N, ...) are ordinary ratio_blocks entries (`term_prefix:
 "composite"`) on the same RatioRow path, so no special-casing applies.
 
 Only one of the nine water-combination columns (A:A) is visible by
-default. The other eight become a column-chooser discovery (M8.3) or
-M17.4's per-row 3x3 detail view, rather than a second table widget, since
+default. The other eight become a column-chooser discovery or
+the per-row 3x3 detail view, rather than a second table widget, since
 ColumnSpec.visible already exists precisely to make an optional column
 cheap.
 """
@@ -48,10 +48,10 @@ from .new_ratio import NewRatioDialog
 PANEL = "ratios"
 
 VARIANT_LABELS = ["L:L", "L:A", "L:H", "A:L", "A:A", "A:H", "H:L", "H:A", "H:H"]
-# M17.3: L:L/H:H dropped from default visibility -- nine always-visible
+# L:L/H:H dropped from default visibility -- nine always-visible
 # variant columns was noise; A:A (plus the "Worst combo"/"Error" columns
 # just to its right) already says what matters day to day. Still reachable
-# via the column chooser, and via M17.4's per-row 3x3 detail view.
+# via the column chooser, and via the per-row 3x3 detail view.
 _DEFAULT_VISIBLE_VARIANTS = {"A:A"}
 
 
@@ -61,7 +61,7 @@ def _bound_set(key: str):
 
 def _bound_editable(key: str):
     """A bound with no `<key>_name` parameter (a cached-literal-only block)
-    has nothing to edit through push_edit. The Si block's Min cell (#214)
+    has nothing to edit through push_edit. The Si block's Min cell
     shows the live floor, a derived value, so it is read-only."""
     if key == "min":
         return lambda row: bool(row.block.get("min_name")) and not row.min_shows_live_floor
@@ -77,7 +77,7 @@ def _variant_column(label: str) -> ColumnSpec:
         key=f"variant_{label.replace(':', '_')}", title=label,
         # The parenthetical (Low:Avg:High, numerator:denominator) explainer
         # this band used to carry moved to the per-cell tooltip below --
-        # M9.3, once M9.2's real spanning band gave the group label actual
+        # once the real spanning band gave the group label actual
         # screen real estate to overflow in (it visibly truncated).
         group="Water combo",
         fmt="{:.3f}", live=True,
@@ -121,10 +121,10 @@ register_columns(PANEL, [
                tooltip=lambda r: r._bound_tooltip(
                    "the high end of the acceptable band", r.maximum)),
 
-    # issue #110: the worst-of-nine value and which combination produced it
+    # The worst-of-nine value and which combination produced it
     # sit immediately right of A:A (VARIANT_LABELS[4]) rather than after all
     # nine variants -- only A:A is visible by default, and the other eight
-    # exist purely for the column chooser (M8.3)/detail view (M17.4), so
+    # exist purely for the column chooser/detail view, so
     # they'd otherwise separate this pair from the number it explains.
     *[_variant_column(label) for label in VARIANT_LABELS[:5]],
 
@@ -136,7 +136,7 @@ register_columns(PANEL, [
     ColumnSpec(key="worst_variant", title="Worst combo", group="Water combo",
                kind="text", tone="plain", live=True, get=lambda r: r.worst_variant,
                tooltip=lambda r: ("which of the nine water combinations is "
-                                  "actually costing score -- the sheet only "
+                                  "actually costing score -- the original only "
                                   "ever showed the combinations, never "
                                   "which one binds")),
 
@@ -207,7 +207,7 @@ def _npk_text(table: dict, anchor: float) -> str | None:
 
 def npk_summary(ppm_low: dict, ppm: dict, ppm_high: dict,
                 anchor) -> tuple[str, str]:
-    """Issue #86: the N-P-K label (average water) and its tooltip. Display
+    """The N-P-K label (average water) and its tooltip. Display
     only -- reads the same ppm tables RatioRow._aggregations reads, so it
     cannot disagree with the N:P2O5 and K2O:N rows, and scores nothing."""
     if (isinstance(anchor, bool) or not isinstance(anchor, (int, float))
@@ -242,7 +242,7 @@ def _band_text(values, fmt="{:.2f}") -> str:
 
 
 def edta_summary(report, reason: str | None = None) -> tuple[str, str]:
-    """Issue #134: the EDTA chelation block text and tooltip. Display only --
+    """The EDTA chelation block text and tooltip. Display only --
     `report` is a `fertz.chelation.ChelationReport` (None with a `reason`
     when there is nothing to show); nothing here is scored."""
     if report is None:
@@ -311,7 +311,7 @@ def edta_summary(report, reason: str | None = None) -> tuple[str, str]:
         "Only ferrihydrite can precipitate; other solids (e.g. MnHPO4) and "
         "phosphate, carbonate and sulfate complexes are not modeled.",
         f"Na4EDTA molar mass {report.settings['Na4EDTA_Molar_Mass']:g} g/mol "
-        "is SOLNZ.xlsx's tetrahydrate assumption; the jar's water content "
+        "is the EDTA stock recipe's tetrahydrate assumption; the jar's water content "
         "is unmeasured. Root-zone pH is a placeholder until a pour-through "
         "reading. Ionic strength "
         f"{report.ionic_strength:.4f} (Davies).",
@@ -325,14 +325,14 @@ def edta_summary(report, reason: str | None = None) -> tuple[str, str]:
 
 
 def conflict_summary(conflicts) -> tuple[str, str]:
-    """Issue #182: the clipped-floor warning line of the Ratios tab and its
+    """The clipped-floor warning line of the Ratios tab and its
     tooltip. Empty text when no floor is clipped (the label is hidden)."""
     text = reporting.conflict_text(conflicts)
     return text, (reporting.CONFLICT_TOOLTIP if text else "")
 
 
 def reservoir_summary(dump_point) -> tuple[str, str]:
-    """Issue #182: the reservoir dump point and the top-off rule, as one
+    """The reservoir dump point and the top-off rule, as one
     two-line block, and its tooltip. Empty when the layer does not set
     `Reservoir_Report`."""
     lines = reporting.reservoir_lines(dump_point)
@@ -343,7 +343,7 @@ _EC_UNSET = "EC (77 \u00b0F): --"
 
 
 def ec_summary(ec, parameters) -> tuple[str, str]:
-    """Issue #169: the predicted-EC row of the Ratios tab and its tooltip.
+    """The predicted-EC row of the Ratios tab and its tooltip.
     Scored through `quality.band.EC`; this shows the same two checks."""
     if not ec:
         return _EC_UNSET, "No result yet."
@@ -372,15 +372,15 @@ _ABBR = {"low": "L", "avg": "A", "high": "H"}
 
 class RatioDetailView(QWidget):
     """
-    M17.4: a 3x3 grid (numerator aggregation x denominator aggregation)
+    A 3x3 grid (numerator aggregation x denominator aggregation)
     showing every one of row.values for whichever row is currently
-    selected in the main table. The sheet never surfaced more than three
+    selected in the main table. The original never surfaced more than three
     hand-picked combinations (L:L/A:A/H:H) at once; this shows all nine on
-    selection rather than adding more always-visible columns (M17.3's own
-    move was the opposite direction).
+    selection rather than adding more always-visible columns (the opposite
+    of the earlier move).
 
     Reads row.values directly -- uniformly 9-keyed for both RatioRow and
-    CompositeRatioRow as of M17.2, so no special-casing by row type is
+    CompositeRatioRow, so no special-casing by row type is
     needed here. Per-cell heat reuses formatting.heat_brush (the same ramp
     every other Error/% column in this GUI already uses) computed via
     errors.range_error directly -- the same shared function every row's
@@ -460,8 +460,8 @@ class RatioDetailView(QWidget):
 
 
 def _show_context_menu(view, model: SpecTableModel, session: Session, point) -> None:
-    """M10's cell-flag menu (Ratios had no right-click menu before it) plus
-    M17.5's "New ratio..." and issue #100's "Edit ratio..." -- same
+    """The cell-flag menu (Ratios had no right-click menu before it) plus
+    "New ratio..." and "Edit ratio..." -- same
     menu-sharing pattern ingredients.py's "Edit ingredient.../New
     ingredient..." uses: flag actions need a real row+column clicked on,
     New is always available, Edit only when a real RatioRow (one with an
@@ -501,7 +501,7 @@ def build(session: Session) -> QWidget:
     view.customContextMenuRequested.connect(
         lambda point: _show_context_menu(view, model, session, point))
 
-    # M17.4: a splitter, not a second table widget -- the detail pane
+    # A splitter, not a second table widget -- the detail pane
     # tracks whatever row is currently selected in the main grid.
     detail = RatioDetailView()
 
@@ -511,28 +511,28 @@ def build(session: Session) -> QWidget:
 
     view.selectionModel().currentChanged.connect(_refresh_detail)
 
-    # Issue #86: the N-P-K summary of the two rows below it.
+    # The N-P-K summary of the two rows below it.
     npk_label = QLabel(_NPK_UNSET)
     npk_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
     npk_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
     npk_label.setContentsMargins(6, 4, 6, 4)
     layout.addWidget(npk_label)
 
-    # Issue #134: EDTA chelation diagnostic, beside the N-P-K summary.
+    # EDTA chelation diagnostic, beside the N-P-K summary.
     edta_label = QLabel(_EDTA_UNSET)
     edta_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
     edta_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
     edta_label.setContentsMargins(6, 4, 6, 4)
     layout.addWidget(edta_label)
 
-    # Issue #169: predicted EC against its band.
+    # Predicted EC against its band.
     ec_label = QLabel(_EC_UNSET)
     ec_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
     ec_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
     ec_label.setContentsMargins(6, 4, 6, 4)
     layout.addWidget(ec_label)
 
-    # Issue #182: floors clipped by their maxima, and the reservoir dump
+    # Floors clipped by their maxima, and the reservoir dump
     # point with its top-off rule (HYDRO). Hidden while empty.
     conflict_label = QLabel("")
     reservoir_label = QLabel("")
@@ -606,6 +606,6 @@ def build(session: Session) -> QWidget:
         _refresh_label()
 
     bind_tab_refresh(widget, session, rebuild=_rebuild, settled=_refresh,
-                     live=_refresh_live, annotations=model.refresh_all)  # M10
+                     live=_refresh_live, annotations=model.refresh_all)
     _refresh_label()
     return widget

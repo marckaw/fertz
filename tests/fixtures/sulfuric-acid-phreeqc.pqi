@@ -1,4 +1,4 @@
-# PHREEQC 3.7.3 reference cases for issue #74. Run with phreeqc.dat.
+# PHREEQC 3.7.3 reference cases for sulfuric and phosphoric acid. Run with phreeqc.dat.
 # Each solution fixes pH and supplies 1 mmol/kgw of sulfate or phosphate.
 # SELECTED_OUTPUT reports the acid-family species fractions and their mean
 # released proton count; no routine test needs a local PHREEQC executable.

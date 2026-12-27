@@ -1,4 +1,4 @@
-"""Precision fertigation formulation model, ported from FERTZ-CUR.xlsm."""
+"""Precision fertigation formulation model."""
 
 from . import chelation
 from . import chemistry

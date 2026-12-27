@@ -1,5 +1,5 @@
 {
-  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0; phreeqc-pipeline/generate_issue205_ion_pair_fixture.py",
+  "generator": "PHREEQC 3.7.3 (phreeqc3 tag v3.7.3) via phreeqpy 0.6.0",
   "database": "phreeqc.dat from phreeqc3 tag v3.7.3",
   "speciation_tolerance_points": 0.8,
   "recipe_gap_limit": 0.012,

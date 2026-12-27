@@ -22,7 +22,7 @@ mass-action ratio. They are not a blanket multiplier on the final proton
 balance: fixed strong-acid/base equivalents remain fixed when spectator ionic
 strength changes.
 
-Proton forms, one per product, classified from the sheet:
+Proton forms, one per product:
 
     direct          fixed strong bases (for example KOH) -- one equivalent
     stoichiometric  scaled by the ion count on the row
@@ -62,10 +62,10 @@ from . import ions
 # activity, so neutral species deliberately retain gamma = 1.
 ACTIVITY_MODEL = "Davies"
 ACTIVITY_MODEL_MAX_IONIC_STRENGTH = 0.5
-# Where the acid-dose model was checked against PHREEQC (issue #78, T46): not
+# Where the acid-dose model was checked against PHREEQC: not
 # Settings values, they state a test range, not a preference. Source:
-# docs/reports/ph-envelope-sweep-2026-11.json (phreeqc-pipeline/
-# sweep_envelope.py); docs/ph-model-envelope.md explains the rule. Target pH:
+# a PHREEQC envelope sweep of 2026-11; docs/ph-model-envelope.md explains
+# the rule. Target pH:
 # widest range around 6.0 where the model's acid is within +/-2 % of
 # PHREEQC's on the three saved recipes, fresh and at 90 % exchange, on 0.25
 # steps; both ends are the sweep's own limits. The temperature range is where
@@ -79,8 +79,8 @@ DAVIES_A = 0.51
 
 # Standard atomic weights, g/mol: the one element-mass table for the package
 # and the scripts. Fixed here so a result does not drift with a periodic-table
-# package. model.ACID_STOCK_ATOMIC_WEIGHTS is frozen apart from it on purpose
-# (#75). Compound masses quoted as literals (NO3, HCO3) keep their rounding.
+# package. model.ACID_STOCK_ATOMIC_WEIGHTS is frozen apart from it on purpose.
+# Compound masses quoted as literals (NO3, HCO3) keep their rounding.
 ELEMENT_MASS = {
     "H": 1.008, "B": 10.81, "C": 12.011, "N": 14.007, "O": 15.999,
     "Na": 22.990, "Mg": 24.305, "P": 30.974, "S": 32.06, "Cl": 35.453,
@@ -100,7 +100,7 @@ ELEMENT_MASS = {
 # water, and their speciation is genuinely ambiguous -- B is neutral boric
 # acid at these pH values and contributes nothing, Mo is molybdate); P (of
 # order 1e-5 eq/L); and N, whose nitrate part is already counted through the
-# NO3 key. See issue #84.
+# NO3 key.
 WATER_ION_SPECIES = {
     "Ca": (ELEMENT_MASS["Ca"], 2),     # Ca2+
     "Mg": (ELEMENT_MASS["Mg"], 2),     # Mg2+
@@ -116,7 +116,7 @@ WATER_ION_SPECIES = {
 # every product composition carries NO3 as nitrate-*nitrogen* (the mass of N,
 # summing into N). Water ingestion multiplies the water NO3 by this
 # ratio so the shared NO3 total, the N-forms accounting (`Unalloc_N_W`) and
-# the ratio terms all sit on one basis (issue #187). The water records stay on
+# the ratio terms all sit on one basis. The water records stay on
 # the lab-report ion basis, and water_ionic_contribution/water_charge_balance
 # keep reading them as ions.
 NITRATE_N_PER_NITRATE_ION = ELEMENT_MASS["N"] / WATER_ION_SPECIES["NO3"][0]
@@ -136,9 +136,9 @@ CO2_HENRY_MOLAR_PER_ATM_25C = 10.0 ** -1.468
 ATMOSPHERIC_CO2_MOLE_FRACTION = 425.6e-6
 
 
-# Ca and Mg ion pairs with phosphate, sulfate and bicarbonate (issue #205).
+# Ca and Mg ion pairs with phosphate, sulfate and bicarbonate.
 # Association constants (log10 K at 25 C, activity basis) from phreeqc.dat
-# v3.7.3, archived as docs/sources/phreeqc-dat-v3.7.3-ion-pair-extract.md.
+# v3.7.3.
 # The two bicarbonate pairs are written there from CO3-2 + H+; the values
 # here subtract its HCO3- formation constant (11.435 - 10.329 and
 # 11.399 - 10.329) so they refer to M+2 + HCO3- and ride on this module's
@@ -154,7 +154,7 @@ ION_PAIR_LOG_K = {
     "MgHCO3+": 1.070,
 }
 # Fixed-point passes over free Ca and Mg. Fixed, not run to a tolerance, so
-# the scalar and batch paths do identical work on every row (#205).
+# the scalar and batch paths do identical work on every row.
 ION_PAIR_ITERATIONS = 4
 # Free-phosphate distribution the Ca/Mg mass balance uses (the phosphoric
 # acid records' Ka values). Each phosphate row keeps its own Ka for its
@@ -175,7 +175,7 @@ PAIR_ION_NUTRIENTS = {
 
 
 class IonPairs(NamedTuple):
-    """Ion-pair state of one mix at one pH (#205); floats or (N,) arrays.
+    """Ion-pair state of one mix at one pH; floats or (N,) arrays.
 
     ``h2po4``, ``hpo4`` and ``hco3`` multiply that free species' weight in
     its series: 1 + sum of K' [M] over the Ca and Mg pairs, so a value of
@@ -251,7 +251,7 @@ def ion_pair_state(pH: float, strength, calcium, magnesium, sulfate,
     and Mg start at their totals and take ``ION_PAIR_ITERATIONS`` passes of
     ligand balance then metal balance. ``strength`` is the ionic strength the
     caller holds fixed for this solve: the block feeds it the final-state
-    strength of its fixed point (#207), so the charge the pairs remove is
+    strength of its fixed point, so the charge the pairs remove is
     part of that strength.
     """
     (ca_h2, mg_h2, ca_hp, mg_hp, ca_s, mg_s, ca_c, mg_c, p1, p2, p3, c1, c2,
@@ -298,7 +298,7 @@ def carbonate_fractions(pH: float, strength, pka1: float = CARBONATE_PKA1,
     ``pH`` is hydrogen-ion activity. Davies coefficients are applied to the
     charged carbonate species in the two mass-action ratios; CO2* is neutral.
     The function accepts either a scalar or an array ionic strength.
-    ``hco3_pairing`` (:attr:`IonPairs.hco3`, #205) widens the bicarbonate
+    ``hco3_pairing`` (:attr:`IonPairs.hco3`) widens the bicarbonate
     share by its Ca and Mg pairs, which the middle fraction then includes.
     """
     strength = np.asarray(strength, dtype=float)
@@ -539,7 +539,7 @@ def activity_model_in_range(strength):
 
 
 def target_pH_in_range(target_pH):
-    """Whether the target pH is inside the PHREEQC-checked envelope (#78)."""
+    """Whether the target pH is inside the PHREEQC-checked envelope."""
     value = np.asarray(target_pH, dtype=float)
     return (value >= ENVELOPE_PH_MIN) & (value <= ENVELOPE_PH_MAX)
 
@@ -597,14 +597,14 @@ def resolve_chemistry(record: dict, constants: dict[str, float]) -> dict:
 
 
 def moles(qty_mg: float, fraction: float, molar_mass: float) -> float:
-    """Moles of a solid in the batch. Sheet column BW."""
+    """Moles of a solid in the batch."""
     if not molar_mass:
         return 0.0
     return (qty_mg * (fraction or 1.0) / 1000.0) / molar_mass
 
 
 def molarity(mol: float, volume_l: float) -> float:
-    """Sheet column BY; ``volume_l`` may be a scalar or an ``(N,)`` array."""
+    """``volume_l`` may be a scalar or an ``(N,)`` array."""
     if np.ndim(volume_l) == 0:
         return mol / volume_l if volume_l else 0.0
     mol_array, volume_array = np.broadcast_arrays(
@@ -693,9 +693,9 @@ def proton_contribution(form: str | None, mol: float, chem: dict,
                         pairs: IonPairs | None = None) -> float:
     """
     Signed protons this row demands at the working pH. Positive consumes
-    added acid; negative releases protons. Sheet column CF.
+    added acid; negative releases protons.
 
-    ``pairs`` (#205) shifts a phosphate series or component by its Ca and Mg
+    ``pairs`` shifts a phosphate series or component by its Ca and Mg
     pairs; None is the pair-free balance.
     """
     ions = chem.get("ions") or []
@@ -748,15 +748,14 @@ def proton_contribution(form: str | None, mol: float, chem: dict,
 def ionic_contribution(molar: float, chem: dict,
                        molar_secondary: float = 0.0) -> float:
     """
-    This row's term in the ionic strength sum. Sheet column CW.
+    This row's term in the ionic strength sum.
 
     Sum of (count * charge^2) over the row's ion groups, times molarity. The
     halving that turns this into ionic strength proper happens once, on the
     total.
 
     A row carrying two species (a blended salt) applies the second species'
-    molarity to the third and fourth ion groups, matching the sheet's
-    BY/BZ split.
+    molarity to the third and fourth ion groups.
     """
     ions = chem.get("ions") or []
     has_secondary = bool(chem.get("secondary")) and molar_secondary
@@ -768,7 +767,7 @@ def ionic_contribution(molar: float, chem: dict,
 
 
 def ionic_species(molar, chem: dict, molar_secondary=0.0) -> dict:
-    """Species inventory (mol/L) behind :func:`ionic_contribution` (#169).
+    """Species inventory (mol/L) behind :func:`ionic_contribution`.
 
     Same ion groups and secondary split, but keyed by the ``species`` name
     each ``chem["ions"]`` entry carries. ``molar`` and ``molar_secondary``
@@ -852,8 +851,8 @@ def water_charge_balance(composition: dict) -> tuple[float, float]:
     Electroneutrality is the one hard constraint a reported water analysis
     must satisfy, which makes this the cheapest screen there is for a figure
     that cannot be what it claims to be. It is what caught RO H2O's
-    bicarbonate column standing for dissolved CO2 rather than alkalinity
-    (issue #84); ``test_chemistry.py`` runs it over every shipped water.
+    bicarbonate column standing for dissolved CO2 rather than alkalinity;
+    ``test_chemistry.py`` runs it over every shipped water.
     """
     cations = anions = 0.0
     for nutrient, (molar_mass, charge) in WATER_ION_SPECIES.items():
@@ -870,7 +869,7 @@ def water_charge_balance(composition: dict) -> tuple[float, float]:
 # a water analysis, product compositions carry NO3 and NH4 as nitrogen mass.
 # Phosphorus is handled separately (its charge comes from the blend record).
 # Omitted: B and Si (neutral acids near pH 6), urea and unspecified organic N
-# (neutral), and the K2O/P2O5 oxide mirrors of K and P. Issue #204.
+# (neutral), and the K2O/P2O5 oxide mirrors of K and P.
 BLEND_ION_SPECIES = {
     "Ca": (ELEMENT_MASS["Ca"], 2),
     "Mg": (ELEMENT_MASS["Mg"], 2),
@@ -881,7 +880,7 @@ BLEND_ION_SPECIES = {
     "NO3": (ELEMENT_MASS["N"], -1),    # nitrate-N
     "NH4": (ELEMENT_MASS["N"], 1),     # ammonium-N
 }
-# Micronutrients, counted since #209 (the user, 2026-11-16) as divalent ions:
+# Micronutrients, counted as divalent ions (the user 2026-11-16):
 # the metals as M2+ (a DTPA chelate is 2- with the same z^2), molybdenum as
 # molybdate. Their counter-ions arrive through the unlisted-ion fill below.
 BLEND_TRACE_ION_SPECIES = {
@@ -895,7 +894,7 @@ BLEND_TRACE_ION_SPECIES = {
 PHOSPHORUS_MOLAR_MASS = ELEMENT_MASS["P"]
 PHOSPHATE_SERIES_CHARGES = (0, -1, -2, -3)
 AMMONIUM_SERIES_CHARGES = (1, 0)
-# z^2 per equivalent of a blend's unlisted counter-ion (#209): the charge the
+# z^2 per equivalent of a blend's unlisted counter-ion: the charge the
 # listed ions leave open belongs to some ion the label does not quantify.
 # All monovalent gives 1 per equivalent, all divalent (sulfate) 2; central is
 # the midpoint. Not a Settings value: a modelling convention, not a preference.
@@ -930,8 +929,7 @@ def blend_listed_species(composition: dict, record: dict | None,
                         density_g_ml: float | None = None) -> tuple[dict, float]:
     """
     (species inventory in mol per gram, net charge in eq per gram) of the
-    ions a blend's composition and blend-titration record state. Issues #204,
-    #209 and #169.
+    ions a blend's composition and blend-titration record state.
 
     A blend has no formula, so its ions are derived from the composition:
     one fixed species per nutrient (``BLEND_ION_SPECIES``,
@@ -1002,7 +1000,7 @@ def blend_listed_ions(composition: dict, record: dict | None,
                       density_g_ml: float | None = None) -> tuple[float, float]:
     """
     (sum of n * z^2, net charge), both mol per gram, of the ions
-    :func:`blend_listed_species` lists. Issues #204 and #209.
+    :func:`blend_listed_species` lists.
     """
     inventory, net = blend_listed_species(composition, record, density_g_ml)
     return ions.charge_squared_sum(inventory), net
@@ -1013,7 +1011,7 @@ def blend_species_per_gram(composition: dict, record: dict | None,
                            fill: float = UNLISTED_ION_FILL) -> dict:
     """
     The blend's full species inventory per gram: the listed ions plus the
-    unlisted counter-ion pool (#209) that closes their charge balance. The
+    unlisted counter-ion pool that closes their charge balance. The
     pool is ``"unlisted-"`` (an anion) for a net-positive blend, else
     ``"unlisted+"``, at charge magnitude ``ions.UNLISTED_CHARGE``; its amount
     makes sum of c * z^2 equal :func:`blend_ionic_per_gram` at ``fill``.
@@ -1035,8 +1033,8 @@ def blend_ionic_per_gram(composition: dict, record: dict | None,
     the un-halved convention of :func:`ionic_contribution`.
 
     The listed ions (:func:`blend_listed_ions`) plus the unlisted counter-ion
-    that closes their charge balance, at ``fill`` z^2 per equivalent (#209:
-    1 if monovalent, 2 if divalent, central 1.5).
+    that closes their charge balance, at ``fill`` z^2 per equivalent
+    (1 if monovalent, 2 if divalent, central 1.5).
     """
     squared, net = blend_listed_ions(composition, record, density_g_ml)
     return squared + abs(net) * fill
@@ -1117,7 +1115,7 @@ def _independent_release(components, pH: float, strength,
                          pairs: IonPairs | None = None):
     """Mean protons released per mole of the *primary* acid species, from a
     list of independent (uncoupled) proton components riding along with it
-    at a fixed molar ratio -- issue #161's blended-stock mechanism.
+    at a fixed molar ratio -- the blended-stock mechanism.
 
     Each component's own ``count`` is that ratio (moles of the secondary
     species per mole of primary), not a stoichiometric atom count. The
@@ -1157,7 +1155,7 @@ def _acid_state_fractions(pH: float, strength, steps,
     (len(steps) + 1, *strength.shape). State 0 is the form left after the
     strong protons; each later state has lost one more. With ``pairs`` a
     phosphate chain's H2PO4- and HPO4-2 states include their Ca and Mg
-    pairs (#205)."""
+    pairs."""
     log_h = -float(pH) * math.log(10.0)
     log_weights = [np.zeros_like(strength, dtype=float)]
     with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
@@ -1191,7 +1189,7 @@ def acid_proton_equivalents(pH: float, ionic_strength, chem: dict,
     and its charge-specific activity mass-action ratio.  Log weights avoid
     unnecessary overflow for long chains and extreme pH values.
 
-    A blended stock (issue #161's "ph Down" -- H3PO4 plus a secondary,
+    A blended stock (such as "ph Down": H3PO4 plus a secondary,
     non-coupled species riding along at a fixed molar ratio) adds
     ``chem["secondary_acid_components"]``'s own independent release on top
     of the primary chain's coupled one; unset (every pure single-compound
@@ -1222,12 +1220,12 @@ def acid_ionic_per_mole(pH: float, ionic_strength, chem: dict):
     """
     Sum of z^2 over the ions one mole of an acid leaves in the mix at the
     target pH -- the un-halved :func:`ionic_contribution` convention, scalar
-    or ``(N,)`` like :func:`acid_proton_equivalents`. Issue #204.
+    or ``(N,)`` like :func:`acid_proton_equivalents`.
 
     The anion is counted at its equilibrium state distribution (sulfate
     almost all SO4^2-, phosphate mostly H2PO4- near pH 6). The released
     protons are not counted: they are consumed by the demand the acid was
-    sized to cancel. A blended stock's secondary species (#161) add each
+    sized to cancel. A blended stock's secondary species add each
     component's own two-state charge at its ``count`` ratio.
     """
     strong, steps = _acid_speciation(chem)
@@ -1321,7 +1319,7 @@ def acid_reference_dose(demand: float, gallons: float, chem: dict, pH: float,
 
 
 # --------------------------------------------------------------------------
-# Batched evaluation (issue #21) -- see expressions.py's equivalent section
+# Batched evaluation -- see expressions.py's equivalent section
 # for the general strategy. Most of this module needs no batch sibling at
 # all: `moles`, `molarity`, and `ionic_strength` accept arrays naturally.
 # Functions below need a batch-aware implementation only where a value varies
@@ -1462,7 +1460,7 @@ def acid_reference_dose_batch(demand, gallons: float, chem: dict, pH: float,
             / molarity * 1000.0 / gallons)
 
 
-# -- Final-state ion inventory and ionic strength (issues #169, #207) ------
+# -- Final-state ion inventory and ionic strength ------
 
 # Constants of the families re-split at the target pH. Ka are on the activity
 # basis the module's other series use. Unchecked against a primary table: the
@@ -1477,7 +1475,7 @@ FINAL_STATE_PASSES = 5
 # Stop when |I_new - I_s| <= tolerance * I_new. The iteration contracts by
 # about 0.01-0.02 per pass (measured on the saved recipes), so the strength
 # the state was evaluated at is then within about the tolerance of the fixed
-# point. The spec asked for 1e-6; 1e-5 saves a pass per solve (gate 7, #169)
+# point. The spec asked for 1e-6; 1e-5 saves a pass per solve
 # and moves I by under 1e-5 relative.
 FINAL_STATE_TOLERANCE = 1.0e-5
 # Starting strength as a fraction of the as-added one. The final I sat at
@@ -1553,7 +1551,7 @@ def final_state_species(totals: dict, *, pH: float, strength, pairs,
     if pairs is not None:
         out["CaHCO3+"] = free_hco3 * constants.ca_c * ca
         out["MgHCO3+"] = free_hco3 * constants.mg_c * mg
-    # Phosphate: H3PO4 .. PO4-3 with the pair shift of #205.
+    # Phosphate: H3PO4 .. PO4-3 with the pair shift.
     phosphate = totals.get("phosphate")
     if phosphate is not None:
         free = phosphate / (1.0 + constants.p1 * f_h2 + constants.p2 * f_hp
@@ -1571,7 +1569,7 @@ def final_state_species(totals: dict, *, pH: float, strength, pairs,
     # balance counts every S as sulfate (thiosulfate included), so
     # subtracting its paired amount from the sulfate family alone drove
     # SO4-2 negative in a thiosulfate-led mix. The two agree when all S is
-    # sulfate (#169 review).
+    # sulfate.
     sulfate = totals.get("sulfate")
     if sulfate is not None:
         if pairs is not None:
@@ -1631,7 +1629,7 @@ def solve_final_state(inventory: dict, *, unnamed, pH: float,
                       as_added_strength, pair_totals, dic_fresh,
                       exchange_fraction: float, scalar: bool,
                       start_strength=None, max_passes=None) -> FinalState:
-    """Fixed-point ionic strength of the final state at the target pH (#207).
+    """Fixed-point ionic strength of the final state at the target pH.
 
     Starts from ``FINAL_STATE_START_RATIO`` x ``as_added_strength``. Each pass holds the strength ``s``
     fixed, solves the Ca/Mg ion pairs at ``s``, re-splits the carbonate,
@@ -1740,7 +1738,7 @@ ION_END_BANDS = ("low", "high")
 
 def _record_end_delta(delta: dict, species: dict,
                       endpoint_species: dict | None) -> None:
-    """Add each end's species minus nominal species into ``delta`` (#169)."""
+    """Add each end's species minus nominal species into ``delta``."""
     if not endpoint_species:
         return
     for end in ION_END_BANDS:
@@ -1750,7 +1748,7 @@ def _record_end_delta(delta: dict, species: dict,
 
 def block_conductance(block, scalar: bool, end_passes: int = 1) -> dict:
     """Specific conductance (mS/cm, 25 C) of a pH block's final mix for the
-    low-water, nominal and high-water analyses (#169).
+    low-water, nominal and high-water analyses.
 
     Nominal is the block's final-state inventory (:func:`solve_final_state`)
     and strength. An end is the nominal mix plus that end's water-ion
@@ -1843,7 +1841,7 @@ def _water_carbon_states(hco3_ppm: dict[str, float], carbonate: dict | None,
                 "basis": "legacy_bicarbonate_reference",
             }
         else:
-            # Issue #171: a single central alkalinity has only one basis to
+            # A single central alkalinity has only one basis to
             # resolve equilibrium fractions from -- the low/high bands' own
             # ionic strength must not perturb it, or a fixed alkalinity turns
             # into a non-monotonic residual.
@@ -1864,7 +1862,7 @@ class _SharedPHBlock:
 
     @property
     def ionic_strength_as_added(self):
-        """Ionic strength of every ion in its as-added state (#207)."""
+        """Ionic strength of every ion in its as-added state."""
         return ionic_strength(self.ionic_total)
 
     @property
@@ -1875,7 +1873,7 @@ class _SharedPHBlock:
     @property
     def inventory_ionic_total(self):
         """Sum of c * z^2 over :attr:`inventory`; equals ``ionic_total``
-        while :attr:`inventory_complete` (the #169 regression gate)."""
+        while :attr:`inventory_complete` (the regression gate)."""
         return ions.charge_squared_sum(self.inventory)
 
 
@@ -1906,7 +1904,7 @@ class PHBlockBatch(_SharedPHBlock):
         self._fixed_proton_total = np.zeros(n)
         self._equilibrium_rows: list[tuple[np.ndarray, dict]] = []
         self.ionic_total = np.zeros(n)
-        # Species behind ionic_total, mol/L (#169); `inventory_complete` is
+        # Species behind ionic_total, mol/L; `inventory_complete` is
         # False once a term arrives without its species.
         self.inventory: dict = {}
         self._untracked = False
@@ -1920,17 +1918,17 @@ class PHBlockBatch(_SharedPHBlock):
             raise ValueError("CO2 exchange fraction must be between 0 and 1")
         self.co2_exchange_fraction = co2_exchange_fraction
         self._blend_titration_rows: list[tuple[np.ndarray, dict, str]] = []
-        # Ca, Mg, sulfate and phosphate totals (mol) for the ion pairs (#205).
+        # Ca, Mg, sulfate and phosphate totals (mol) for the ion pairs.
         self._pair_totals = [np.zeros(n) for _ in PAIR_ION_NUTRIENTS]
         self._final_cache: tuple | None = None
         # Water ion differences of the low/high analyses from nominal (mol/L)
-        # and the EC cache (#169).
+        # and the EC cache.
         self._end_delta: dict = {"low": {}, "high": {}}
         self._ec_cache: tuple | None = None
 
     def add(self, qty_mg, chem: dict, label: str | None = None) -> None:
         """``label`` is accepted for signature parity with :meth:`PHBlock.add`
-        but ignored -- per-source proton attribution (issue #101) is
+        but ignored -- per-source proton attribution is
         scalar-path-only, the same scope as ``Result.contributions``."""
         form = chem.get("proton_form")
         if not chem.get("molar_mass"):
@@ -1968,7 +1966,7 @@ class PHBlockBatch(_SharedPHBlock):
                 self._pair_totals, (calcium, magnesium, sulfate, phosphate))]
 
     def _final_state(self) -> FinalState:
-        """Batched final-state solve (#207). The cache is keyed on the
+        """Batched final-state solve. The cache is keyed on the
         arrays' identity: every add_* rebinds the array it changes."""
         def part(value):
             return id(value) if isinstance(value, np.ndarray) else value
@@ -2098,7 +2096,7 @@ class PHBlockBatch(_SharedPHBlock):
 
     @property
     def ionic_strength(self):
-        """Batched :attr:`PHBlock.ionic_strength` (final state, #207)."""
+        """Batched :attr:`PHBlock.ionic_strength` (final state)."""
         return self._final_state().strength
 
     @property
@@ -2150,11 +2148,11 @@ class PHBlockBatch(_SharedPHBlock):
 
 @dataclass(frozen=True)
 class BandDimension:
-    """One proton-source uncertainty for :meth:`PHBlock.proton_band` (#198).
+    """One proton-source uncertainty for :meth:`PHBlock.proton_band`.
 
     ``kind`` says what a rerun changes on the calls labelled ``source``:
     ``scale`` multiplies a formula product's active mass (moles and ionic
-    strength), ``ionic`` multiplies a blend's spectator-ion row (#209),
+    strength), ``ionic`` multiplies a blend's spectator-ion row,
     ``species`` multiplies one blend species' inventory,
     ``bound_protons`` replaces that species' reference bound protons,
     ``water_carbon`` moves a source water to its "low"/"high" analysis
@@ -2190,7 +2188,7 @@ class BandRun:
 
 @dataclass
 class ProtonBand:
-    """One-at-a-time and all-adverse reruns of a PHBlock (#198).
+    """One-at-a-time and all-adverse reruns of a PHBlock.
 
     Deltas are signed proton totals relative to central. The worst-case runs
     move every dimension at once to whichever end moved the total in that
@@ -2235,7 +2233,7 @@ class PHBlock(_SharedPHBlock):
         self._fixed_sources: dict[str, float] = {}
         self._equilibrium_rows: list[tuple[float, dict, str | None]] = []
         self.ionic_total = 0.0
-        # Species behind ionic_total, mol/L (#169); `inventory_complete` is
+        # Species behind ionic_total, mol/L; `inventory_complete` is
         # False once a term arrives without its species.
         self.inventory: dict = {}
         self._untracked = False
@@ -2247,15 +2245,15 @@ class PHBlock(_SharedPHBlock):
             raise ValueError("CO2 exchange fraction must be between 0 and 1")
         self.co2_exchange_fraction = co2_exchange_fraction
         self._blend_titration_rows: list[tuple[float, dict, str, str | None]] = []
-        # Ca, Mg, sulfate and phosphate totals (mol) for the ion pairs (#205).
+        # Ca, Mg, sulfate and phosphate totals (mol) for the ion pairs.
         self._pair_totals = [0.0 for _ in PAIR_ION_NUTRIENTS]
         self._final_cache: tuple | None = None
         # Water ion differences of the low/high analyses from nominal (mol/L)
-        # and the EC cache (#169).
+        # and the EC cache.
         self._end_delta: dict = {"low": {}, "high": {}}
         self._ec_cache: tuple | None = None
         # Every add_* call, so proton_band()/rerun() can rebuild this block
-        # with one input changed (#198). References only, no copies.
+        # with one input changed. References only, no copies.
         self._calls: list[tuple[str, dict]] = []
 
     def add(self, qty_mg: float, chem: dict, label: str | None = None) -> None:
@@ -2285,7 +2283,7 @@ class PHBlock(_SharedPHBlock):
         """
         A spectator-ion row: ionic strength with no proton effect. Used
         for a water analysis, a blend product's label ions and the acids'
-        own ions (#204).
+        own ions.
 
         :meth:`add` reaches ionic strength only through one product's own
         molar mass and proton chemistry, which a water analysis has no
@@ -2295,7 +2293,7 @@ class PHBlock(_SharedPHBlock):
         low/high analysis, used only when :meth:`rerun` moves that water to
         an endpoint. ``species`` (mol/L by name; sum of c * z^2 equals
         ``contribution``) and ``endpoint_species`` are the inventory behind
-        them (#169); a term without ``species`` leaves the inventory
+        them; a term without ``species`` leaves the inventory
         incomplete.
         """
         self._calls.append(("add_ionic", {"contribution": contribution,
@@ -2315,7 +2313,7 @@ class PHBlock(_SharedPHBlock):
                       label: str | None = None) -> None:
         """
         Moles of Ca, Mg, sulfate and phosphate in the final mix, for the
-        ion-pair balance (#205). No proton or ionic-strength effect of its
+        ion-pair balance. No proton or ionic-strength effect of its
         own: the weak species and the ionic terms enter through the other
         add_* methods. The model calls it once with the nutrient totals of
         everything but the acids, then once per acid with that acid's own
@@ -2330,7 +2328,7 @@ class PHBlock(_SharedPHBlock):
                 self._pair_totals, (calcium, magnesium, sulfate, phosphate))]
 
     def _final_state(self) -> FinalState:
-        """Final-state solve (#207), cached until a call changes the block."""
+        """Final-state solve, cached until a call changes the block."""
         key = (len(self._calls), self.pH, self.ionic_total, self.volume_l,
                self.co2_exchange_fraction, self._carbonate_dic["avg"],
                *self._pair_totals)
@@ -2442,7 +2440,7 @@ class PHBlock(_SharedPHBlock):
 
         ``central`` ("low"/"high") makes that endpoint's carbon state the
         water's state at all three keys -- the source-water carbon
-        dimension of :meth:`proton_band` (#151/#198).
+        dimension of :meth:`proton_band`.
         """
         self._calls.append(("add_water_carbon", {
             "hco3_ppm": hco3_ppm, "delivered_litres": delivered_litres,
@@ -2638,7 +2636,7 @@ class PHBlock(_SharedPHBlock):
     @property
     def ionic_strength(self) -> float:
         """Ionic strength of the final state at the target pH: the fixed
-        point of :func:`solve_final_state` (#207). Demand, ion pairs, the
+        point of :func:`solve_final_state`. Demand, ion pairs, the
         carbonate target and the proton band all read this."""
         return self._final_state().strength
 
@@ -2690,7 +2688,7 @@ class PHBlock(_SharedPHBlock):
     @property
     def proton_sources(self) -> dict[str, float]:
         """Proton balance broken out per labelled contributor. Reporting
-        only -- see :meth:`add`'s ``label`` and issue #101."""
+        only -- see :meth:`add`'s ``label``."""
         sources = self._fresh_proton_by_source()
         contribution = self.co2_exchange_contribution
         if contribution:
@@ -2710,20 +2708,20 @@ class PHBlock(_SharedPHBlock):
         the KHCO3/NaHCO3 buffers) and the acids, which are dosed after it.
 
         Zero whenever the rest of the batch still needs acid. Positive only
-        when it is already more acidic than the target (issue #180's
-        negative balance). Each salt mole adds ``1 - final_factor * (1 -
+        when it is already more acidic than the target (the negative
+        balance). Each salt mole adds ``1 - final_factor * (1 -
         co2_exchange_fraction)`` to :attr:`proton_total` (its alkalinity,
         less the carbon left as carbonate at the target pH, plus its share
         of the CO2-exchange term), so removing it is closed-form. The salts'
         small ionic-strength effect is not removed. Feeds the buffers' dose
-        ruler (`HCO3_Base_Demand`, issue #179), not scoring.
+        ruler (`HCO3_Base_Demand`), not scoring.
         """
         _, _, _, final_factor = self._carbonate_target()
         salt_effect = self._salt_dic * (
             1.0 - final_factor * (1.0 - self.co2_exchange_fraction))
         return max(-(self.proton_total - salt_effect), 0.0)
 
-    # -- proton band (#198) -------------------------------------------------
+    # -- proton band -------------------------------------------------
 
     def rerun(self, settings: Iterable[tuple[BandDimension, str]] = (),
               pH: float | None = None,
@@ -2737,8 +2735,8 @@ class PHBlock(_SharedPHBlock):
         under that label: the ``add_ionic`` and ``add_pair_ions`` terms, and
         the ``add``, ``add_carbonate_salt`` and ``add_blend_titration``
         quantities. A benchmark can ask for the same mix at another acid dose
-        (#169, stage D: the fresh-mix PHREEQC comparison); the concentrate
-        report (#226) asks for every product at another strength with the
+        (the fresh-mix PHREEQC comparison); the concentrate
+        report asks for every product at another strength with the
         waters unchanged. A water's row (``add_water_carbon``) is never
         scaled: leave its label out."""
         exchange = self.co2_exchange_fraction
@@ -2765,7 +2763,7 @@ class PHBlock(_SharedPHBlock):
     def replay_calls(self, calls: Sequence[tuple[str, dict]]) -> "PHBlock":
         """A fresh block (same volume, pH and CO2 exchange) built from
         ``calls`` instead of this block's own, so a caller can re-split a
-        recorded call (#226: the pair ions by source) and still use
+        recorded call (the pair ions by source) and still use
         :meth:`rerun` on the result."""
         block = PHBlock(self.volume_l, self.pH,
                         co2_exchange_fraction=self.co2_exchange_fraction)

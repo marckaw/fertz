@@ -1,11 +1,9 @@
 """
 Turning a saved recipe's name into the override chain that actually loads it.
 
-Lives in `fertz/` rather than beside the Excel propagation scripts because
-every consumer needs it -- the CLI, the GUI, the batch solver -- and only
-some of them want openpyxl in the room (moved here 2026-09-05, the GUI
-expansion plan's B1, when issue #47 made this required rather than merely
-tidy: a bare token chain no longer reproduces any saved recipe).
+Lives in `fertz/` because every consumer needs it -- the CLI, the GUI, the batch
+solver (moved here 2026-09-05, when it became required rather than merely tidy:
+a bare token chain no longer reproduces any saved recipe).
 """
 
 from __future__ import annotations
@@ -27,21 +25,18 @@ SAVED_RECIPES = (
     "LEAFY-100-ACID",
     "LEAFY-100-HYDRO",
 )
-"""The saved recipes. The first five are the ones archived on the workbook's
-DATA sheet, in its own column order (`propagate_solved_recipes.RECIPE_COL`
-maps those five to their columns); LEAFY-100-HYDRO was added 2026-11-20
-(plantz #192, the user's call) and has no workbook column. The names themselves
-are domain facts, so anything that just needs "the
-saved recipes" (a test matrix, a batch solve) takes them from here rather
-than importing the Excel-side module for them."""
+"""The saved recipes. The first five come from the original optimizer, in its
+own order; LEAFY-100-HYDRO was added 2026-11-20 (the user's call).
+The names themselves are domain facts, so anything that just needs "the saved
+recipes" (a test matrix, a batch solve) takes them from here."""
 
 
 def chains(data_dir: str | Path) -> dict[str, tuple[str, ...]]:
     """{recipe name: its real override chain} for every saved recipe.
 
     Derived, never spelled out: hand-maintained copies of this mapping in
-    three separate test modules all silently went stale the moment issue
-    #47 gave two recipes a residual layer they hadn't had before.
+    three separate test modules all silently went stale the moment two
+    recipes got a residual layer they hadn't had before.
     """
     return {name: resolve_chain(data_dir, name) for name in SAVED_RECIPES}
 
@@ -51,7 +46,7 @@ def resolve_chain(data_dir: str | Path, name: str) -> tuple[str, ...]:
     The real override chain for a saved recipe: the recipe name's own
     hyphen-separated tokens in order, then that recipe's own residual layer
     if one exists (<name>-SOLVED.json -- the proportions no shared token
-    layer is allowed to carry, see issue #47).
+    layer is allowed to carry).
 
     No "DEFAULT" layer to prepend: `data/defaults.json` is loaded
     automatically at `ParameterSet` construction (`_install(defaults)` in
@@ -66,7 +61,7 @@ def resolve_chain(data_dir: str | Path, name: str) -> tuple[str, ...]:
     skips the residual layer entirely (nothing connects "SUCCZ-60" to
     "SUCCZ-60-SOLVED").
 
-    Since issue #47 that omission is no longer a subtle one-parameter
+    That omission is no longer a subtle one-parameter
     difference: the token layers carry no proportions at all now, so a
     chain missing its residual loads a formulation with every product's
     dose at zero. Anything building a chain from bare tokens -- a CLI
@@ -97,14 +92,14 @@ def chain_for_layers(data_dir: str | Path, layers: list[str]) -> tuple[str, ...]
     return resolve_chain(data_dir, "-".join(tokens))
 
 
-# -- writing an override layer (M4.4) ---------------------------------------
+# -- writing an override layer ---------------------------------------
 #
-# save_override.py (repo root, the CLI) and the GUI's Save-as-layer both
+# The command-line override tool and the GUI's Save-as-layer both
 # need "turn a {name: value} dict of edits into a written
-# data/overrides/<name>.json," including issue #47's guardrail against a
-# proportion leaking into a shared layer. One implementation, here, rather
-# than the GUI growing its own copy of a check that already exists as
-# CLI-only argparse code -- save_override.py now calls this too.
+# data/overrides/<name>.json," including the guardrail against a
+# proportion leaking into a shared layer. One implementation, here,
+# rather than the GUI growing its own copy of a check that already exists as
+# CLI-only argparse code -- the command-line tool now calls this too.
 
 
 SOLVED_BENCHMARK_NAMES = (
@@ -127,8 +122,8 @@ def solved_result_overrides(formulation: "Formulation",
     benchmarks are omitted: a partial phase selection that never established
     one must not turn absence into an invented value.
 
-    Factored out of fertz_gui/session.py's apply_result_as_edits (M7.2) so
-    the GUI's batch auto-save (M7.6) can reuse the same walk -- "which
+    Factored out of fertz_gui/session.py's apply_result_as_edits so
+    the GUI's batch auto-save can reuse the same walk -- "which
     products and benchmarks get written, keyed by which name" is domain
     logic, not something a second caller should re-derive by hand.
     apply_result_as_edits layers its own baseline-diff filtering on top of
@@ -159,15 +154,15 @@ def solved_result_overrides(formulation: "Formulation",
 
 def solved_snapshot_path(data_dir: str | Path, name: str) -> Path:
     """
-    Where a solved recipe's full-parameter-table snapshot lives (issue #88).
+    Where a solved recipe's full-parameter-table snapshot lives.
 
     Deliberately a sibling of data/overrides/, not a file inside it:
     ParameterSet.load() only globs data/overrides/*.json into its applied-
     layer address space, so a file here can never be picked up by
     resolve_chain()/ParameterSet.apply() and re-installed as a live
     override -- which would silently re-freeze a value at solve time
-    instead of at extraction time, the same failure shape issue #67 fixes,
-    just worse (never refreshed again without a full re-solve). This is a
+    instead of at extraction time, the same failure shape as a stale cached
+    value, just worse (never refreshed again without a full re-solve). This is a
     read-only diagnostic record of one past solve, nothing more.
     """
     return Path(data_dir) / "solved_snapshots" / f"{name}-SOLVED.json"
@@ -177,15 +172,15 @@ def solved_snapshot_payload(
         data_dir: str | Path, chain: tuple[str, ...],
         product_patch: dict[str, dict] | None = None) -> dict[str, Any]:
     """
-    The full resolved parameter table of `chain`, freshly loaded, for issue
-    #88's load-time drift diff -- deliberately separate from
+    The full resolved parameter table of `chain`, freshly loaded, for the
+    load-time drift diff -- deliberately separate from
     solved_result_overrides()'s ~29-key payload above, which stays the
     applied -SOLVED.json layer's own contract (proportions + benchmarks
     only; write_override_layer()'s ProportionLeakError guard and
     resolve_chain() both depend on that layer never carrying anything
     else).
 
-    Never taken from the solve's own Result (issue #196): that table is the
+    Never taken from the solve's own Result: that table is the
     one resolved *before* the solve, so its P_* proportions and everything
     derived from them are the old layer's, not the saved ones. The only
     table that can't drift from what Session._compute_snapshot_drift
@@ -204,10 +199,10 @@ def solved_snapshot_payload(
 
 def load_proportion_names(data_dir: str | Path) -> set[str]:
     """Every P_* product dose name, plus P_Buffer_Total -- the set of names
-    issue #47's guardrail refuses outside a <recipe>-SOLVED residual.
+    the proportion-leak guardrail refuses outside a <recipe>-SOLVED residual.
 
     Includes `extra_p_name` alongside `p_name`: a water eligible for both
-    base and supplemental roles (issue #85) carries a second proportion
+    base and supplemental roles carries a second proportion
     name for its supplemental slot (e.g. RO H2O's P_Extra_RO_H2O), which
     needs the same guard as every other dose."""
     spec = store.load_spec(data_dir)
@@ -221,19 +216,20 @@ def load_proportion_names(data_dir: str | Path) -> set[str]:
 class ProportionLeakError(ValueError):
     """A recipe-specific solved value was about to land outside SOLVED.
 
-    This covers proportions (the class's original issue #47 purpose) and
+    This covers proportions (the class's original purpose) and
     the four quality/model benchmarks saved with a result. `layer_name` is
     `leaked` the offending name(s)."""
 
     def __init__(self, layer_name: str, leaked: list[str]) -> None:
         self.layer_name = layer_name
         self.leaked = leaked
+        # The guardrail's two sources.
         super().__init__(
             f"refusing: {leaked} would land in {layer_name!r}, which isn't "
             "a <recipe>-SOLVED residual.\n"
             "Solved proportions and quality/model benchmarks are "
             "recipe-specific and belong only in that recipe's own "
-            "residual layer -- see issues #47/#70. Pass force_proportion=True "
+            "residual layer. Pass force_proportion=True "
             "(--force-proportion on the CLI) if this is genuinely "
             "intentional.")
 
@@ -243,8 +239,8 @@ def write_override_layer(data_dir: str | Path, name: str,
                          force_proportion: bool = False) -> dict[str, dict]:
     """
     Write `edits` (name -> raw value) into data/overrides/<name>.json as
-    plain {"value": ...} entries -- the same shape extract.py/ParameterSet
-    use everywhere else, so a layer this writes is indistinguishable from
+    plain {"value": ...} entries -- the same shape the data extraction and
+    ParameterSet use everywhere else, so a layer this writes is indistinguishable from
     one extraction produced.
 
     Raises ProportionLeakError, without writing anything, if `edits`
@@ -286,7 +282,7 @@ def write_solved_snapshot(data_dir: str | Path, name: str, *,
                           chain: tuple[str, ...] | None = None,
                           product_patch: dict[str, dict] | None = None) -> None:
     """
-    Write `name`'s full-parameter-table snapshot (issue #88) to
+    Write `name`'s full-parameter-table snapshot to
     solved_snapshot_path(). Always overwrites whole -- unlike
     write_override_layer, there is no partial-edit/merge concept here: a
     snapshot represents one complete solve's parameter table, not an
@@ -294,7 +290,7 @@ def write_solved_snapshot(data_dir: str | Path, name: str, *,
 
     Call *after* write_override_layer(f"{name}-SOLVED", ...) at every site
     that saves a solved recipe: the payload is a fresh load of the chain
-    with that layer applied (see solved_snapshot_payload, issue #196), so
+    with that layer applied (see solved_snapshot_payload), so
     the layer must already be on disk. `chain` defaults to
     resolve_chain(data_dir, name); a caller saving under a tracking suffix
     (BatchWorker) passes the chain that ends in its suffixed layer. This is

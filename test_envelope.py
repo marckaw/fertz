@@ -1,4 +1,4 @@
-"""pH-model validity envelope (issue #78, T46 part B): the target-pH warning
+"""pH-model validity envelope: the target-pH warning
 agrees between the scalar and batch paths, and the constants match the sweep
 report they cite.
 Run: python3 test_envelope.py"""

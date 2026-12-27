@@ -1,32 +1,32 @@
 """
-Full-record ingredient editor -- embedded tab (issue #98).
+Full-record ingredient editor -- embedded tab.
 
 The Ingredients grid's inline columns (Push, Bounce?, Min?) cover most
 *scalar* spec fields. This tab covers what doesn't fit a grid cell at all
 -- composition is a whole nutrient x fraction table, not a number, and a
 rate_expression is a small tree, not a scalar -- plus the handful of scalar
 fields that don't currently have a grid column of their own (common name,
-kind, unit, is trace) and, as of M15.1, Purity (moved here exclusively,
+kind, unit, is trace) and Purity (moved here exclusively,
 default-hidden on the grid since it's a real assay fraction feeding dose
 math, not display furniture). Reachable either directly (it's a static tab,
 like every other panel) or via the Ingredients grid's right-click "Edit
 ingredient...", which switches to this tab with that product preselected
 (app.py mediates the cross-tab wiring).
 
-Renaming a product is deliberately not offered here -- see the master GUI
-plan's M5 notes: a name change would ripple into p_name/on_name/the slug/
+Renaming a product is deliberately not offered here: a name change
+would ripple into p_name/on_name/the slug/
 every override layer that references the old parameter names, which is a
 correctness-sensitive change this dialog has no business making silently.
 
-Issue #98 also replaced the old OK/Cancel modal contract with instant
-live-commit per field, matching how every other editable surface in the app
+Instant live-commit per field replaced the old OK/Cancel modal
+contract, matching how every other editable surface in the app
 already works (Session.push_product_field_edit, the same undoable entry
 point the Ingredients grid's own inline cells use) -- there is no
 Apply/Save step here anymore, and Undo/Redo (already wired app-wide) is the
 sole revert mechanism, same as it is for a grid cell. Neither this tab nor
 the grid writes to disk directly -- that's still "Save ingredient
-changes...", same explicit-save discipline as the rest of M5. Issue #119:
-that button now lives on both tabs (this one has its own toolbar button,
+changes...", same explicit-save discipline as the other editors.
+That button now lives on both tabs (this one has its own toolbar button,
 wired in app.py the same way the grid's is), since every edit this tab
 makes needs it too.
 """
@@ -66,7 +66,7 @@ def _suggest_key(name: str) -> str:
 
 # (element, oxide, factor) -- element = oxide * factor, per fertz/model.py's
 # own batch-level derivation (Formulation._add_dosed/_evaluate_batch).
-# Issue #60: entering only one half through this editor used to save a
+# Entering only one half through this editor used to save a
 # composition dict where the two silently disagreed, with the derivation
 # step then discarding whatever independent number the other half held.
 _OXIDE_PAIRS = [("P", "P2O5", P2O5_TO_P), ("K", "K2O", K2O_TO_K)]
@@ -126,17 +126,17 @@ class CompositionEditor(QWidget):
     """One row per nutrient, an editable spin box each, plus a read-only
     informational running sum -- deliberately not enforced, since
     water/anchor rows (chemistry-derived, not a plain mass fraction)
-    legitimately don't sum to 1. Shared verbatim by M5.3's new-ingredient
+    legitimately don't sum to 1. Shared verbatim by the new-ingredient
     dialog.
 
-    M15.3 (issue #60): P/P2O5 and K/K2O are paired -- editing either half of
+    P/P2O5 and K/K2O are paired -- editing either half of
     a pair live-updates the other via _OXIDE_PAIRS' conversion factors, so
     saving a composition with the two halves out of sync is no longer
     possible from here. A composition loaded already out of sync (an
-    existing product hand-edited outside the GUI, or a pre-M15.3 mismatch)
+    existing product hand-edited outside the GUI, or an older mismatch)
     shows a warning rather than silently picking a side.
 
-    Display units (added alongside issue #60's percentage rework):
+    Display units (added alongside the percentage rework):
     `Product.composition` is a mass fraction for a plain/buffer/acid
     product but raw ppm for a water product (its own docstring,
     fertz/model.py). Every spin box here shows -- and lets the user type --
@@ -147,13 +147,13 @@ class CompositionEditor(QWidget):
     lets the caller flip modes live as the Kind combo changes, converting
     every spin's *displayed* number so nothing is silently rescaled.
 
-    Issue #98: emits `valuesChanged` once per genuine user edit (including
+    Emits `valuesChanged` once per genuine user edit (including
     a paired P/P2O5 edit, which touches two spins but should read as one
     logical change), and never during a programmatic reload
     (set_values()/set_kind()). The new-ingredient dialog never connects to
     this signal, so it sees no behavior change at all.
 
-    Issue #99 (`show_range=True` in the shared editor): two extra columns, Low and High,
+    Range columns (`show_range=True` in the shared editor): two extra columns, Low and High,
     editing `Product.composition_low`/`composition_high`. A nutrient's
     low/high is "unset" (falls back to the average, `model.py`'s own
     `product.composition_low or product.composition` then per-nutrient
@@ -171,8 +171,8 @@ class CompositionEditor(QWidget):
     (whether it was just typed or was already on disk), leaving both cells
     blank; emits `rangeChanged`, kept separate from `valuesChanged` since
     the two map to different product fields (composition_low/
-    composition_high vs. composition) that the panel commits independently
-    -- see issue #99's docs/issues file for the full design."""
+    composition_high vs. composition) that the panel commits independently.
+    """
 
     valuesChanged = Signal()
     rangeChanged = Signal()
@@ -206,7 +206,7 @@ class CompositionEditor(QWidget):
         layout.addWidget(self.oxide_warning_label)
 
         if show_range:
-            # Issue #99: same "flagged, not enforced" house style as
+            # Same "flagged, not enforced" house style as
             # oxide_warning_label above -- informational only.
             self.range_warning_label = QLabel()
             self.range_warning_label.setWordWrap(True)
@@ -218,11 +218,11 @@ class CompositionEditor(QWidget):
         # rebuild_nutrients()) never itself fires a live-pairing update --
         # only a genuine user edit (or a programmatic setValue from
         # set_values(), which reseeds a pair together anyway) does.
-        # _seeding_range is issue #99's analogous guard for the Low/High
+        # _seeding_range is the analogous guard for the Low/High
         # columns -- see set_range_values()/set_kind()/_clear_range().
         self._pairing_active = False
         self._seeding_range = False
-        # Issue #202: why the Low/High cells are read-only for an evidence
+        # Why the Low/High cells are read-only for an evidence
         # product (None = editable); see set_range_locked().
         self._range_lock_reason: str | None = None
         self._spins: dict[str, QDoubleSpinBox] = {}
@@ -246,13 +246,13 @@ class CompositionEditor(QWidget):
                         high: dict[str, float] | None = None) -> None:
         """(Re)build `self.table`'s rows and `self._spins` from scratch for
         `nutrients`, seeding each spin from `composition` (or 0.0). Shared
-        by __init__ (the real initial nutrient list, or issue #120's
+        by __init__ (the real initial nutrient list, or the
         permanently-empty one at panel-construction time) and
-        rebuild_nutrients (issue #120's later fix-up once a real list
+        rebuild_nutrients (the later fix-up once a real list
         exists) -- callers own updating the heading/sum/oxide-warning
         afterward, same as __init__ always has.
 
-        Issue #99: when `show_range` is set, also (re)builds the Low/High
+        When `show_range` is set, also (re)builds the Low/High
         spins and per-row Clear button, seeded from `low`/`high` (each
         nutrient's key membership, not just its value, tracked via
         `_low_keys`/`_high_keys` -- see the class docstring). `low`/`high`
@@ -317,7 +317,7 @@ class CompositionEditor(QWidget):
                     self._sync_oxide_pair(e, o, f, from_element=False))
 
         # Connected *last* (after the oxide-pairing lambdas above), on
-        # purpose -- issue #98: Qt runs a signal's connected slots in
+        # purpose: Qt runs a signal's connected slots in
         # connection order, so for a paired spin this guarantees
         # _sync_oxide_pair has already resynced the partner spin before
         # _update_sum recomputes the sum and considers emitting
@@ -330,7 +330,7 @@ class CompositionEditor(QWidget):
 
     def rebuild_nutrients(self, nutrients: list[str]) -> None:
         """Rebuild the row set for a nutrient list that didn't exist yet at
-        construction time (issue #120: IngredientEditorPanel.__init__ runs
+        construction time (IngredientEditorPanel.__init__ runs
         before any recipe is loaded, so the nutrient list it hands to this
         widget's constructor is always empty at first). Called from
         IngredientEditorPanel._refresh_products before its own set_values()
@@ -420,11 +420,11 @@ class CompositionEditor(QWidget):
             self._configure_spin(spin)
         for spin in self._high_spins.values():
             self._configure_spin(spin)
-        # issue #98: _update_heading/_update_sum/_check_oxide_pairs moved
+        # _update_heading/_update_sum/_check_oxide_pairs moved
         # inside this guarded block (they used to run just after it) so
         # _update_sum's own valuesChanged emission stays suppressed for
         # this whole programmatic rescale, not just the setValue loop.
-        # Issue #99: _seeding_range held the same way over the Low/High
+        # _seeding_range held the same way over the Low/High
         # rescale below, so it doesn't misread as a genuine edit either.
         self._pairing_active = True
         self._seeding_range = True
@@ -455,7 +455,7 @@ class CompositionEditor(QWidget):
         self.sum_label.setText(
             f"Sum: {total:.4f}{suffix} -- informational only, not enforced "
             "(water/anchor rows legitimately don't sum to 1)")
-        # Issue #98: gated on _pairing_active, which set_values()/set_kind()
+        # Gated on _pairing_active, which set_values()/set_kind()
         # hold for their entire reseed and _sync_oxide_pair holds for its
         # own resync -- so only a spin edited directly by the user (with
         # any paired partner already resynced, see the connection-order
@@ -489,8 +489,8 @@ class CompositionEditor(QWidget):
 
     def _check_oxide_pairs(self) -> None:
         """Flags a pair that disagrees beyond rounding -- including the
-        exact issue #60 shape (only one half ever entered, the other stuck
-        at its 0.0 default). Only fires for a pair with at least one
+        exact shape where only one half was ever entered and the other is
+        stuck at its 0.0 default. Only fires for a pair with at least one
         nonzero half; a product that carries neither P/P2O5 nor K/K2O at
         all (most of them) shows nothing. Compares in raw units so
         _OXIDE_TOLERANCE means the same thing regardless of display mode."""
@@ -517,9 +517,9 @@ class CompositionEditor(QWidget):
                 for nutrient, spin in self._spins.items() if spin.value() != 0.0}
 
     def set_values(self, composition: dict[str, float]) -> None:
-        """Reseed every spin box from raw storage units -- M5.3's
-        new-ingredient dialog uses this to reload the table when the clone
-        source changes, without rebuilding the widget; issue #98's
+        """Reseed every spin box from raw storage units -- the
+        new-ingredient dialog uses this to reload the table when the
+        clone source changes, without rebuilding the widget;
         IngredientEditorPanel uses it the same way on a product switch.
         Reseeding runs with live-pairing suppressed (same reason __init__
         wires the pairing connections only after its own initial setValue
@@ -536,7 +536,7 @@ class CompositionEditor(QWidget):
             self._pairing_active = False
         self._check_oxide_pairs()
 
-    # -- low/high range (issue #99, show_range=True only) -----------------
+    # -- low/high range (show_range=True only) -----------------
 
     def low_values(self) -> dict[str, float]:
         """Every nutrient with a genuine Low override, in raw storage
@@ -586,9 +586,8 @@ class CompositionEditor(QWidget):
         the panel on a Kind change (water only) or a product switch, same
         kind-gated pattern _update_purity_enabled already uses for Purity.
         The main composition column is unaffected -- low/high is the only
-        part of this table that's ever water-only, per issue #99's own
-        scoping (composition_low/composition_high are inert outside water,
-        see issue #123). A range locked by set_range_locked() stays
+        part of this table that's ever water-only, by design:
+        composition_low/composition_high are inert outside water. A range locked by set_range_locked() stays
         disabled whatever the caller asks."""
         if not self._show_range:
             return
@@ -601,7 +600,7 @@ class CompositionEditor(QWidget):
             button.setEnabled(enabled)
 
     def set_range_locked(self, reason: str | None) -> None:
-        """Issue #202: lock the Low/High cells with `reason` as their
+        """Lock the Low/High cells with `reason` as their
         tooltip (None unlocks them). An evidence product's range is derived
         from its `composition_evidence` block, which `evidence.derive`
         refuses to combine with explicit composition_low/high, so an edit
@@ -716,20 +715,20 @@ class CompositionEditor(QWidget):
 
 class RateExpressionEditor(QWidget):
     """
-    Structured editor for a rate_expression tree (M15.1b) -- the shape
+    Structured editor for a rate_expression tree -- the shape
     fertz/expressions.py's own docstring describes: an optional max/min
     aggregate over one or more terms, each term a product of factors, each
     factor a named parameter, a running nutrient total, or a plain
     constant, any factor optionally inverted (1/x).
 
     Edited as typed rows -- a term is a group box, a factor is a row in
-    that group's own small table -- never as an Excel-style formula string,
+    that group's own small table -- never as a formula string,
     per the user's explicit ask. Real data (data/products/*.json, checked while
     planning this) tops out at 4 terms and 3 factors per term, but nothing
     here hard-caps either; add/remove both work at any size. Shared
     verbatim by the New Ingredient dialog, same as CompositionEditor.
 
-    Issue #98: emits `valuesChanged` once per structural edit (a term or
+    Emits `valuesChanged` once per structural edit (a term or
     factor added/removed, a factor's type/value/invert changed, or the
     aggregate combo switched), guarded by `self._loading` -- held for the
     whole of set_values() -- so a programmatic reload never emits. The
@@ -773,7 +772,7 @@ class RateExpressionEditor(QWidget):
         # A rate can have several independent terms, but showing every
         # term's factor table at once makes this editor grow with the term
         # count. Keep the complete tree alive for values(), but expose one
-        # term page at a time (issue #133).
+        # term page at a time.
         term_navigation = QHBoxLayout()
         self.previous_term_button = QPushButton("Previous")
         self.previous_term_button.clicked.connect(self._previous_term)
@@ -798,7 +797,7 @@ class RateExpressionEditor(QWidget):
         self.set_values(expression)
 
     def _changed(self, *_args) -> None:
-        """Issue #98's live-commit hook -- fires once per genuine
+        """Live-commit hook -- fires once per genuine
         structural edit, never during set_values' reseed."""
         if not self._loading:
             self.valuesChanged.emit()
@@ -806,7 +805,7 @@ class RateExpressionEditor(QWidget):
     def set_names(self, parameter_names: list[str],
                   nutrient_names: list[str]) -> None:
         """Refresh the name lists a factor row's dropdowns are built from
-        (issue #120: at panel-construction time no formulation/snapshot
+        (at panel-construction time no formulation/snapshot
         exists yet, so the lists __init__ received are always empty).
         Called from IngredientEditorPanel._refresh_products before its own
         set_values() reseed. Existing factor rows keep whatever they
@@ -819,7 +818,7 @@ class RateExpressionEditor(QWidget):
     def set_values(self, expression: dict | None) -> None:
         """Reseed the whole tree -- mirrors CompositionEditor.set_values'
         role for the New Ingredient dialog's clone-source switch, and
-        (issue #98) IngredientEditorPanel's product-switch reload."""
+        IngredientEditorPanel's product-switch reload."""
         self._loading = True
         try:
             for entry in list(self._terms):
@@ -967,7 +966,7 @@ class RateExpressionEditor(QWidget):
 
         type_combo.currentIndexChanged.connect(value_stack.setCurrentIndex)
 
-        # Issue #98: wired only after the block above seeds each widget's
+        # Wired only after the block above seeds each widget's
         # initial state -- same ordering discipline the type_combo
         # connection immediately above already follows -- so constructing
         # a fresh row (here, or via set_values' reseed, guarded by
@@ -1027,7 +1026,7 @@ class RateExpressionEditor(QWidget):
 
 
 class IngredientEditorPanel(QWidget):
-    """Embedded "Edit Ingredient" tab (issue #98) -- was
+    """Embedded "Edit Ingredient" tab -- was
     IngredientEditorDialog, a modal popup opened only from the Ingredients
     grid's right-click menu. Now a static tab like every other panel
     (`@panel` below), with its own product-selector combo so it works
@@ -1056,7 +1055,7 @@ class IngredientEditorPanel(QWidget):
         # it, but every commit slot checks it uniformly for one predictable
         # rule rather than a widget-by-widget exception list.
         self._loading = False
-        # The reverse guard (issue #126): held for the duration of any
+        # The reverse guard: held for the duration of any
         # _commit*/_commit_rate() call. push_product_field_edit's
         # synchronous _rebuild_with_edits() re-emits chain_changed as a
         # side effect of the very edit a commit method is making, which
@@ -1068,7 +1067,7 @@ class IngredientEditorPanel(QWidget):
         # than clobbering a widget the commit hasn't reached yet with a
         # partially-committed spec.
         self._committing = False
-        # Issue #222: the message of the last refused Kind switch.
+        # The message of the last refused Kind switch.
         self.last_kind_refusal: str | None = None
 
         outer = QVBoxLayout(self)
@@ -1084,7 +1083,7 @@ class IngredientEditorPanel(QWidget):
         selector_row.addWidget(self.product_combo, 1)
         outer.addLayout(selector_row)
 
-        # Issue #119: "Save ingredient changes..." used to exist only on
+        # "Save ingredient changes..." used to exist only on
         # the Ingredients grid tab, even though every field edited here
         # (composition, rate, purity, density, kind, unit, common name,
         # is-trace) needs it too -- app.py wires this up the same way it
@@ -1198,10 +1197,11 @@ class IngredientEditorPanel(QWidget):
 
         container_layout.addLayout(form)
 
+        # Fixed value or computed expression.
         container_layout.addWidget(
-            QLabel("Rate (M15.1b -- only the checked mode is active; while "
-                   "Computed is checked, Value is a live read-only preview, "
-                   "issue #127):"))
+            QLabel("Rate (only the checked mode is active; while "
+                   "Computed is checked, Value is a live read-only "
+                   "preview):"))
         rate_mode_row = QHBoxLayout()
         self.rate_fixed_radio = QRadioButton("Fixed value")
         self.rate_computed_radio = QRadioButton("Computed")
@@ -1230,7 +1230,7 @@ class IngredientEditorPanel(QWidget):
         self.rate_expression_editor.valuesChanged.connect(self._commit_rate)
         container_layout.addWidget(self.rate_expression_editor)
 
-        # Issue #126: both rate widgets stay visible all the time, rather
+        # Both rate widgets stay visible all the time, rather
         # than being swapped through a QStackedWidget keyed off the radio's
         # toggled signal -- Qt only emits toggled for a button whose checked
         # state actually *changes*, so on a fresh panel's very first _load()
@@ -1241,7 +1241,7 @@ class IngredientEditorPanel(QWidget):
         # fall out of sync in the first place. Only the checked radio
         # decides which one is actually active/saved (_commit_rate below).
         #
-        # Issue #127: rate_value_spin itself is no longer unconditionally
+        # rate_value_spin itself is no longer unconditionally
         # *enabled* the way rate_expression_editor is, though -- while
         # Computed is checked it's a read-only live preview of what Computed
         # currently evaluates to for the loaded recipe (_refresh_rate_preview
@@ -1258,7 +1258,7 @@ class IngredientEditorPanel(QWidget):
         self.composition_editor.rangeChanged.connect(self._commit_range)
         container_layout.addWidget(self.composition_editor)
 
-        # Issue #202: read-only Evidence section, shown only for a product
+        # Read-only Evidence section, shown only for a product
         # whose record carries composition_evidence / acid strength_range.
         # No write path: the evidence stays in data/products/<slug>.json.
         self.evidence_section = QWidget()
@@ -1454,7 +1454,7 @@ class IngredientEditorPanel(QWidget):
             self.product_combo.addItems(names)
             if previous in names:
                 self.product_combo.setCurrentText(previous)
-        # Issue #120: the nutrient/parameter lists computed at __init__
+        # The nutrient/parameter lists computed at __init__
         # time are always empty (no formulation/snapshot exists yet then).
         # chain_changed only fires once _rebuild_with_edits has set both
         # session.formulation and session.snapshot, so by the time this
@@ -1498,7 +1498,7 @@ class IngredientEditorPanel(QWidget):
         if self._creating:
             return
         if self._committing and name == self._current_name:
-            # Issue #126: a commit method further up this same tab's own
+            # A commit method further up this same tab's own
             # call stack (_commit/_commit_rate/_commit_composition/
             # _commit_range) is what triggered this call, via
             # push_product_field_edit's synchronous _rebuild_with_edits ->
@@ -1571,7 +1571,7 @@ class IngredientEditorPanel(QWidget):
             self.trace_check.setChecked(bool(current.get("is_trace")))
             self.fe_chelate_check.setChecked(bool(current.get("is_fe_chelate")))
 
-            # Issue #127: rate_mode decides the active side explicitly --
+            # rate_mode decides the active side explicitly --
             # not inferred from which of rate_value/rate_expression happens
             # to be truthy, since both can now carry real, preserved data
             # at once. Falls back to the old truthiness inference only for
@@ -1612,7 +1612,7 @@ class IngredientEditorPanel(QWidget):
         return next(iter(provenance.values()), "see the Evidence section")
 
     def _seed_derived_view(self, name: str | None, current: dict) -> None:
-        """Issue #202: everything shown from the *derived* Product -- an
+        """Everything shown from the *derived* Product -- an
         evidence product's locked Low/High cells, the purity tooltip and the
         Evidence section. Called by _load() and again after a commit, since
         _load() skips its own reseed while a commit is on the stack and the
@@ -1629,7 +1629,7 @@ class IngredientEditorPanel(QWidget):
             low, high = product.composition_low, product.composition_high
         was_loading, self._loading = self._loading, True
         try:
-            # #216: the trace-contaminant tooltip rides the reseed path so it
+            # The trace-contaminant tooltip rides the reseed path so it
             # survives a commit.
             self.name_edit.setToolTip(
                 impurities.describe(product) if product is not None else "")
@@ -1672,12 +1672,12 @@ class IngredientEditorPanel(QWidget):
         self.evidence_text.setVisible(expanded)
 
     def _update_purity_enabled(self, kind: str) -> None:
-        """Water rows hold a label ("Total") in this field on the sheet,
+        """Water rows held a label ("Total") in this field in the original,
         not an assay fraction -- Formulation._build_product already reads
         that as "no derate" (purity 1.0) rather than a real number. Editing
         it here would silently overwrite that label with a fabricated
-        fraction -- this is the only place Purity is edited at all
-        (M15.1), so this is the sole remaining guard for it."""
+        fraction -- this is the only place Purity is edited at all,
+        so this is the sole remaining guard for it."""
         self.purity_spin.setEnabled(kind != "water" and not self._is_acid_stock)
 
     def _update_density_enabled(self, unit: str) -> None:
@@ -1687,16 +1687,16 @@ class IngredientEditorPanel(QWidget):
         and unused (only _add_dosed's liquid-composition path reads
         density_g_ml; acid_stock's own molarity math reads its own nested
         field). Same kind-gated pattern _update_purity_enabled already uses
-        for Purity. Issue #153."""
+        for Purity."""
         self.density_spin.setEnabled(unit == "mL" and not self._is_acid_stock)
 
     # -- live commit -----------------------------------------------------
 
     def _commit(self, field: str, value: Any) -> None:
-        """Live-commit one field the instant its edit completes -- issue
-        #98, mirrors ingredients.py's _field_set(field) factory for the
+        """Live-commit one field the instant its edit completes --
+        mirrors ingredients.py's _field_set(field) factory for the
         grid's own inline cells. Guarded by self._loading so a reload
-        never manufactures an edit; self._committing (issue #126) guards
+        never manufactures an edit; self._committing guards
         the reverse direction, so this push's own reentrant _load() can't
         clobber a widget the commit hasn't reached yet."""
         if self._loading or self._creating or self._current_name is None:
@@ -1709,7 +1709,7 @@ class IngredientEditorPanel(QWidget):
         self._refresh_after_commit()
 
     def kind_switch_refusal(self, name: str, kind: str) -> str | None:
-        """Issue #222: why ``name`` can't become ``kind``, or None. The
+        """Why ``name`` can't become ``kind``, or None. The
         impurity block is validated against the product's kind, so a switch
         it would fail (a water's `in_composition` metals) is refused up
         front instead of raising inside the undo command (the user, 2026-11-23:
@@ -1772,7 +1772,7 @@ class IngredientEditorPanel(QWidget):
         self._refresh_after_commit()
 
     def _commit_range(self) -> None:
-        """Issue #99: composition_low/composition_high commit as one undo
+        """composition_low/composition_high commit as one undo
         atomic update, same two-field-pair pattern _commit_rate uses below
         -- a Clear click touches both fields at once and should undo as a
         single step, not two. Guarded the same way _commit_composition is;
@@ -1792,7 +1792,7 @@ class IngredientEditorPanel(QWidget):
         session mutation removes that transient state altogether."""
         if (self._loading or self._creating or self._current_name is None
                 or self._is_acid_stock or self._has_evidence):
-            # Issue #202: an evidence product's Low/High are derived and
+            # An evidence product's Low/High are derived and
             # locked; evidence.derive would refuse the pair and the failed
             # commit used to leave a no-op undo step behind.
             return
@@ -1808,14 +1808,14 @@ class IngredientEditorPanel(QWidget):
             self._committing = False
 
     def _commit_rate(self) -> None:
-        """Issue #127: rate_mode is the explicit, persisted decision of
+        """rate_mode is the explicit, persisted decision of
         which side is active -- not inferred from which of rate_value/
         rate_expression happens to be truthy. rate_expression is pushed
         whenever the expression editor holds real data, *regardless* of
         which mode is active, so a Computed expression built (or already
         saved) survives a save made while Fixed is active -- the user's
         original "prepare a value in the other mode before switching"
-        intent from issue #126, now scoped to this one field.
+        intent, now scoped to this one field.
 
         rate_value, by contrast, is only ever a real literal while Fixed is
         active: it's pushed from the spinner when Fixed is checked, and
@@ -1830,7 +1830,7 @@ class IngredientEditorPanel(QWidget):
         mode = "computed" if self.rate_computed_radio.isChecked() else "fixed"
         rate_expression = self.rate_expression_editor.values()
         if mode == "computed" and rate_expression is None:
-            # Issue #121: switching to Computed with nothing built yet (or
+            # Switching to Computed with nothing built yet (or
             # cleared down to nothing) has no valid expression to commit --
             # pushing rate_mode="computed" here would still leave _load()
             # unable to show anything for it. Leave any prior commit alone;
@@ -1853,7 +1853,7 @@ class IngredientEditorPanel(QWidget):
         self._refresh_rate_preview()
 
     def _refresh_rate_preview(self) -> None:
-        """Issue #127: while Computed is active, rate_value_spin shows a
+        """While Computed is active, rate_value_spin shows a
         live, read-only preview of what Computed currently evaluates to for
         the loaded recipe -- reusing the exact same number the Ingredients
         grid already displays for this product (ProductRow.rate in

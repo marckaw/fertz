@@ -1,5 +1,5 @@
 """
-Ion inventory and conductance (issue #169, with #207's ionic strength).
+Ion inventory and conductance, with the ionic strength.
 
 An *inventory* is a dict ``{species name: mol/L}`` whose values are floats
 (scalar path) or ``(N,)`` arrays (batch path). The pH block builds one beside
@@ -11,7 +11,7 @@ Species table
 -------------
 ``SPECIES`` maps a name to :class:`Species` (charge, tracer diffusion
 coefficient ``dw`` in m^2/s at 25 C and PHREEQC's two ion-size parameters).
-The values are the first ``-dw`` numbers of ``phreeqc-pipeline/vendor/phreeqc.dat``
+The values are the first ``-dw`` numbers of the ``phreeqc.dat`` database
 (PHREEQC v3.7.3); ``dw_a`` and ``dw_a2`` default to PHREEQC's own defaults
 (1.6 and 4.73) where the database line gives only ``dw``. A species whose
 ``dw`` is ``None`` has no conductance in PHREEQC either (it skips them), so it
@@ -69,7 +69,7 @@ WATER_DENSITY_KG_L = 0.99705
 # Acetate: lambda0 = 40.9 S cm^2/mol -> D = 40.9e-4 R T / F^2 (see docstring).
 ORGANIC_ION_DW = 40.9e-4 * GAS_CONSTANT_J_MOL_K * TEMPERATURE_K / FARADAY_C_MOL ** 2
 
-# z^2 per equivalent of a blend's unlisted counter-ion (#209); duplicated by
+# z^2 per equivalent of a blend's unlisted counter-ion; duplicated by
 # chemistry.UNLISTED_ION_FILL, which sets the pool's charge magnitude.
 UNLISTED_CHARGE = 1.5
 
@@ -128,7 +128,7 @@ SPECIES: dict[str, Species] = {
     "unlisted-": Species(-UNLISTED_CHARGE, _O),
 }
 
-# An ion of a product built or edited without species names (#169, stage C):
+# An ion of a product built or edited without species names:
 # one generic species per integer charge, at the organic proxy diffusivity.
 # Its EC is an estimate; the ionic strength is exact.
 for _z in range(1, 7):
@@ -209,7 +209,7 @@ def net_charge(inventory: dict):
     return total
 
 
-# Species the benchmark's PHREEQC mix does not hold (issue #169, stage D). That
+# Species the benchmark's PHREEQC mix does not hold. That
 # mix is rebuilt from the nutrient totals of Ca, Mg, Na, K, NH4, Cl, S, N, P, C,
 # B and Si, so the trace metals, Mo and thiosulfate (as S) are absent, and the
 # organic proxy-diffusivity ions (chelates, the unlisted pool, generic ions) are

@@ -10,27 +10,27 @@
     "Cu": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA."
     },
     "Fe": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA."
     },
     "Mn": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA."
     },
     "Zn": {
       "agent": "EDTA",
       "ligand_per_metal": 1.0,
-      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA (docs/sources/README.md; issue #134 Findings)."
+      "source": "Foliage Pro label: Fe, Mn, Cu, Zn EDTA."
     }
   },
   "chemistry": {
     "blend_titration": {
-      "basis": "Sourced species model: the label's derived-from list names monoammonium phosphate and monopotassium phosphate as the only phosphate sources, fixing the reference state at H2PO4- (reference_bound_protons=2.000) rather than a charge-balance residual. The record's complete modeled composition gives an independently corroborating charge-balance residual of 2.0832011126, 4.16% above the sourced value -- see issue #154. Concentrations are at product density 1.43 g/mL -- estimated: Dyna-Gro's MSDS gives one specific gravity for its whole 8-product liquid line, not measured for Foliage Pro specifically; retail net-weight data suggests ~1.3 g/mL instead. Issue #153.",
+      "basis": "Sourced species model: the label's derived-from list names monoammonium phosphate and monopotassium phosphate as the only phosphate sources, fixing the reference state at H2PO4- (reference_bound_protons=2.000) rather than a charge-balance residual. The record's complete modeled composition gives an independently corroborating charge-balance residual of 2.0832011126, 4.16% above the sourced value. Concentrations are at product density 1.43 g/mL -- estimated: Dyna-Gro's MSDS gives one specific gravity for its whole 8-product liquid line, not measured for Foliage Pro specifically; retail net-weight data suggests ~1.3 g/mL instead.",
       "included": true,
       "sources": [
         "https://www.ricksgarden.com/product/dyna-gro-foliage-pro-liquid-plant-food-8oz/",
@@ -105,7 +105,7 @@
       "assays": [
         {
           "sample": "0085-0011",
-          "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0085-0011)",
+          "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21 (WSDA registration 0085-0011)",
           "values": {
             "Mo": 8e-06,
             "Zn": 0.0004238
@@ -165,7 +165,7 @@
       }
     },
     "note": "WSDA registrant-reported SUPERthrive Foliage-Pro (registration 0085-0011); '<' = reporting limit (0 low, the limit high). No source reports Al.",
-    "source": "docs/sources/wsda-pisces-metals-2026-11-21/registrant-metals-extract.csv (WSDA registration 0085-0011)"
+    "source": "WSDA registrant metals (PISCES database), retrieved 2026-11-21 (WSDA registration 0085-0011)"
   },
   "is_fe_chelate": false,
   "is_trace": false,

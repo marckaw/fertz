@@ -1,8 +1,8 @@
-"""Ion inventory and EC (issue #169, #207). Stage A: species table, product
-species names, and the as-added regression gate. Stage B: the final-state
+"""Ion inventory and EC. Species table, product
+species names, and the as-added regression gate. The final-state
 ionic strength (fixed point, family splits, pairs, scalar/batch parity).
-Stage C: EC low/nominal/high, the quality.band.EC term, bounds, display text.
-Stage D: PHREEQC mu and SC fixture (gates 2-4).
+EC low/nominal/high, the quality.band.EC term, bounds, display text.
+PHREEQC mu and SC fixture.
 Run: python3 test_ec.py"""
 
 from __future__ import annotations
@@ -106,7 +106,7 @@ def test_blend_species_sum() -> None:
 
 
 def test_as_added_regression() -> None:
-    """Gate 1: the as-added inventory reproduces today's I to 1e-12."""
+    """The as-added inventory reproduces today's I to 1e-12."""
     for name in SAVED_RECIPES:
         f = _formulation(name)
         x = np.array(f.initial_vector(), float)
@@ -147,7 +147,7 @@ def _solved(name: str, scale: float = 1.0):
 
 
 def test_final_state_fixed_point() -> None:
-    """#207: I is the fixed point of the final-state transform, below the
+    """I is the fixed point of the final-state transform, below the
     as-added I (carbonate leaves as CO2 exchange and pairs form), and the
     block's own inventory, pairs and strength agree."""
     for name in SAVED_RECIPES:
@@ -226,7 +226,7 @@ def test_final_state_families() -> None:
             check(0.9 * float(added[metal]) < kept <= float(added[metal]) * (
                 1 + 1e-12), f"{name}: {metal} + charged pairs conserved "
                 f"({kept / float(added[metal]):.4f} of as-added)")
-        # The #209 unlisted pool keeps its as-added amount (decision 4).
+        # The unlisted pool keeps its as-added amount.
         for pool in ("unlisted-", "unlisted+"):
             if pool in added:
                 check(float(final[pool]) == float(added[pool]),
@@ -248,7 +248,7 @@ def test_final_state_net_charge() -> None:
 
 
 def test_final_state_thiosulfate_sulfate() -> None:
-    """#169 review: the pair balance counts thiosulfate S as sulfate (#212),
+    """The pair balance counts thiosulfate S as sulfate,
     so the final state must not subtract that paired amount from the sulfate
     family alone. A thiosulfate-led mix gave SO4-2 -0.28 mM before the fix."""
     inventory = {"Ca+2": 4e-3, "NO3-": 4e-3, "K+": 6.6e-3,
@@ -404,7 +404,7 @@ def test_ec_text() -> None:
           and ions.ec_band_status(ec, None, 1.1).startswith("fail"), "band fail")
 
 
-FIXTURE = ROOT / "tests/fixtures/issue169-phreeqc-ec-reference.json"
+FIXTURE = ROOT / "tests/fixtures/ec-phreeqc-reference.json"
 
 
 def _fixture() -> dict:
@@ -431,7 +431,7 @@ def _model_state(name: str, exchange: float, ratio: float) -> dict:
 
 
 def test_phreeqc_recipes() -> None:
-    """Gates 2 and 3: model I and EC within 3 % of PHREEQC's mu and SC on the
+    """Model I and EC within 3 % of PHREEQC's mu and SC on the
     3 saved recipes, fresh and at the recipe's exchange. The comparison is
     like with like: the PHREEQC mix lacks chelates, trace metals, Mo and the
     unlisted pool, so the model inventory drops them and lets nitrate close
@@ -461,7 +461,7 @@ def test_phreeqc_recipes() -> None:
 
 
 def test_phreeqc_standards() -> None:
-    """Gate 4: pure salts at pH 7, 25 C. The model's inventory runs through
+    """Pure salts at pH 7, 25 C. The model's inventory runs through
     the final-state solver (pairs included: MgSO4 unpaired would read 1095
     uS/cm against PHREEQC's 831), then the conductance port."""
     fixture = _fixture()

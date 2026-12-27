@@ -31,12 +31,13 @@ _CATEGORY_LABELS = {
     4: "Trace", 5: "Liquid", 6: "Solid", 7: "Water (extra)",
 }
 
+# The acid dose band's two readings.
 _BAND_TIPS = {
-    "worst": ("Acid dose band, worst case (issue #198): every proton-source "
+    "worst": ("Acid dose band, worst case: every proton-source "
               "range at its adverse end at once, over the stock-strength "
               "range. Raw dose before the dispensing minimum. Details and "
               "staged dosing are on the pH model tab."),
-    "rss": ("Acid dose band, root-sum-square (issue #198): one-at-a-time "
+    "rss": ("Acid dose band, root-sum-square: one-at-a-time "
             "dose deltas combined per side, ranges treated as independent. "
             "Raw dose before the dispensing minimum."),
 }
@@ -51,7 +52,7 @@ def _acid_band(row, key: str) -> float | None:
 # real rendered data. Unit alone opts out of surplus growth so it stays at
 # that content-fit width by default; users can still drag-resize it.
 register_columns(PANEL, [
-    # M16.1: reuses mixing_sheet.py's mixing_category/mixing_sort_key
+    # Reuses mixing_sheet.py's mixing_category/mixing_sort_key
     # verbatim -- the same ordering app.py's EXPORT handler sorts the
     # mixing sheet by, so "sort by mixing order" here and "what EXPORT
     # produces" can never drift apart into two hand-maintained copies.
@@ -67,12 +68,13 @@ register_columns(PANEL, [
     ColumnSpec(key="qty", title="Qty", fmt="{:.3f}", live=True, get=lambda r: r.dose),
     ColumnSpec(key="unit", title="Unit", kind="text", tone="plain",
                stretch=False, get=lambda r: r.product.unit or ""),
+    # The cited liquid density.
     ColumnSpec(key="density", title="Density (g/mL)", fmt="{:.3f}",
                visible=False, get=lambda r: r.density,
                tooltip=lambda r: ("Documented liquid density used to "
                                   "correct nutrient/titration math away "
-                                  "from the 1 g/mL default. Issue #153.")),
-    # Issue #198: an acid's dose band (blank for every other product).
+                                  "from the 1 g/mL default.")),
+    # An acid's dose band, blank for every other product.
     ColumnSpec(key="worst_low", title="Worst low", fmt="{:.3f}",
                get=lambda r: _acid_band(r, "worst_low"),
                tooltip=lambda r: _BAND_TIPS["worst"]),
@@ -101,7 +103,7 @@ def build_rows(session: Session) -> list:
     rows = [ProductRow(session=session, product=product)
             for product in session.snapshot.formulation.products]
     active = [row for row in rows if row.dose]
-    # Default order matches the "order" column's own sort_key (M16.1), so
+    # Default order matches the "order" column's own sort_key, so
     # the grid opens already in EXPORT's mixing order; any header click
     # overrides this until the next rebuild re-applies it (views.make_grid).
     active.sort(key=lambda row: mixing_sort_key(row.product, row.dose))

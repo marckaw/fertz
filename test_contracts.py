@@ -1,4 +1,4 @@
-"""Issue #136 source contract and resolved-control regression checks."""
+"""Source contract and resolved-control regression checks."""
 from __future__ import annotations
 
 import math
@@ -15,7 +15,7 @@ def main() -> None:
     spec = load_spec(data_dir())
     defaults, _ = load_defaults(data_dir())
     validate_base_variable_contract(spec, defaults)
-    assert len(spec["ratio_blocks"]) == 23  # + Si ideal block (issue #179)
+    assert len(spec["ratio_blocks"]) == 23  # + Si ideal block
     assert all(isinstance(b.get("numerator"), list)
                for b in spec["ratio_blocks"] if b["kind"] == "ratio")
 
@@ -30,8 +30,8 @@ def main() -> None:
         batch = formulation.evaluate_batch(np.asarray([vector]))
         assert math.isclose(scalar.quality, float(batch.quality[0]), rel_tol=1e-12)
         assert math.isclose(scalar.shapers_internal, float(batch.shapers_internal[0]), rel_tol=1e-12)
-    assert gypsum == {name: 0.01 for name in SAVED_RECIPES}  # issue #193
-    print("issue #136 contracts and scalar/batch controls: ok")
+    assert gypsum == {name: 0.01 for name in SAVED_RECIPES}
+    print("source contracts and scalar/batch controls: ok")
 
 
 if __name__ == "__main__":

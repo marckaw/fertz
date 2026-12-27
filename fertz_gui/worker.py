@@ -57,11 +57,11 @@ class SolveWorker(QThread):
         self.evaluate_only = evaluate_only
         self.phases = phases
         self.name = name
-        """Driver's own log-only SHEET: label (issue #61) -- app.py passes
-        session.chain_key(), the closest thing to VBA's FormulaName a
+        """Driver's own log-only SHEET: label -- app.py passes
+        session.chain_key(), the closest thing to the original's recipe name a
         session has (a named recipe or a custom Advanced-section
         combination alike)."""
-        """Which of PHASES to actually run -- M7's Console phase checklist.
+        """Which of PHASES to actually run -- the Console phase checklist.
         Ignored when evaluate_only (a plain evaluate has no phases at all).
         Defaults to every phase, matching the rail's existing Solve
         button's behavior exactly."""
@@ -78,7 +78,7 @@ class SolveWorker(QThread):
         before run() has constructed self.driver yet: stop_requested is
         checked once run() does construct one. Once self.driver exists,
         forwards straight to Driver.request_stop() -- see that method's
-        docstring for the full VBA mapping (btnLetsStop_Click / LetsStop).
+        docstring.
         """
         self.stop_requested = True
         if self.driver is not None:
@@ -86,7 +86,7 @@ class SolveWorker(QThread):
 
     def request_next_step(self) -> None:
         """Same race-closing shape as request_stop, forwarding to
-        Driver.request_next_step() (M7.1) -- the Console's NEXT STEP
+        Driver.request_next_step() -- the Console's NEXT STEP
         button. Harmless if pressed with no driver yet, or during a phase
         with no ladder: Driver.request_next_step() docstring covers both."""
         self.next_step_requested = True
@@ -143,34 +143,34 @@ class SolveWorker(QThread):
 
 def _solved_layer_name(name: str, suffix: str) -> str:
     """<name>-SOLVED, or <name>-<suffix>-SOLVED when a tracking suffix is
-    given (M7.6). The suffix is spliced in *before* -SOLVED rather than
+    given. The suffix is spliced in *before* -SOLVED rather than
     appended to `name` itself: resolve_chain() splits a recipe name on "-"
     into real layer tokens, so a suffixed compound name would not resolve
     -- only the residual *file* a save targets changes, never the name a
     saved recipe is loaded by. Still always ends in "-SOLVED" so
-    write_override_layer's issue #47 proportion-leak guard passes it
+    write_override_layer's proportion-leak guard passes it
     without force_proportion, the same as the canonical residual."""
     suffix = suffix.strip().strip("-")
     return f"{name}-{suffix}-SOLVED" if suffix else f"{name}-SOLVED"
 
 
 class BatchWorker(QThread):
-    """Solves several saved recipes one after another (M7.4's Console
-    recipe-batch checklist -- "for batching", the user's own term for it) --
-    the GUI-side analogue of solve_all_recipes.py, streamed one recipe at a
-    time instead of dumped to a file at the end.
+    """Solves several saved recipes one after another (the Console
+    recipe-batch checklist -- "for batching", the user's own term for it)
+    -- the GUI-side analogue of the command-line batch solve, streamed
+    one recipe at a time instead of dumped to a file at the end.
 
     Deliberately one Driver alive at a time, always: recipes are solved in
     a plain for-loop on this single QThread, never spawned concurrently --
-    CLAUDE.md's concurrent-solves rule binds a batch exactly the way it
+    the one-live-solve-at-a-time rule binds a batch exactly the way it
     binds two separate SolveWorkers, and a for-loop is the simplest way to
     make "at most one" true by construction rather than by discipline.
 
     Never touches Session itself -- results are reported purely through
-    signals, the same way solve_all_recipes.py prints as it goes and the
-    same way SolveWorker never touches Session either; app.py's handlers
-    decide what the display does with a result. M7.6 closed the
-    "recovering a specific batch result" deferral for exactly the case
+    signals, the same way the command-line batch solve prints as it goes and
+    the same way SolveWorker never touches Session either; app.py's handlers
+    decide what the display does with a result. The "recovering a specific
+    batch result" deferral is closed for exactly the case
     the user asked for -- a Stop-interrupted recipe's partial Result is handed
     back via recipe_finished's `interrupted` flag so app.py can display it
     for a manual save decision. Recovering an arbitrary *completed* recipe
@@ -178,7 +178,7 @@ class BatchWorker(QThread):
     completion is reported by log line (plus an auto-save when
     `save_results` is set) exactly as before.
 
-    `save_results`/`suffix` (M7.6): when `save_results` is True, a recipe
+    `save_results`/`suffix`: when `save_results` is True, a recipe
     that completes *cleanly* (Stop was not in effect when its solve
     concluded) has its result written into its own resolved recipe --
     `<name>-SOLVED.json`, or `<name>-<suffix>-SOLVED.json` when `suffix` is
@@ -203,7 +203,7 @@ class BatchWorker(QThread):
         self.recipe_names = list(recipe_names)
         self.phases = phases
         self.product_edits = product_edits
-        # M12.3: no gallons/pH args -- each recipe solves at its own
+        # No gallons/pH args -- each recipe solves at its own
         # chain-resolved Gallons/pH (see run()'s formulation.apply() below),
         # not one value forced uniformly across the whole batch.
         self.save_results = save_results
@@ -261,13 +261,13 @@ class BatchWorker(QThread):
             # Driver() is (re)constructed for THIS recipe (e.g.
             # resolve_chain/Formulation.load raising) would misattribute the
             # PREVIOUS recipe's still-referenced driver/log to this one's
-            # failure (found while adding recipe_failed's log payload, M11).
+            # failure (found while adding recipe_failed's log payload).
             self.driver = None
             try:
                 chain = resolve_chain(self.data_dir, name)
                 # This recipe's own resolved Gallons/pH mirror into settings
                 # automatically -- Formulation.load() itself does this now
-                # (issue #63, fixed).
+                # (fixed).
                 formulation = Formulation.load(
                     self.data_dir, overrides=tuple(chain),
                     product_patch=self.product_edits or None)
@@ -297,7 +297,7 @@ class BatchWorker(QThread):
                             self.data_dir, layer_name, overrides,
                             merge=True)
                         # Fresh load of this recipe's chain with the layer
-                        # just written (issue #196) -- the suffixed layer
+                        # just written -- the suffixed layer
                         # stands in for the canonical residual.
                         saved_chain = tuple(
                             token for token in chain
@@ -312,7 +312,7 @@ class BatchWorker(QThread):
                     except Exception as exc:  # a save hiccup doesn't sink the batch
                         self.recipe_save_failed.emit(name, str(exc))
             except Exception as exc:  # one bad recipe doesn't sink the batch
-                # M11 logging-parity audit: pass along whatever partial log
+                # Logging parity: pass along whatever partial log
                 # self.driver had accumulated before the exception (None if
                 # it failed before Driver() was even constructed) -- a
                 # mid-solve exception used to drop that detail entirely.

@@ -1,4 +1,4 @@
-"""Issue #226: concentrate factor and dilution top-up. No solve: the saved
+"""Concentrate factor and dilution top-up. No solve: the saved
 recipes' fixed vectors only. Run: `.venv/bin/python test_concentrate.py`."""
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def test_identity_at_one() -> None:
 
 
 def test_factor_two_acid() -> None:
-    """LEAFY-100's strength-2 acid is #226's 2.045 mL (0.5 %), less than
+    """LEAFY-100's strength-2 acid is 2.045 mL (0.5 %), less than
     2 x the 1x dose because the water does not scale."""
     formulation, result = evaluate("LEAFY-100")
     replay = concentrate.prepare(formulation, result)
@@ -204,7 +204,7 @@ def main() -> None:
                  test_supplementary_water_refused):
         test()
         print(f"{test.__name__}: ok")
-    print("issue #226 concentrate report: ok")
+    print("concentrate report: ok")
 
 
 if __name__ == "__main__":

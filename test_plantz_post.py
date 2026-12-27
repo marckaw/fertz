@@ -1,9 +1,9 @@
 """
-Issue #211 (plantz #188 step 7): EXPORT posts the mixing sheet's data to
+EXPORT posts the mixing sheet's data to
 plantz. A local HTTP server stands in for plantz (success, 401, a timeout); a
-closed port stands in for an unreachable plantz. Since #223 EXPORT writes no
-file, and since #226 it sends no html: the payload carries the snapshot and
-the concentrate report (built in the post thread). #225: under WSL a key
+closed port stands in for an unreachable plantz. EXPORT writes no file
+and sends no html: the payload carries the snapshot and the
+concentrate report, built in the post thread. Under WSL a key
 missing from the environment is read from the Windows user variable (the URL
 too; posting is off with no URL). No live
 solve: Session.load() evaluates the saved recipe only.
@@ -95,7 +95,7 @@ def test_target_defaults_and_env() -> None:
         {"FERTZ_PLANTZ_URL": "http://h:1/ ", "FERTZ_PLANTZ_KEY": " k "},
         windows_lookup=lookup, under_wsl=True) == ("http://h:1", "k")
     assert asked == []  # the process environment wins
-    # #225: under WSL a missing key comes from the Windows user variable.
+    # Under WSL a missing key comes from the Windows user variable.
     assert plantz_post.plantz_target({}, windows_lookup=lookup, under_wsl=True) == (
         "win-key", "win-key")
     assert asked == ["FERTZ_PLANTZ_URL", "FERTZ_PLANTZ_KEY"]
@@ -211,7 +211,7 @@ def _export(window: MainWindow, env: dict, under_wsl: bool = False,
 def test_export_posts_without_files() -> None:
     _app = QApplication.instance() or QApplication([])  # noqa: F841 -- keep it alive
     window = MainWindow()
-    window.session.load(list(resolve_chain("data", "LEAFY-100-ACID")))
+    window.session.load(list(resolve_chain(window.session.data_dir, "LEAFY-100-ACID")))
     fake = FakePlantz()
     title = window._export_default_name() + "-mixing"
     try:
@@ -251,7 +251,7 @@ def test_export_posts_without_files() -> None:
             [box] = _export(window, {"FERTZ_PLANTZ_URL": fake.url})
             assert len(fake.posts) == posts_before and "No plantz key" in box[2], box[2]
 
-            # #225: started from WSL without the variable, the Windows key is used.
+            # Started from WSL without the variable, the Windows key is used.
             boxes = _export(window, {"FERTZ_PLANTZ_URL": fake.url}, under_wsl=True,
                             windows_key=KEY)
             assert boxes == [] and fake.posts[-1]["auth"] == f"Bearer {KEY}"
@@ -284,7 +284,7 @@ def test_export_control_follows_the_url() -> None:
         os.environ.pop("FERTZ_PLANTZ_URL", None)
         window = MainWindow()
         try:
-            window.session.load(list(resolve_chain("data", "LEAFY-100-ACID")))
+            window.session.load(list(resolve_chain(window.session.data_dir, "LEAFY-100-ACID")))
             assert not window.export_button.isEnabled()
             assert "FERTZ_PLANTZ_URL" in window.export_button.toolTip()
             os.environ["FERTZ_PLANTZ_URL"] = "http://127.0.0.1:1"

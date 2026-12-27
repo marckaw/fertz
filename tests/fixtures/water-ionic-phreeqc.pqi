@@ -1,7 +1,6 @@
-# PHREEQC 3.7.3 reference cases for issue #84's multi-ion water ionic
-# strength. Run with phreeqc.dat from the phreeqc3 v3.7.3 tag -- see
-# PHREEQC_PIPELINE.md ("Version pinning") before regenerating with a
-# different database vintage.
+# PHREEQC 3.7.3 reference cases for the multi-ion water ionic
+# strength. Run with phreeqc.dat from the phreeqc3 v3.7.3 tag; recheck the
+# reference values before regenerating with a different database vintage.
 #
 # fertz computes a water's ionic strength analytically:
 # WATER_ION_SPECIES sums c*z^2 over Ca2+, Mg2+, Na+, K+, Cl-, SO4(2-),

@@ -1,5 +1,5 @@
 """
-EDTA chelation diagnostic (issue #134). Display only: nothing here is scored,
+EDTA chelation diagnostic. Display only: nothing here is scored,
 and nothing reads it inside `evaluate_batch` or a solver loop. It runs on the
 scalar path from one `Result` that carries per-product contributions
 (`evaluate(breakdown=True)`).
@@ -52,9 +52,8 @@ PH_SCAN_HIGH = 8.0
 PH_SCAN_STEP = 0.05
 PH_LIMIT_STEP = 0.01
 
-# Log K at 25 C, I = 0, from docs/sources/minteq-v4-phreeqc-v3.7.3.dat
-# (minteq.v4.dat shipped with PHREEQC v3.7.3), SOLUTION_SPECIES and PHASES
-# blocks; each entry is cited by its reaction text.
+# Log K at 25 C, I = 0, from minteq.v4.dat as shipped with PHREEQC v3.7.3,
+# SOLUTION_SPECIES and PHASES blocks; each entry is cited by its reaction text.
 #
 # Y4- protonation, "nH+ + Edta-4 = Hn(Edta)": n -> log K.
 LOG_K_PROTONATION = {1: 10.948, 2: 17.221, 3: 20.34, 4: 22.5}

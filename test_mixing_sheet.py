@@ -1,16 +1,15 @@
 """
-M14.2: mixing_category/mixing_sort_key -- the physical mixing order for the
-EXPORT mixing sheet (see docs/gui-plan.md's M14.2
-and app.py's _mixing_rows). No live solve here (CLAUDE.md's
-concurrent-solves rule doesn't apply -- Formulation.load() alone runs no
+mixing_category/mixing_sort_key -- the physical mixing order for the
+EXPORT mixing sheet (see app.py's _mixing_rows). No live solve here (the
+one-solve-at-a-time rule doesn't apply -- Formulation.load() alone runs no
 _search), just Formulation.load() against real data/, matching the pattern
 test_gui_reconstructions.py already uses.
 
-Every check below is identity/composition-based on purpose (never worksheet
-coordinates -- those drift as the sheet/data tree change) -- see the plan's
-own reasoning for why Product.is_base_water/is_supplemental_water (issue
-#85's data-driven flags) and the "Si" composition-key check were chosen
-over row ranges or a hand-maintained name list.
+Every check below is identity/composition-based on purpose (never row
+positions -- those drift as the data tree changes). That is why the
+data-driven flags Product.is_base_water/is_supplemental_water and the "Si"
+composition-key check were chosen over row ranges or a hand-maintained name
+list.
 """
 
 from __future__ import annotations
@@ -146,7 +145,7 @@ def test_mixing_rows_keep_canonical_and_common_names_in_doses_order() -> None:
 
 
 def test_mixing_rows_carry_acid_band() -> None:
-    """Issue #198: the acid row carries its dose band."""
+    """The acid row carries its dose band."""
     session = Session()
     session.load(list(resolve_chain(data_dir(), "SUCCZ-60")))
     result = session.snapshot.result
@@ -158,7 +157,7 @@ def test_mixing_rows_carry_acid_band() -> None:
                                    "rss_high")}
     assert all("band" not in row for name, row in by_name.items()
                if name != "H2SO4 (60.3%)")
-    # #226: the base water is marked, so plantz leaves it unscaled.
+    # The base water is marked, so plantz leaves it unscaled.
     water = [row["name"] for row in rows if row.get("water")]
     assert water and all(
         p.is_base_water for p in session.formulation.products if p.name in water)

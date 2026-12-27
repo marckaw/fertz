@@ -1,5 +1,5 @@
 {
-  "generator": "PHREEQC 3.8.6-17100 with phreeqc.dat; see issue71-phreeqc.pqi",
+  "generator": "PHREEQC 3.8.6-17100 with phreeqc.dat; see weak-acid-phreeqc.pqi",
   "database": "phreeqc.dat distributed with PHREEQC 3.8.6-17100",
   "ammonium": [
     {
